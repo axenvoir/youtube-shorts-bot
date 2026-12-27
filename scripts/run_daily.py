@@ -107,20 +107,27 @@ def produce_and_upload(item: dict) -> str:
             hashtags=item.get("hashtags", "#shorts #humanbody #science #whathappensif #biology"),
         )
 
-    proc = run(
-        [
-            sys.executable,
-            str(ROOT / "scripts" / "upload_youtube.py"),
-            "--video",
-            str(out_mp4),
-            "--metadata",
-            str(out_txt),
-            "--privacy",
-            PRIVACY,
-        ],
-        cwd=ROOT,
-        capture=True,
-    )
+    try:
+        proc = run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "upload_youtube.py"),
+                "--video",
+                str(out_mp4),
+                "--metadata",
+                str(out_txt),
+                "--privacy",
+                PRIVACY,
+            ],
+            cwd=ROOT,
+            capture=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        if exc.stdout:
+            print(exc.stdout, flush=True)
+        if exc.stderr:
+            print(exc.stderr, file=sys.stderr, flush=True)
+        raise
     print(proc.stdout, flush=True)
     match = re.search(r"url=(\S+)", proc.stdout)
     return match.group(1) if match else "uploaded"
