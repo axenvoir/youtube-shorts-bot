@@ -4,10 +4,11 @@
 Global English **"What Happens If...?"** science & human body 3D explainers (Zack D. Films style).
 
 ## Format
-- **Stil:** Deep Dive 3D (`deep-dive`)
-- **En-Boy Oranı / Çözünürlük:** 9:16 vertical (`1080x1920`)
+- **Stil:** Inside Out 2D (`inside-out`) — düz vektör, X-ray kesitli hızlı üretim
+- **En-Boy Oranı / Çözünürlük:** 9:16 vertical (`1080x1920`, `30 fps`)
 - **Süre:** 30–45 saniye
 - **Dil:** Global English
+- **Yayın Sıklığı & Gizlilik:** Günde 1 video (`14:00 UTC` / `17:00 TSİ`), doğrudan **Herkese Açık (`public`)** otomatik YouTube yüklemesi (GitHub Actions + YouTube Data API v3)
 
 ## Kanca (Hook)
 - İlk 2 saniyede doğrudan çarpıcı bir iddia veya sonuçla başla.

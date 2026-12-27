@@ -1,0 +1,74 @@
+name: Daily YouTube Short
+
+on:
+  schedule:
+    # 14:00 UTC = 17:00 Europe/Istanbul (1 video/day)
+    - cron: "0 14 * * *"
+  workflow_dispatch:
+    inputs:
+      privacy:
+        description: "YouTube privacy status"
+        required: false
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system dependencies (ffmpeg & Chrome)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg chromium-browser || sudo apt-get install -y -qq ffmpeg google-chrome-stable
+
+      - name: Cache faceless-shorts models & venv
+        uses: actions/cache@v4
+        with:
+          path: ~/.faceless-shorts
+          key: faceless-shorts-${{ runner.os }}-v1
+
+      - name: Run skill setup (Python env, Kokoro, Whisper)
+        run: bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
+
+      - name: Install YouTube API dependencies
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Produce next 2D Short and upload to YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
+        run: python3 scripts/run_daily.py
+
+      - name: Commit updated TOPIC_LOG.md and TOPICS_QUEUE.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet TOPIC_LOG.md TOPICS_QUEUE.json; then
+            git add TOPIC_LOG.md TOPICS_QUEUE.json
+            git commit -m "chore: log published YouTube Short [skip ci]"
+            git push
+          fi
