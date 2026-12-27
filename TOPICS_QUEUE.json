@@ -4,8 +4,8 @@
       "slug": "hold-breath-3-min",
       "topic": "What happens if you hold your breath for 3 minutes?",
       "title": "Hold Your Breath for 3 Minutes: What Happens Inside?",
-      "status": "rendered_pending_upload",
-      "note": "First test video already rendered locally and backed up on Google Drive."
+      "status": "queued",
+      "note": "Episode files live in episodes/hold-breath-3-min/ (also backed up on Google Drive)."
     },
     {
       "slug": "swallow-gum",
