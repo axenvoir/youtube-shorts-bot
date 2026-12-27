@@ -1,0 +1,22 @@
+{
+  "title": "What Happens If You Drink Only Seawater?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "tension",
+  "sources": [
+    "NOAA Ocean Service, 'Can humans drink seawater?' (kidneys cannot excrete urine as salty as seawater, causing net dehydration)"
+  ],
+  "lines": [
+    { "text": "Drink only seawater, and every single sip actually makes you more thirsty.", "caps": "Drink *seawater | every *sip | *more thirsty" },
+    { "text": "Ocean water holds far more salt than your blood can safely handle.", "caps": "Way too *much | *salt | for your *blood" },
+    { "text": "Once that salt hits your stomach and enters your bloodstream,", "caps": "Salt *hits | enters your *blood" },
+    { "text": "your cells start leaking precious water just to balance it out.", "caps": "Cells *leak | precious *water" },
+    { "text": "Your kidneys jump in and try to flush the extra salt away,", "caps": "Your *kidneys | try to *flush | the *salt" },
+    { "text": "but to dump one cup of seawater, you lose even more water in urine.", "caps": "Dump *one cup | lose *more water" },
+    { "text": "So drinking it speeds up dehydration instead of stopping it,", "caps": "Speeds *up | *dehydration" },
+    { "text": "which is why stranded sailors can never survive on the ocean.", "caps": "Never *survive | on *seawater" }
+  ]
+}

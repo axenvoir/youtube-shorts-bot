@@ -1,0 +1,23 @@
+{
+  "title": "What Actually Happens When You Crack Your Knuckles?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, 'Does cracking knuckles cause arthritis?' (gas bubble collapse/formation in synovial fluid; no link to arthritis)",
+    "Kawchuk et al., PLOS ONE 2015, MRI study of knuckle cracking (cavity formation creates the popping sound)"
+  ],
+  "lines": [
+    { "text": "Cracking your knuckles does not break your bones, it actually creates a tiny bubble.", "caps": "Not *breaking bones | creates a *bubble" },
+    { "text": "Inside every finger joint sits a slippery cushion called synovial fluid.", "caps": "Inside your *joint | slippery *fluid" },
+    { "text": "When you pull your finger apart, the space suddenly gets wider,", "caps": "Pull the *finger | space gets *wider" },
+    { "text": "and dissolved gases pop into a hollow bubble in milliseconds.", "caps": "Gases *pop | tiny *bubble | in *milliseconds" },
+    { "text": "That sudden pop is the exact sound you hear across the room.", "caps": "That sudden *pop | is the *sound" },
+    { "text": "Then it takes about twenty minutes for the gas to dissolve back in,", "caps": "Takes *20 minutes | gas *dissolves back" },
+    { "text": "which is why you cannot crack the same knuckle right away.", "caps": "Cannot *crack | right *away" },
+    { "text": "And does it cause arthritis? Decades of studies say nope, total myth.", "caps": "Cause *arthritis? | *Nope | total *myth" }
+  ]
+}
