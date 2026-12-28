@@ -37,6 +37,48 @@
       "topic": "What happens if you drink only seawater?",
       "title": "What Happens If You Drink Only Seawater?",
       "status": "queued"
+    },
+    {
+      "slug": "eat-spicy-food",
+      "topic": "What happens if you eat super spicy food?",
+      "title": "What Happens If You Eat Super Spicy Food?",
+      "status": "queued"
+    },
+    {
+      "slug": "brain-freeze",
+      "topic": "What actually happens during brain freeze?",
+      "title": "What Actually Happens During Brain Freeze?",
+      "status": "queued"
+    },
+    {
+      "slug": "hold-in-sneeze",
+      "topic": "What happens if you hold in a sneeze?",
+      "title": "What Happens If You Hold In a Sneeze?",
+      "status": "queued"
+    },
+    {
+      "slug": "drink-coffee-daily",
+      "topic": "What happens if you drink coffee every day?",
+      "title": "What Happens If You Drink Coffee Every Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "eat-only-candy",
+      "topic": "What happens if you eat only candy for a day?",
+      "title": "What Happens If You Eat Only Candy for a Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "stare-at-screens",
+      "topic": "What happens if you stare at screens all day?",
+      "title": "What Happens If You Stare at Screens All Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "goosebumps",
+      "topic": "Why do you get goosebumps?",
+      "title": "Why Do You Get Goosebumps?",
+      "status": "queued"
     }
   ]
 }
