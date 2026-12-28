@@ -17,7 +17,7 @@
     { "text": "So your nerves scream fire, and your brain hits the panic button.", "caps": "Nerves scream *fire | brain hits *panic" },
     { "text": "You sweat, your face turns red, and your nose starts running.", "caps": "You *sweat | face turns *red | nose *runs" },
     { "text": "But here is the twist, there is zero real damage happening.", "caps": "The *twist | *zero real damage" },
-    { "text": "And water makes it worse, because it just spreads the the oil around.", "caps": "*Water makes worse | just *spreads oil" },
+    { "text": "And water makes it worse, because it just spreads the oil around.", "caps": "*Water makes worse | just *spreads oil" },
     { "text": "Milk wins, because its proteins grab the capsaicin and wash it away.", "caps": "*Milk wins | *proteins grab it" }
   ]
 }
