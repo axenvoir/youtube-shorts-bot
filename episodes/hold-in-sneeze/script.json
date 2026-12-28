@@ -1,0 +1,23 @@
+{
+  "title": "What Happens If You Hold In a Sneeze?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "tension",
+  "sources": [
+    "BMJ Case Reports 2018, 'Spontaneous rupture of pharynx after stifling a sneeze' (34-year-old man pinched his nose and closed his mouth; pressure injury to the throat)",
+    "Cleveland Clinic, 'Is It Bad to Hold in a Sneeze?' (trapped pressure can injure ears and throat; sneeze into your elbow instead)"
+  ],
+  "lines": [
+    { "text": "Holding in a sneeze feels polite, but it is a pressure bomb.", "caps": "Feels *polite | *pressure bomb" },
+    { "text": "A sneeze normally blasts air out of your nose and mouth.", "caps": "Blasts *air out | nose and *mouth" },
+    { "text": "When you pinch it shut, that blast has nowhere to go.", "caps": "*Pinch it shut | *nowhere to go" },
+    { "text": "So the pressure inside your throat multiplies, up to twenty times.", "caps": "Pressure *multiplies | *up to 20x" },
+    { "text": "That trapped shockwave can slam into your ears from the inside.", "caps": "Shockwave *slams | into your *ears" },
+    { "text": "Most of the time you get away with it, but why gamble?", "caps": "You *get away | but why *gamble?" },
+    { "text": "Doctors logged a man who ruptured his throat after pinching one in.", "caps": "Doctors *logged one | *ruptured throat" },
+    { "text": "So let it fly, into your elbow, not into your hands.", "caps": "Let it *fly | into your *elbow | not *hands" }
+  ]
+}
