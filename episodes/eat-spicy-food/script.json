@@ -1,0 +1,23 @@
+{
+  "title": "What Happens If You Eat Super Spicy Food?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Caterina et al., Nature 1997, 'The capsaicin receptor: a heat-activated ion channel in the pain pathway' (TRPV1 responds to both capsaicin and real heat)",
+    "Cleveland Clinic, 'Why Does Spicy Food Make Your Nose Run?' (capsaicin triggers heat/pain nerves; sweating and flushing; casein in milk binds capsaicin, water spreads it)"
+  ],
+  "lines": [
+    { "text": "Spicy food is not actually burning you, your brain just thinks it is.", "caps": "Not actually *burning | brain *thinks so" },
+    { "text": "Capsaicin, the chemical in chili peppers, plugs into your heat sensors.", "caps": "*Capsaicin plugs | into *heat sensors" },
+    { "text": "Those are the same sensors that warn you about boiling water.", "caps": "Same *sensors | *boiling water alarm" },
+    { "text": "So your nerves scream fire, and your brain hits the panic button.", "caps": "Nerves scream *fire | brain hits *panic" },
+    { "text": "You sweat, your face turns red, and your nose starts running.", "caps": "You *sweat | face turns *red | nose *runs" },
+    { "text": "But here is the twist, there is zero real damage happening.", "caps": "The *twist | *zero real damage" },
+    { "text": "And water makes it worse, because it just spreads the the oil around.", "caps": "*Water makes worse | just *spreads oil" },
+    { "text": "Milk wins, because its proteins grab the capsaicin and wash it away.", "caps": "*Milk wins | *proteins grab it" }
+  ]
+}
