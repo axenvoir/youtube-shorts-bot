@@ -1,0 +1,23 @@
+{
+  "title": "What Actually Happens During Brain Freeze?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Huh et al., BMJ 2019;367:l6466, 'Ice cream headache' (cold stimulus on the palate; rapid vessel constriction then dilation; trigeminal referred pain to the forehead)",
+    "Mayo Clinic, 'Brain freeze' (sphenopalatine ganglioneuralgia; warming the roof of the mouth relieves it)"
+  ],
+  "lines": [
+    { "text": "That stab of pain from ice cream is called brain freeze.", "caps": "*Ice cream pain | called *brain freeze" },
+    { "text": "But your brain is not actually freezing, it is just being tricked.", "caps": "Not *freezing | just being *tricked" },
+    { "text": "When something icy hits the roof of your mouth,", "caps": "*Icy hits roof | of your *mouth" },
+    { "text": "the tiny blood vessels there clamp shut, then burst wide open.", "caps": "Vessels *clamp shut | then *burst open" },
+    { "text": "That sudden swing trips the trigeminal nerve, your face's pain wire.", "caps": "Trips the *trigeminal | face's *pain wire" },
+    { "text": "And it reports the emergency from your forehead, not your mouth.", "caps": "*Forehead emergency | not your *mouth" },
+    { "text": "So the pain feels like it is inside your skull.", "caps": "Pain feels *inside | your *skull" },
+    { "text": "The fix? Press your tongue to the roof and warm it up.", "caps": "The *fix? | *tongue to roof | *warm it up" }
+  ]
+}
