@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Wear Headphones All Day?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "WHO, Safe Listening Devices",
+    "Cleveland Clinic, Earbuds and Ear Health"
+  ],
+  "lines": [
+    {
+      "text": "Wearing earbuds all day turns your ear canal into a warm, sealed greenhouse.",
+      "caps": "Sealed *ear | warm *greenhouse"
+    },
+    {
+      "text": "Normally, earwax slowly migrates outward to carry dust and dead skin away.",
+      "caps": "Earwax *cleans | moves *outward"
+    },
+    {
+      "text": "Silicone tips block that exit and pack wax deeper inside your canal.",
+      "caps": "Tips *block | packs *wax in"
+    },
+    {
+      "text": "Trapped sweat and heat also let bacteria multiply faster, raising infection risk.",
+      "caps": "Trapped *sweat | infection *risk"
+    },
+    {
+      "text": "Even bigger is volume fatigue: above eighty five decibels, hearing cells get stressed.",
+      "caps": "Above *85 dB | cells *stressed"
+    },
+    {
+      "text": "Because the damage is painless, you rarely notice it until years later.",
+      "caps": "Totally *painless | shows *later"
+    },
+    {
+      "text": "Audiologists love the sixty sixty rule: sixty percent volume, sixty minute breaks.",
+      "caps": "*60/60 rule | safe *listening"
+    },
+    {
+      "text": "Pop your earbuds out every hour and let your ears breathe.",
+      "caps": "Take a *break | let ears *breathe"
+    }
+  ]
+}

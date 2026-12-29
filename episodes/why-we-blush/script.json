@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Face Turns Red When Embarrassed",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "NHS, Blushing causes",
+    "Cleveland Clinic, Sympathetic nervous system response"
+  ],
+  "lines": [
+    {
+      "text": "Blushing is one of the only human reactions you literally cannot fake.",
+      "caps": "Cannot *fake it | totally *automatic"
+    },
+    {
+      "text": "The instant you feel embarrassed, your nervous system fires a shot of adrenaline.",
+      "caps": "Shot of *adrenaline | instant *spark"
+    },
+    {
+      "text": "Normally adrenaline tightens blood vessels, except in the veins of your face.",
+      "caps": "Face *veins | do *opposite"
+    },
+    {
+      "text": "Facial vessels respond by opening wide, letting warm blood rush near the surface.",
+      "caps": "Vessels *widen | blood *rushes"
+    },
+    {
+      "text": "Because cheek skin is thin and packed with capillaries, you glow bright red.",
+      "caps": "Thin *skin | glows *red"
+    },
+    {
+      "text": "Trying hard not to blush only adds stress, pumping even more adrenaline.",
+      "caps": "Fighting *it | adds *more red"
+    },
+    {
+      "text": "Psychologists think blushing evolved as an honest signal that builds social trust.",
+      "caps": "Honest *signal | builds *trust"
+    },
+    {
+      "text": "So next time you turn red, remember it actually makes people like you more.",
+      "caps": "Makes people *trust | pure *biology"
+    }
+  ]
+}

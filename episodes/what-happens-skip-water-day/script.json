@@ -1,0 +1,47 @@
+{
+  "title": "Zero Water for 24 Hours: What Happens Inside?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Dehydration timeline",
+    "Mayo Clinic, Water and body functions"
+  ],
+  "lines": [
+    {
+      "text": "Going twenty four hours with zero water puts your body into strict rationing mode.",
+      "caps": "Zero *water | strict *rationing"
+    },
+    {
+      "text": "You constantly lose water just by breathing, sweating, and digesting food.",
+      "caps": "Lose *water | every *breath"
+    },
+    {
+      "text": "By hour six, sensors in your brain detect thicker blood and trigger strong thirst.",
+      "caps": "Hour *6 | blood *thickens"
+    },
+    {
+      "text": "Your brain releases a hormone telling your kidneys to recycle as much water as possible.",
+      "caps": "Kidneys *recycle | save *drops"
+    },
+    {
+      "text": "Around twelve hours in, saliva drops, leaving your mouth dry and sticky.",
+      "caps": "Hour *12 | dry *mouth"
+    },
+    {
+      "text": "Your heart beats slightly faster while headaches and sluggish focus creep in.",
+      "caps": "Headache & *fog | heart *faster"
+    },
+    {
+      "text": "By hour twenty four, mood dips and even simple stairs feel noticeably heavier.",
+      "caps": "Hour *24 | energy *crashes"
+    },
+    {
+      "text": "Your body runs on water, so do not wait until you feel dry.",
+      "caps": "Sip *early | stay *fueled"
+    }
+  ]
+}

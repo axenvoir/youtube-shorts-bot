@@ -1,0 +1,47 @@
+{
+  "title": "Walk 10,000 Steps Every Day: What Changes?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "JAMA Internal Medicine / JAMA Neurology step count studies",
+    "Harvard Health Publishing, Walking for health"
+  ],
+  "lines": [
+    {
+      "text": "Walking ten thousand steps every day quietly upgrades almost every system you own.",
+      "caps": "10,000 *steps | full-body *upgrade"
+    },
+    {
+      "text": "Within minutes of walking, your leg muscles soak up extra sugar from your blood.",
+      "caps": "Muscles *soak | blood *sugar"
+    },
+    {
+      "text": "That simple rhythm lowers cortisol and clears mental fog faster than scrolling.",
+      "caps": "Lowers *cortisol | clears *fog"
+    },
+    {
+      "text": "Every step pumps fresh fluid through your knee joints, keeping cartilage nourished.",
+      "caps": "Feeds *joints | smooth *motion"
+    },
+    {
+      "text": "After a month, your resting heart rate drops as your heart pumps more efficiently.",
+      "caps": "Resting *heart | gets *stronger"
+    },
+    {
+      "text": "Daily daylight walking also anchors your body clock for noticeably deeper sleep.",
+      "caps": "Anchors *clock | deeper *sleep"
+    },
+    {
+      "text": "Even seven to eight thousand steps delivers massive long term health benefits.",
+      "caps": "7,000+ *steps | huge *payoff"
+    },
+    {
+      "text": "No fancy gym needed, just two shoes and a daily habit.",
+      "caps": "No *gym needed | daily *habit"
+    }
+  ]
+}

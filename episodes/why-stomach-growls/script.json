@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Stomach Actually Growls Out Loud",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Stomach Growling (Borborygmi)",
+    "Johns Hopkins Medicine, Digestive motility"
+  ],
+  "lines": [
+    {
+      "text": "Your stomach growls loudly because it is running an automatic cleanup cycle.",
+      "caps": "Automatic *cleanup | not just *hunger"
+    },
+    {
+      "text": "Every ninety minutes between meals, strong muscle waves sweep down your gut.",
+      "caps": "Muscle *waves | every *90 mins"
+    },
+    {
+      "text": "Their job is to push leftover food crumbs, fluid, and trapped gas forward.",
+      "caps": "Sweeps *crumbs | pushes *gas"
+    },
+    {
+      "text": "When your stomach is full, food muffles all that squeezing and sloshing.",
+      "caps": "Food *muffles | quiet *work"
+    },
+    {
+      "text": "When your stomach is empty, it turns into a hollow echo chamber.",
+      "caps": "Empty *gut | echo *chamber"
+    },
+    {
+      "text": "Air bubbles get squeezed through narrow folds, creating that embarrassing rumble.",
+      "caps": "Squeezed *air | loud *rumble"
+    },
+    {
+      "text": "Doctors even have a funny official name for that noise: borborygmi.",
+      "caps": "Called *borborygmi | real *term"
+    },
+    {
+      "text": "It is just your digestive cleanup crew doing its job right on time.",
+      "caps": "Cleanup *crew | right on *time"
+    }
+  ]
+}

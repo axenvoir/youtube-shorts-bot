@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Body Shivers When You Are Freezing",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, How Your Body Keeps Warm",
+    "Cleveland Clinic, Thermoregulation"
+  ],
+  "lines": [
+    {
+      "text": "Shivering is your brain switching on an emergency heater built from your own muscles.",
+      "caps": "Emergency *heater | built in *muscles"
+    },
+    {
+      "text": "Your internal thermostat aims to keep your core right around thirty seven degrees.",
+      "caps": "Target *37°C | strict *core"
+    },
+    {
+      "text": "When cold air pulls heat away, skin sensors warn your brain immediately.",
+      "caps": "Cold *sensors | warn *brain"
+    },
+    {
+      "text": "First, blood vessels near your skin narrow to trap warm blood inside.",
+      "caps": "Vessels *narrow | traps *warmth"
+    },
+    {
+      "text": "If that is not enough, your brain triggers rapid, involuntary muscle twitches.",
+      "caps": "Rapid *twitches | automatic *shake"
+    },
+    {
+      "text": "Those tiny contractions burn fuel fast, releasing heat straight into your body.",
+      "caps": "Burns *fuel | creates *heat"
+    },
+    {
+      "text": "During a fever, your brain raises its target temp, making you shiver even under blankets.",
+      "caps": "Fever *raises | target *temp"
+    },
+    {
+      "text": "Every shiver is your body fighting to keep your vital organs warm.",
+      "caps": "Protects *organs | smart *thermostat"
+    }
+  ]
+}

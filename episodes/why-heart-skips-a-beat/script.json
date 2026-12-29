@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Heart Feels Like It Skipped a Beat",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, Skipped heartbeats (PVCs)",
+    "Mayo Clinic, Premature ventricular contractions"
+  ],
+  "lines": [
+    {
+      "text": "When your heart feels like it skipped a beat, it actually fired an extra beat early.",
+      "caps": "Not a *skip | fired *early"
+    },
+    {
+      "text": "Your heart runs on steady electrical sparks that keep a smooth rhythm all day.",
+      "caps": "Steady *sparks | smooth *rhythm"
+    },
+    {
+      "text": "Occasionally, an extra spark fires a split second ahead of schedule.",
+      "caps": "Extra *spark | fires *early"
+    },
+    {
+      "text": "To reset its timing, your heart takes a slightly longer pause right afterward.",
+      "caps": "Brief *pause | resets *timing"
+    },
+    {
+      "text": "During that pause, extra blood fills the chamber, so the next beat feels huge.",
+      "caps": "Extra *blood | big *thump"
+    },
+    {
+      "text": "That strong thump is what you actually feel, not a missing beat.",
+      "caps": "Strong *thump | feels *weird"
+    },
+    {
+      "text": "Caffeine, poor sleep, and stress are the most common harmless triggers.",
+      "caps": "Coffee & *stress | common *trigger"
+    },
+    {
+      "text": "Occasional flutters are common, though frequent ones or dizziness deserve a doctor check.",
+      "caps": "Frequent *flutters | ask a *doctor"
+    }
+  ]
+}

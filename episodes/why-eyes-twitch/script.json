@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Eyelid Randomly Starts Twitching",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "American Academy of Ophthalmology, Eye Twitching",
+    "Mayo Clinic, Eyelid myokymia"
+  ],
+  "lines": [
+    {
+      "text": "That annoying eyelid twitch feels massive to you, yet others barely see it.",
+      "caps": "Feels *massive | barely *visible"
+    },
+    {
+      "text": "It happens when a tiny nerve feeding your eyelid muscle starts misfiring.",
+      "caps": "Tiny *nerve | starts *misfiring"
+    },
+    {
+      "text": "The top three triggers are almost always poor sleep, stress, and extra caffeine.",
+      "caps": "Sleep, *stress | extra *caffeine"
+    },
+    {
+      "text": "Long hours staring at screens also dry your eyes out and irritate the lid.",
+      "caps": "Dry *eyes | irritate *lid"
+    },
+    {
+      "text": "Those rapid spasms are called myokymia, and they are almost always harmless.",
+      "caps": "Called *myokymia | usually *harmless"
+    },
+    {
+      "text": "They can flutter on and off for hours or even a few stubborn days.",
+      "caps": "Flutters *on/off | few *days"
+    },
+    {
+      "text": "Cutting back on coffee, using eye drops, and sleeping well usually stops it.",
+      "caps": "Less *coffee | more *sleep"
+    },
+    {
+      "text": "Your eyelid is basically a tiny dashboard light asking you to recharge.",
+      "caps": "Dashboard *light | time to *rest"
+    }
+  ]
+}

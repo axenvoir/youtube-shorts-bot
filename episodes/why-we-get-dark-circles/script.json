@@ -1,0 +1,47 @@
+{
+  "title": "What Really Causes Dark Circles Under Eyes",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Dark Circles Under Eyes",
+    "American Academy of Ophthalmology, Under-eye circles"
+  ],
+  "lines": [
+    {
+      "text": "Dark circles under your eyes are not always about pulling an all nighter.",
+      "caps": "Not just *sleep | skin *anatomy"
+    },
+    {
+      "text": "The skin beneath your eyes is some of the thinnest skin on your entire body.",
+      "caps": "Thinnest *skin | on your *body"
+    },
+    {
+      "text": "Because it is so translucent, dark blood vessels underneath show right through.",
+      "caps": "Shows *vessels | right *through"
+    },
+    {
+      "text": "When you are tired or dehydrated, sluggish blood pools and looks even darker.",
+      "caps": "Blood *pools | looks *darker"
+    },
+    {
+      "text": "Allergies and rubbing your eyes also widen those vessels and add mild swelling.",
+      "caps": "Rubbing *eyes | adds *swelling"
+    },
+    {
+      "text": "For many people, bone shape and natural pigment create shadows regardless of sleep.",
+      "caps": "Bone *shape | natural *shadow"
+    },
+    {
+      "text": "Cool compresses gently narrow those vessels, while sunscreen protects thin collagen.",
+      "caps": "Cool *compress | narrows *vessels"
+    },
+    {
+      "text": "Sleep helps, just remember genetics plays a huge part too.",
+      "caps": "Sleep & *genes | real *cause"
+    }
+  ]
+}

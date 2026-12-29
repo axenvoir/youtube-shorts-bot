@@ -1,0 +1,47 @@
+{
+  "title": "What Stretching Actually Does to Your Muscles",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, The importance of stretching",
+    "Cleveland Clinic, Stretch reflex"
+  ],
+  "lines": [
+    {
+      "text": "Stretching does not actually pull your muscles longer like stretchy taffy.",
+      "caps": "Not *taffy | nervous *system"
+    },
+    {
+      "text": "Inside your muscles sit tiny sensors guarding against tearing too far.",
+      "caps": "Guard *sensors | prevent *tears"
+    },
+    {
+      "text": "The moment you reach for your toes, they slam on a tightness brake.",
+      "caps": "Slams *brake | feels *tight"
+    },
+    {
+      "text": "Hold that gentle stretch for thirty seconds while breathing slow and steady.",
+      "caps": "Hold *30 secs | breathe *slow"
+    },
+    {
+      "text": "Your nervous system realizes you are safe and dials that protective brake down.",
+      "caps": "Brain feels *safe | lowers *brake"
+    },
+    {
+      "text": "Fresh blood flows into the fibers, easing stiffness and unlocking extra range.",
+      "caps": "Blood *flows | unlocks *range"
+    },
+    {
+      "text": "Do it consistently for weeks, and your brain permanently raises your comfort zone.",
+      "caps": "New *comfort | lasting *flexibility"
+    },
+    {
+      "text": "Flexibility is really just teaching your nervous system to relax.",
+      "caps": "Train *nerves | stay *loose"
+    }
+  ]
+}

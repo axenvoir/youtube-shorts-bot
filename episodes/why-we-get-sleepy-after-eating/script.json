@@ -1,0 +1,47 @@
+{
+  "title": "Why a Big Lunch Makes You Instantly Sleepy",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Sleep Foundation, Why Do I Get Sleepy After Eating?",
+    "Cleveland Clinic, Postprandial Somnolence"
+  ],
+  "lines": [
+    {
+      "text": "Getting sleepy after a huge lunch is a real shift called postprandial somnolence.",
+      "caps": "Food *coma | real *biology"
+    },
+    {
+      "text": "Eating a big meal flips your nervous system into calm rest and digest mode.",
+      "caps": "Rest & *digest | calms *body"
+    },
+    {
+      "text": "High carb meals trigger an insulin spike that helps tryptophan enter your brain.",
+      "caps": "Insulin *spike | feeds *brain"
+    },
+    {
+      "text": "Your brain turns that into serotonin and melatonin, gently nudging you toward sleep.",
+      "caps": "Makes *serotonin | nudges *sleep"
+    },
+    {
+      "text": "Plus, your natural body clock already has a built in energy dip around two PM.",
+      "caps": "Natural *2 PM | circadian *dip"
+    },
+    {
+      "text": "Stack a heavy lunch on top of that dip, and your eyelids feel like lead.",
+      "caps": "Heavy *lunch | heavy *lids"
+    },
+    {
+      "text": "Smaller balanced meals with protein and fiber keep that crash much milder.",
+      "caps": "Protein & *fiber | steady *focus"
+    },
+    {
+      "text": "A quick ten minute walk after lunch wakes your brain right back up.",
+      "caps": "10-min *walk | beats *coma"
+    }
+  ]
+}

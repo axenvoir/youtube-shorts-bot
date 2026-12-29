@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Eat Right Before Bed?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Sleep Foundation, Eating Before Bed",
+    "Cleveland Clinic, Late Night Eating"
+  ],
+  "lines": [
+    {
+      "text": "Eating a giant meal right before bed forces your body into night shift overtime.",
+      "caps": "Giant *meal | night *overtime"
+    },
+    {
+      "text": "Instead of winding down, blood rushes to your gut to break everything down.",
+      "caps": "Blood to *gut | busy *digesting"
+    },
+    {
+      "text": "That active digestion keeps your core body temperature slightly higher than ideal.",
+      "caps": "Core *temp | stays *higher"
+    },
+    {
+      "text": "Because your brain needs a cool drop for deep sleep, your rest turns lighter.",
+      "caps": "Deep *sleep | gets *lighter"
+    },
+    {
+      "text": "Lying flat on a full stomach also makes acid reflux much more likely.",
+      "caps": "Lying *flat | *acid rises"
+    },
+    {
+      "text": "You might fall asleep fast, yet wake up groggy and oddly hungry.",
+      "caps": "Wake up *groggy | poor *recovery"
+    },
+    {
+      "text": "Most sleep doctors recommend finishing heavy meals two to three hours before bed.",
+      "caps": "*2-3 hours | before *bed"
+    },
+    {
+      "text": "Give your stomach a head start, and your brain sleeps way deeper.",
+      "caps": "Eat *earlier | sleep *deeper"
+    }
+  ]
+}

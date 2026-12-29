@@ -1,0 +1,47 @@
+{
+  "title": "Sleeping With Wet Hair: Myth vs Reality",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Is Sleeping With Wet Hair Bad?",
+    "American Academy of Dermatology, Hair care"
+  ],
+  "lines": [
+    {
+      "text": "Sleeping with wet hair will not give you a cold, viruses cause colds.",
+      "caps": "No *cold | viruses cause *colds"
+    },
+    {
+      "text": "What it actually hurts is the strength of your hair strands themselves.",
+      "caps": "Hurts *hair | weakens *strands"
+    },
+    {
+      "text": "When hair is soaked, its outer layer swells and stretches way more easily.",
+      "caps": "Wet *hair | stretches *easily"
+    },
+    {
+      "text": "Tossing and turning against a cotton pillow creates friction that snaps strands.",
+      "caps": "Pillow *friction | *snaps hair"
+    },
+    {
+      "text": "All that trapped moisture also soaks straight into your pillowcase overnight.",
+      "caps": "Traps *moisture | damp *pillow"
+    },
+    {
+      "text": "Warm, damp fabric is the exact environment yeast and scalp irritation love.",
+      "caps": "Warm & *damp | irritates *scalp"
+    },
+    {
+      "text": "That can trigger extra flakiness, itchiness, or stubborn bedhead in the morning.",
+      "caps": "Extra *flakes | itchy *scalp"
+    },
+    {
+      "text": "Towel dry well or blow dry on cool for two minutes before bed.",
+      "caps": "Dry *first | save your *hair"
+    }
+  ]
+}

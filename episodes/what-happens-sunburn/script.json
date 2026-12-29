@@ -1,0 +1,47 @@
+{
+  "title": "What Actually Happens During a Sunburn?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Skin Cancer Foundation, Sunburn & Your Skin",
+    "Cleveland Clinic, Sunburn mechanism"
+  ],
+  "lines": [
+    {
+      "text": "A sunburn is not caused by heat, it is radiation damage inside your skin cells.",
+      "caps": "Not *heat | *UV radiation"
+    },
+    {
+      "text": "Ultraviolet rays slip into your outer skin and directly scramble cellular DNA.",
+      "caps": "UV *rays | scramble *DNA"
+    },
+    {
+      "text": "To stop damaged cells from turning dangerous, they trigger built in self destruct.",
+      "caps": "Damaged *cells | *self-destruct"
+    },
+    {
+      "text": "Your immune system rushes extra blood to the zone, turning your skin hot and red.",
+      "caps": "Blood *rushes | hot & *red"
+    },
+    {
+      "text": "That inflammation is why a sunburn often feels worst hours after you leave the beach.",
+      "caps": "Peaks *hours | after *sun"
+    },
+    {
+      "text": "A few days later, your skin peels to shed those dead, damaged layers.",
+      "caps": "Skin *peels | sheds *dead cells"
+    },
+    {
+      "text": "Even a handful of bad burns increases long term skin damage significantly.",
+      "caps": "Damage *stacks | over *time"
+    },
+    {
+      "text": "Sunscreen takes thirty seconds and saves your skin cells from emergency mode.",
+      "caps": "Use *sunscreen | protect *DNA"
+    }
+  ]
+}

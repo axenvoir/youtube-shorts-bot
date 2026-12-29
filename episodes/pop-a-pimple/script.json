@@ -1,0 +1,47 @@
+{
+  "title": "Why Popping a Pimple Makes It Worse",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "American Academy of Dermatology, Pimple Popping",
+    "Cleveland Clinic, Acne scarring"
+  ],
+  "lines": [
+    {
+      "text": "Popping a pimple feels satisfying, until it forces bacteria deeper inside your skin.",
+      "caps": "Feels *satisfying | pushes *deeper"
+    },
+    {
+      "text": "Under the surface sits a tiny pocket filled with oil, dead skin, and bacteria.",
+      "caps": "Oil & *bacteria | trapped *underneath"
+    },
+    {
+      "text": "When you squeeze from the sides, half of that mess shoots outward,",
+      "caps": "Squeeze *hard | half shoots *out"
+    },
+    {
+      "text": "but the other half can burst the wall underneath and spread sideways.",
+      "caps": "Wall *bursts | spreads *sideways"
+    },
+    {
+      "text": "Your immune system panics, rushing extra blood and swelling to the spot.",
+      "caps": "Immune *panic | extra *swelling"
+    },
+    {
+      "text": "That turns a tiny bump into a bigger, angrier red one for days.",
+      "caps": "Bigger & *redder | lasts *days"
+    },
+    {
+      "text": "Damage the deeper layer, and you can leave behind a lasting dark spot or scar.",
+      "caps": "Deeper *damage | leaves a *scar"
+    },
+    {
+      "text": "A tiny hydrocolloid patch beats squeezing every single time.",
+      "caps": "Use a *patch | skip *squeezing"
+    }
+  ]
+}

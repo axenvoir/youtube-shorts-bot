@@ -1,0 +1,47 @@
+{
+  "title": "Sleep Paralysis: Why You Wake Up Frozen",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Sleep Foundation, Sleep Paralysis",
+    "Cleveland Clinic, REM Atonia"
+  ],
+  "lines": [
+    {
+      "text": "Sleep paralysis happens when your brain wakes up before your body unlocks.",
+      "caps": "Brain *wakes | body still *locked"
+    },
+    {
+      "text": "Every night during dream sleep, your brain switches off your voluntary muscles.",
+      "caps": "Dream *sleep | muscles *switched off"
+    },
+    {
+      "text": "That safety lock stops you from acting out wild dreams in bed.",
+      "caps": "Safety *lock | protects *you"
+    },
+    {
+      "text": "Normally, the lock turns off the exact millisecond you wake up.",
+      "caps": "Usually *unlocks | right on *time"
+    },
+    {
+      "text": "During sleep paralysis, your awareness boots up a few seconds too early.",
+      "caps": "Awareness *early | brief *glitch"
+    },
+    {
+      "text": "Dream imagery can still leak into the room, making shadows feel strangely real.",
+      "caps": "Dream *bleed | feels *real"
+    },
+    {
+      "text": "Even though it feels scary, your breathing stays completely automatic and safe.",
+      "caps": "Breathing *safe | totally *automatic"
+    },
+    {
+      "text": "Focus on wiggling one finger or toe to snap the lock off fast.",
+      "caps": "Wiggle a *toe | snaps *open"
+    }
+  ]
+}

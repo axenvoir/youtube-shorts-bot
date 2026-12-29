@@ -1,0 +1,47 @@
+{
+  "title": "What Actually Happens When Your Skin Tans?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "FDA, The Risks of Tanning",
+    "American Academy of Dermatology, How Tanning Works"
+  ],
+  "lines": [
+    {
+      "text": "A tan is actually your skin putting up microscopic umbrellas to shield its DNA.",
+      "caps": "Tiny *umbrellas | shield *DNA"
+    },
+    {
+      "text": "When ultraviolet light hits your skin, cells sense stress and sound an alarm.",
+      "caps": "UV *hits | cells sound *alarm"
+    },
+    {
+      "text": "Pigment cells called melanocytes ramp up production of dark melanin granules.",
+      "caps": "Makes *melanin | dark *pigment"
+    },
+    {
+      "text": "Those granules literally cluster right over each cell's nucleus to absorb UV rays.",
+      "caps": "Covers *nucleus | absorbs *UV"
+    },
+    {
+      "text": "That protective layer is what gives your skin a darker bronze shade over days.",
+      "caps": "Darker *shade | built-in *shield"
+    },
+    {
+      "text": "So biologically, there is no such thing as a damage free UV tan.",
+      "caps": "UV *tan | means *stress"
+    },
+    {
+      "text": "Over years, repeated UV exposure also breaks down collagen, speeding up wrinkles.",
+      "caps": "Breaks *collagen | faster *aging"
+    },
+    {
+      "text": "Shade and sunscreen let you enjoy summer without stressing your cells.",
+      "caps": "Use *sunscreen | protect *skin"
+    }
+  ]
+}

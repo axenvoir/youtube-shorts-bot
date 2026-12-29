@@ -1,0 +1,47 @@
+{
+  "title": "Why Healing Cuts Itch Like Crazy",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Why Do Scabs Itch?",
+    "Harvard Health Publishing, Wound Healing"
+  ],
+  "lines": [
+    {
+      "text": "When a healing cut starts itching like crazy, it actually means repair is working.",
+      "caps": "Crazy *itch | repair *working"
+    },
+    {
+      "text": "As your body closes a wound, immune cells release chemicals including histamine.",
+      "caps": "Releases *histamine | wakes *nerves"
+    },
+    {
+      "text": "Histamine activates specialized itch nerves sitting right around the healing edge.",
+      "caps": "Itch *nerves | start *firing"
+    },
+    {
+      "text": "Meanwhile, brand new skin cells migrate inward and pull the wound edges tighter.",
+      "caps": "New *skin | pulls *tighter"
+    },
+    {
+      "text": "That mechanical tugging stimulates the exact same nerve endings as a bug crawling.",
+      "caps": "Gentle *tug | feels like *itch"
+    },
+    {
+      "text": "Scratching tears those fragile new cells right back off and resets the clock.",
+      "caps": "Scratching *tears | resets *healing"
+    },
+    {
+      "text": "Keeping the area lightly moisturized calms dry tension and stops the urge.",
+      "caps": "Keep *moist | calms *itch"
+    },
+    {
+      "text": "So hands off the scab, your new skin is almost done.",
+      "caps": "Hands *off | almost *healed"
+    }
+  ]
+}

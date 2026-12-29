@@ -1,0 +1,47 @@
+{
+  "title": "Only Fast Food for 30 Days: What Happens?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard T.H. Chan School of Public Health, Ultra-processed foods",
+    "CDC, Sodium and Blood Pressure"
+  ],
+  "lines": [
+    {
+      "text": "Eating only fast food for thirty days hits your body faster than you expect.",
+      "caps": "30 days *fast food | hits *fast"
+    },
+    {
+      "text": "In the first few days, heavy sodium makes your body hold extra water,",
+      "caps": "Heavy *sodium | holds *water"
+    },
+    {
+      "text": "leaving you bloated while gently nudging your blood pressure upward.",
+      "caps": "Feels *bloated | pressure *rises"
+    },
+    {
+      "text": "Refined carbs and sugary drinks send your blood sugar on a wild rollercoaster.",
+      "caps": "Blood *sugar | wild *spikes"
+    },
+    {
+      "text": "By week two, low fiber starts starving the helpful bacteria inside your gut.",
+      "caps": "Low *fiber | starves *gut"
+    },
+    {
+      "text": "Your brain also chases bigger dopamine hits, making whole foods taste bland.",
+      "caps": "Chases *dopamine | craves *more"
+    },
+    {
+      "text": "Over a month, energy dips, sleep gets lighter, and liver fat can climb.",
+      "caps": "Energy *dips | liver *fat climbs"
+    },
+    {
+      "text": "Fast food once in a while is fine, just do not make it your whole fuel tank.",
+      "caps": "Once in a *while | balance *wins"
+    }
+  ]
+}

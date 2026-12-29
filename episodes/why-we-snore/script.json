@@ -1,0 +1,47 @@
+{
+  "title": "What Actually Happens Inside When You Snore",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Mayo Clinic, Snoring causes",
+    "Sleep Foundation, Why Do People Snore?"
+  ],
+  "lines": [
+    {
+      "text": "Snoring happens when relaxed throat tissue vibrates like a flag in strong wind.",
+      "caps": "Throat *tissue | vibrates *loud"
+    },
+    {
+      "text": "While you are awake, muscles hold your upper airway wide open and firm.",
+      "caps": "Awake *muscles | hold *open"
+    },
+    {
+      "text": "As you drift into deep sleep, your tongue and soft palate relax backward.",
+      "caps": "Tongue *relaxes | narrows *path"
+    },
+    {
+      "text": "Now every breath has to squeeze faster through a much tighter space.",
+      "caps": "Tight *space | faster *air"
+    },
+    {
+      "text": "That fast airflow makes the soft tissue flutter, creating the classic snoring rumble.",
+      "caps": "Soft *flutter | loud *snore"
+    },
+    {
+      "text": "Sleeping flat on your back lets gravity pull your tongue even farther back.",
+      "caps": "On your *back | twice as *loud"
+    },
+    {
+      "text": "Rolling onto your side or clearing nasal congestion often quiets it fast.",
+      "caps": "Roll *sideways | opens *airway"
+    },
+    {
+      "text": "Loud gasping snores can signal sleep apnea, so get checked if you wake exhausted.",
+      "caps": "Loud *gasps | check *apnea"
+    }
+  ]
+}

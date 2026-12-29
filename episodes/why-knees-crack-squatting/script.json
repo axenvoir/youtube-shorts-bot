@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Knees Crack When You Squat",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Knee Crepitus",
+    "Harvard Health Publishing, Noisy Joints"
+  ],
+  "lines": [
+    {
+      "text": "Noisy knees when you squat sound alarming, yet painless clicks are usually harmless.",
+      "caps": "Painless *clicks | usually *fine"
+    },
+    {
+      "text": "Doctors call those snaps and pops crepitus, and almost everyone gets them.",
+      "caps": "Called *crepitus | super *common"
+    },
+    {
+      "text": "Part of the sound is tiny gas bubbles popping inside your knee's joint fluid.",
+      "caps": "Gas *bubbles | pop *inside"
+    },
+    {
+      "text": "Another cause is your kneecap and tendons gliding smoothly across bone grooves.",
+      "caps": "Tendons *glide | over *grooves"
+    },
+    {
+      "text": "Strong thigh and hip muscles help keep your kneecap tracking straight and steady.",
+      "caps": "Strong *quads | steady *track"
+    },
+    {
+      "text": "Avoiding movement actually makes knees stiffer because cartilage needs motion for nutrients.",
+      "caps": "Motion *feeds | healthy *knees"
+    },
+    {
+      "text": "The golden rule is simple: noise without pain or swelling is rarely a problem.",
+      "caps": "No *pain | rarely *trouble"
+    },
+    {
+      "text": "If clicking comes with sharp pain or locking, that is when you see a doctor.",
+      "caps": "Sharp *pain? | check *doctor"
+    }
+  ]
+}

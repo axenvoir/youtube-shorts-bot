@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Joints Feel So Stiff Every Morning",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Arthritis Foundation, Morning Stiffness",
+    "Harvard Health Publishing, Synovial fluid"
+  ],
+  "lines": [
+    {
+      "text": "Waking up feeling stiff and creaky is mostly about how joint fluid behaves at rest.",
+      "caps": "Morning *stiff | fluid at *rest"
+    },
+    {
+      "text": "Inside every joint sits synovial fluid that acts like motor oil for your bones.",
+      "caps": "Joint *oil | keeps *smooth"
+    },
+    {
+      "text": "While you lie still for eight hours, that fluid thickens slightly and settles.",
+      "caps": "8 hours *still | fluid *thickens"
+    },
+    {
+      "text": "When you stand up, tight tendons gliding over bones can make harmless snaps.",
+      "caps": "Tight *tendons | harmless *clicks"
+    },
+    {
+      "text": "Within minutes of walking, motion warms the fluid back into a smooth glaze.",
+      "caps": "Motion *warms | glides *smooth"
+    },
+    {
+      "text": "Normal morning stiffness usually fades in less than fifteen minutes.",
+      "caps": "Fades in *15 min | totally *normal"
+    },
+    {
+      "text": "If stiffness lasts over an hour every day, that is worth asking a doctor about.",
+      "caps": "Over *1 hour | check *doctor"
+    },
+    {
+      "text": "A two minute stretch right out of bed greases the gears fast.",
+      "caps": "2-min *stretch | warms *joints"
+    }
+  ]
+}

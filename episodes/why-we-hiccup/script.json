@@ -1,0 +1,47 @@
+{
+  "title": "What Actually Happens Inside When You Hiccup?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Mayo Clinic, Hiccups causes",
+    "Cleveland Clinic, Diaphragm spasm"
+  ],
+  "lines": [
+    {
+      "text": "Every hiccup starts with a sudden spasm in the muscle beneath your lungs.",
+      "caps": "Sudden *spasm | beneath *lungs"
+    },
+    {
+      "text": "That muscle is your diaphragm, and it pulls air in way faster than normal.",
+      "caps": "Your *diaphragm | pulls air *fast"
+    },
+    {
+      "text": "A split second later, your vocal cords snap shut to block the sudden rush.",
+      "caps": "Vocal *cords | snap *shut"
+    },
+    {
+      "text": "That tiny slam is the exact hic sound everyone hears across the room.",
+      "caps": "Tiny *slam | makes the *sound"
+    },
+    {
+      "text": "Eating too fast or drinking fizzy soda can irritate the nerve controlling it.",
+      "caps": "Fizzy *soda | irritates *nerve"
+    },
+    {
+      "text": "Usually that nerve calms back down on its own within a few minutes.",
+      "caps": "Nerve *calms | in *minutes"
+    },
+    {
+      "text": "Slow breathing gently raises carbon dioxide so the spasm reflex resets.",
+      "caps": "Slow *breathing | resets *spasm"
+    },
+    {
+      "text": "So skip the jump scares and just breathe slow and steady.",
+      "caps": "Skip *scares | breathe *steady"
+    }
+  ]
+}

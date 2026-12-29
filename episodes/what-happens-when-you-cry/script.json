@@ -1,0 +1,47 @@
+{
+  "title": "What Crying Actually Does Inside Your Body",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, Is crying good for you?",
+    "Cleveland Clinic, Benefits of Crying"
+  ],
+  "lines": [
+    {
+      "text": "Emotional tears are actually chemically different from tears caused by chopping onions.",
+      "caps": "Emotional *tears | unique *formula"
+    },
+    {
+      "text": "Scientists found emotional tears carry extra stress related proteins and hormones.",
+      "caps": "Extra *proteins | stress *signals"
+    },
+    {
+      "text": "After a few minutes of crying, your parasympathetic calming system kicks in.",
+      "caps": "Calming *system | kicks *in"
+    },
+    {
+      "text": "Your breathing deepens, your heart rate slows, and tight muscles start letting go.",
+      "caps": "Heart *slows | muscles *relax"
+    },
+    {
+      "text": "Crying also triggers soothing chemicals like oxytocin and endorphins in your brain.",
+      "caps": "Releases *oxytocin | & *endorphins"
+    },
+    {
+      "text": "That is why people often feel strangely lighter and calmer right afterward.",
+      "caps": "Feels *lighter | calmer *after"
+    },
+    {
+      "text": "Humans are the only known species that shed emotional tears to signal support.",
+      "caps": "Uniquely *human | social *signal"
+    },
+    {
+      "text": "It is not weakness, it is your nervous system hitting its built in reset button.",
+      "caps": "Built-in *reset | pure *biology"
+    }
+  ]
+}

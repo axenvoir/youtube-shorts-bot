@@ -1,0 +1,47 @@
+{
+  "title": "Why Onions Make You Cry in Seconds",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Library of Congress, Everyday Mysteries: Onions",
+    "American Chemical Society, Syn-propanethial-S-oxide"
+  ],
+  "lines": [
+    {
+      "text": "Slicing an onion literally triggers a built in chemical defense weapon.",
+      "caps": "Chemical *weapon | built *inside"
+    },
+    {
+      "text": "Whole onions keep two harmless ingredients locked inside separate cell pockets.",
+      "caps": "Locked *apart | totally *harmless"
+    },
+    {
+      "text": "The moment your knife breaks those walls, they mix and release an invisible gas.",
+      "caps": "Knife *breaks | releases *gas"
+    },
+    {
+      "text": "That gas floats straight up into the moisture layer covering your eyes.",
+      "caps": "Floats *up | hits your *eyes"
+    },
+    {
+      "text": "On contact with tears, it reacts into a tiny amount of mild sulfuric acid.",
+      "caps": "Mild *acid | instant *sting"
+    },
+    {
+      "text": "Your eye nerves immediately hit the panic button and flood tears to wash it out.",
+      "caps": "Tear *flood | washes *clean"
+    },
+    {
+      "text": "Chilling the onion first and using a sharp knife cuts that gas way down.",
+      "caps": "*Chill onion | sharp *knife"
+    },
+    {
+      "text": "It is not emotion, it is your eyeball running emergency rinse mode.",
+      "caps": "Emergency *rinse | pure *chemistry"
+    }
+  ]
+}

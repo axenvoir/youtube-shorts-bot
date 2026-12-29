@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Stop Brushing Your Teeth?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "American Dental Association, Plaque and Tooth Decay",
+    "NIDCR, Periodontal Disease overview"
+  ],
+  "lines": [
+    {
+      "text": "If you stopped brushing your teeth, bacteria would throw a party inside twenty four hours.",
+      "caps": "Stop *brushing | 24-hour *takeover"
+    },
+    {
+      "text": "A sticky layer called plaque builds up fast and feeds on every bit of sugar you eat.",
+      "caps": "Sticky *plaque | feeds on *sugar"
+    },
+    {
+      "text": "As bacteria digest that sugar, they release acid right onto your enamel.",
+      "caps": "Releases *acid | onto *enamel"
+    },
+    {
+      "text": "Within a week, plaque hardens into rough tartar that brushing cannot remove.",
+      "caps": "Turns to *tartar | cannot *brush off"
+    },
+    {
+      "text": "Your gums turn puffy, tender, and start bleeding when you bite an apple.",
+      "caps": "Gums *swell | start *bleeding"
+    },
+    {
+      "text": "Keep ignoring it for months, and tiny holes called cavities dig deeper.",
+      "caps": "*Cavities form | dig *deeper"
+    },
+    {
+      "text": "Once acid reaches the nerve inside, even cold water hurts sharply.",
+      "caps": "Hits the *nerve | sharp *pain"
+    },
+    {
+      "text": "Two minutes with a brush beats hours inside a dentist chair.",
+      "caps": "*Two minutes | beats the *chair"
+    }
+  ]
+}

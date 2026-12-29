@@ -1,0 +1,47 @@
+{
+  "title": "Why Watching Someone Yawn Makes You Yawn",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "NIH / PMC, Contagious yawning and social bonding",
+    "Cleveland Clinic, Why Do We Yawn?"
+  ],
+  "lines": [
+    {
+      "text": "Just seeing someone yawn can hijack your brain before you even notice.",
+      "caps": "Hijacks your *brain | instant *trigger"
+    },
+    {
+      "text": "Special mirror circuits fire when you watch another person's facial expression.",
+      "caps": "Mirror *circuits | copy *faces"
+    },
+    {
+      "text": "Your jaw drops wide, pulling in a deep breath that stretches throat muscles.",
+      "caps": "Deep *breath | stretches *muscles"
+    },
+    {
+      "text": "Scientists think yawning helps boost alertness and shift brain temperature slightly.",
+      "caps": "Boosts *alertness | cools *brain"
+    },
+    {
+      "text": "Even more wild, you are much more likely to catch a yawn from close friends.",
+      "caps": "Close *friends | higher *chance"
+    },
+    {
+      "text": "Dogs and chimpanzees catch yawns too, pointing to deep social empathy.",
+      "caps": "Dogs catch *yawns | social *empathy"
+    },
+    {
+      "text": "Babies rarely catch yawns until their social brain networks mature further.",
+      "caps": "Social *networks | develop *later"
+    },
+    {
+      "text": "Be honest, did you just feel a yawn building while watching this?",
+      "caps": "Be *honest | did you *yawn?"
+    }
+  ]
+}

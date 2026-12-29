@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Recorded Voice Sounds So Weird",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Why Does My Voice Sound Different on Recordings?",
+    "Scientific American, Bone conduction"
+  ],
+  "lines": [
+    {
+      "text": "Everyone cringes hearing their own voice recorded, and your skull is to blame.",
+      "caps": "Your *skull | is to *blame"
+    },
+    {
+      "text": "When others hear you speak, sound travels strictly through the air to their ears.",
+      "caps": "Others hear *air | sound *waves"
+    },
+    {
+      "text": "When you hear yourself, you get air sound plus vibrations traveling through bone.",
+      "caps": "Plus *bone | skull *vibrations"
+    },
+    {
+      "text": "Your jaw and skull bones boost low frequencies, adding rich bass inside your head.",
+      "caps": "Bones boost *bass | sounds *deeper"
+    },
+    {
+      "text": "A microphone only captures the air vibrations and completely skips bone conduction.",
+      "caps": "Mic skips *bone | air *only"
+    },
+    {
+      "text": "So the playback sounds thinner and higher than the version you grew up with.",
+      "caps": "Sounds *higher | feels *strange"
+    },
+    {
+      "text": "Good news: nobody else thinks it sounds weird because they always heard that version.",
+      "caps": "Totally *normal | to *everyone"
+    },
+    {
+      "text": "It is not a bad voice, just missing your skull's built in subwoofer.",
+      "caps": "Missing *bass | skull *subwoofer"
+    }
+  ]
+}

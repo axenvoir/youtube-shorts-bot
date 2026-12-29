@@ -81,6 +81,396 @@
       "topic": "Why do you get goosebumps?",
       "title": "Why Do You Get Goosebumps?",
       "status": "queued"
+    },
+    {
+      "slug": "stop-blinking",
+      "topic": "What happens if you stop blinking?",
+      "title": "What Happens If You Stop Blinking?",
+      "status": "queued"
+    },
+    {
+      "slug": "drink-energy-drinks",
+      "topic": "What happens if you drink only energy drinks?",
+      "title": "What Happens If You Drink Only Energy Drinks?",
+      "status": "queued"
+    },
+    {
+      "slug": "cold-shower-30-days",
+      "topic": "What happens if you take cold showers for 30 days?",
+      "title": "Cold Showers for 30 Days: What Really Changes?",
+      "status": "queued"
+    },
+    {
+      "slug": "stop-brushing-teeth",
+      "topic": "What happens if you stop brushing your teeth?",
+      "title": "What Happens If You Stop Brushing Your Teeth?",
+      "status": "queued"
+    },
+    {
+      "slug": "drink-too-much-water",
+      "topic": "What happens if you drink too much water?",
+      "title": "Can Too Much Water Actually Hurt You?",
+      "status": "queued"
+    },
+    {
+      "slug": "sit-all-day",
+      "topic": "What happens if you sit for 10 hours every day?",
+      "title": "What Happens If You Sit for 10 Hours a Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "sleep-on-left-side",
+      "topic": "What happens if you sleep on your left side?",
+      "title": "Why Sleeping on Your Left Side Helps Digestion",
+      "status": "queued"
+    },
+    {
+      "slug": "skip-breakfast-30-days",
+      "topic": "What happens if you skip breakfast for 30 days?",
+      "title": "Skip Breakfast for 30 Days: What Happens?",
+      "status": "queued"
+    },
+    {
+      "slug": "pop-a-pimple",
+      "topic": "What happens if you pop a pimple?",
+      "title": "Why Popping a Pimple Makes It Worse",
+      "status": "queued"
+    },
+    {
+      "slug": "ear-pop-airplane",
+      "topic": "Why do your ears pop on an airplane?",
+      "title": "Why Your Ears Actually Pop on Airplanes",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-hiccup",
+      "topic": "What actually happens inside when you hiccup?",
+      "title": "What Actually Happens Inside When You Hiccup?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-yawning-contagious",
+      "topic": "Why is yawning so contagious?",
+      "title": "Why Watching Someone Yawn Makes You Yawn",
+      "status": "queued"
+    },
+    {
+      "slug": "sleep-paralysis-explained",
+      "topic": "What happens inside your brain during sleep paralysis?",
+      "title": "Sleep Paralysis: Why You Wake Up Frozen",
+      "status": "queued"
+    },
+    {
+      "slug": "foot-falls-asleep",
+      "topic": "What actually happens when your foot falls asleep?",
+      "title": "Why Your Foot Actually Falls Asleep",
+      "status": "queued"
+    },
+    {
+      "slug": "why-fingers-prune",
+      "topic": "Why do your fingers get wrinkly in water?",
+      "title": "Why Your Fingers Really Wrinkle in Water",
+      "status": "queued"
+    },
+    {
+      "slug": "ear-ringing-tinnitus",
+      "topic": "What causes sudden ringing in your ears?",
+      "title": "Why Your Ears Suddenly Ring After Loud Music",
+      "status": "queued"
+    },
+    {
+      "slug": "eat-only-fast-food",
+      "topic": "What happens if you eat only fast food for 30 days?",
+      "title": "Only Fast Food for 30 Days: What Happens?",
+      "status": "queued"
+    },
+    {
+      "slug": "quit-sugar-30-days",
+      "topic": "What happens if you quit added sugar for 30 days?",
+      "title": "Quit Added Sugar for 30 Days: What Changes?",
+      "status": "queued"
+    },
+    {
+      "slug": "walk-10000-steps-daily",
+      "topic": "What happens if you walk 10,000 steps every day?",
+      "title": "Walk 10,000 Steps Every Day: What Changes?",
+      "status": "queued"
+    },
+    {
+      "slug": "hold-pee-too-long",
+      "topic": "What happens if you hold your pee too long?",
+      "title": "What Happens If You Hold Your Pee Too Long?",
+      "status": "queued"
+    },
+    {
+      "slug": "crack-your-neck",
+      "topic": "What happens when you crack your neck?",
+      "title": "What Actually Happens When You Crack Your Neck?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-stomach-growls",
+      "topic": "Why does your stomach growl when you are hungry?",
+      "title": "Why Your Stomach Actually Growls Out Loud",
+      "status": "queued"
+    },
+    {
+      "slug": "why-eyes-twitch",
+      "topic": "Why does your eyelid randomly start twitching?",
+      "title": "Why Your Eyelid Randomly Starts Twitching",
+      "status": "queued"
+    },
+    {
+      "slug": "sleep-with-wet-hair",
+      "topic": "What happens if you sleep with wet hair?",
+      "title": "Sleeping With Wet Hair: Myth vs Reality",
+      "status": "queued"
+    },
+    {
+      "slug": "chew-ice-daily",
+      "topic": "What happens if you chew ice every day?",
+      "title": "What Happens If You Chew Ice Every Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "wear-headphones-all-day",
+      "topic": "What happens if you wear headphones all day?",
+      "title": "What Happens If You Wear Headphones All Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "drink-only-milk",
+      "topic": "What happens if you drink only milk for a week?",
+      "title": "What Happens If You Drink Only Milk for a Week?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-dizzy",
+      "topic": "Why do you get dizzy when you stand up too fast?",
+      "title": "Why You Get Dizzy Standing Up Too Fast",
+      "status": "queued"
+    },
+    {
+      "slug": "why-tears-when-chopping-onions",
+      "topic": "Why do onions make you cry so fast?",
+      "title": "Why Onions Make You Cry in Seconds",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-sunburn",
+      "topic": "What actually happens to your skin during a sunburn?",
+      "title": "What Actually Happens During a Sunburn?",
+      "status": "queued"
+    },
+    {
+      "slug": "eat-late-at-night",
+      "topic": "What happens if you eat a huge meal right before bed?",
+      "title": "What Happens If You Eat Right Before Bed?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-muscles-sore",
+      "topic": "Why do your muscles hurt MORE two days after a workout?",
+      "title": "Why Muscles Hurt MORE Two Days Later",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-shiver",
+      "topic": "What actually happens inside when you shiver?",
+      "title": "Why Your Body Shivers When You Are Freezing",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-blush",
+      "topic": "What actually happens inside your face when you blush?",
+      "title": "Why Your Face Turns Red When Embarrassed",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-fever",
+      "topic": "Why does your body actually give you a fever?",
+      "title": "Why Your Body Gives You a Fever on Purpose",
+      "status": "queued"
+    },
+    {
+      "slug": "why-cuts-itch-healing",
+      "topic": "Why do scabs and healing cuts itch so much?",
+      "title": "Why Healing Cuts Itch Like Crazy",
+      "status": "queued"
+    },
+    {
+      "slug": "why-tongue-burns-hot-food",
+      "topic": "What happens when you burn your tongue on hot pizza?",
+      "title": "What Happens When You Burn Your Tongue?",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-when-stressed",
+      "topic": "What happens inside your body during chronic stress?",
+      "title": "What Chronic Stress Actually Does Inside You",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-cramps-running",
+      "topic": "Why do you get a side stitch when running?",
+      "title": "Why You Get a Side Stitch While Running",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-dehydrated",
+      "topic": "What happens inside your body when you are dehydrated?",
+      "title": "What Dehydration Actually Does to Your Brain",
+      "status": "queued"
+    },
+    {
+      "slug": "why-joints-pop-morning",
+      "topic": "Why do your joints crack and feel stiff every morning?",
+      "title": "Why Your Joints Feel So Stiff Every Morning",
+      "status": "queued"
+    },
+    {
+      "slug": "why-nose-runs-cold",
+      "topic": "Why does your nose run as soon as you step into the cold?",
+      "title": "Why Your Nose Runs in Freezing Weather",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-butterflies",
+      "topic": "Why do you feel butterflies in your stomach when nervous?",
+      "title": "Why You Feel Butterflies When You Are Nervous",
+      "status": "queued"
+    },
+    {
+      "slug": "why-hair-turns-gray",
+      "topic": "What actually makes your hair turn gray?",
+      "title": "What Actually Makes Your Hair Turn Gray?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-bruises-change-color",
+      "topic": "Why do bruises change from purple to green to yellow?",
+      "title": "Why Bruises Turn Purple, Green, and Yellow",
+      "status": "queued"
+    },
+    {
+      "slug": "why-fingers-pop-cold",
+      "topic": "Why do your hands and feet get cold first?",
+      "title": "Why Your Hands and Feet Freeze First",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-laughing",
+      "topic": "What actually happens inside your body when you laugh?",
+      "title": "What Laughing Actually Does Inside Your Body",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-motion-sick",
+      "topic": "Why do you get motion sick reading in a car?",
+      "title": "Why Reading in a Car Makes You Motion Sick",
+      "status": "queued"
+    },
+    {
+      "slug": "why-nails-grow-faster",
+      "topic": "Why do fingernails grow faster than toenails?",
+      "title": "Why Fingernails Grow Faster Than Toenails",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-wake-before-alarm",
+      "topic": "Why do you wake up 1 minute before your alarm?",
+      "title": "Why You Wake Up 1 Minute Before Your Alarm",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-when-you-cry",
+      "topic": "What actually happens inside your body when you cry?",
+      "title": "What Crying Actually Does Inside Your Body",
+      "status": "queued"
+    },
+    {
+      "slug": "why-voice-sounds-weird-recorded",
+      "topic": "Why does your own voice sound so weird on recordings?",
+      "title": "Why Your Recorded Voice Sounds So Weird",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-dark-circles",
+      "topic": "What actually causes dark circles under your eyes?",
+      "title": "What Really Causes Dark Circles Under Eyes",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-when-you-stretch",
+      "topic": "What actually happens inside your muscles when you stretch?",
+      "title": "What Stretching Actually Does to Your Muscles",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-canker-sores",
+      "topic": "What causes painful canker sores inside your mouth?",
+      "title": "Why Tiny Canker Sores Hurt So Much",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-fasting-24-hours",
+      "topic": "What happens inside your body during a 24-hour fast?",
+      "title": "What Happens During a 24-Hour Fast?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-charley-horse",
+      "topic": "Why do you suddenly get a painful calf cramp at night?",
+      "title": "Why Calf Cramps Strike Out of Nowhere at Night",
+      "status": "queued"
+    },
+    {
+      "slug": "why-skin-gets-tan",
+      "topic": "What actually happens to your skin when you tan?",
+      "title": "What Actually Happens When Your Skin Tans?",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-eating-garlic",
+      "topic": "Why does garlic breath last even after brushing your teeth?",
+      "title": "Why Garlic Breath Lasts After Brushing Teeth",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-sleepy-after-eating",
+      "topic": "Why do you get so sleepy after a big lunch?",
+      "title": "Why a Big Lunch Makes You Instantly Sleepy",
+      "status": "queued"
+    },
+    {
+      "slug": "why-heart-skips-a-beat",
+      "topic": "Why does your heart sometimes feel like it skipped a beat?",
+      "title": "Why Your Heart Feels Like It Skipped a Beat",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-snore",
+      "topic": "What actually happens in your throat when you snore?",
+      "title": "What Actually Happens Inside When You Snore",
+      "status": "queued"
+    },
+    {
+      "slug": "what-happens-skip-water-day",
+      "topic": "What happens if you drink zero water for 24 hours?",
+      "title": "Zero Water for 24 Hours: What Happens Inside?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-we-get-goosebumps-music",
+      "topic": "Why does an amazing song give you chills?",
+      "title": "Why Great Music Literally Gives You Chills",
+      "status": "queued"
+    },
+    {
+      "slug": "why-knees-crack-squatting",
+      "topic": "Why do your knees crack when you squat down?",
+      "title": "Why Your Knees Crack When You Squat",
+      "status": "queued"
     }
   ]
 }

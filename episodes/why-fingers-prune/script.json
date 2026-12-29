@@ -1,0 +1,47 @@
+{
+  "title": "Why Your Fingers Really Wrinkle in Water",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Biology Letters (2013), Kareklas et al. wet-object grip",
+    "Cleveland Clinic, Pruney Fingers"
+  ],
+  "lines": [
+    {
+      "text": "Wrinkly bath fingers are not just skin soaking up water like a sponge.",
+      "caps": "Not a *sponge | active *reflex"
+    },
+    {
+      "text": "After five minutes in water, your nervous system sends a deliberate command.",
+      "caps": "Nervous *system | sends *command"
+    },
+    {
+      "text": "Tiny blood vessels right beneath your fingertips constrict and shrink inward.",
+      "caps": "Blood *vessels | shrink *inward"
+    },
+    {
+      "text": "That pulls the outer skin down into neat little valleys and ridges.",
+      "caps": "Skin pulls *in | forms *ridges"
+    },
+    {
+      "text": "Scientists found those wrinkles act just like treads on a rain tire.",
+      "caps": "Just like *tires | drains *water"
+    },
+    {
+      "text": "They channel water away so you can grab wet objects much faster.",
+      "caps": "Grabs *wet items | way *faster"
+    },
+    {
+      "text": "People with damaged finger nerves do not even get wrinkles in water.",
+      "caps": "Nerve *driven | proven *fact"
+    },
+    {
+      "text": "Your hands literally switch into wet weather mode on autopilot.",
+      "caps": "Wet *mode | built-in *tread"
+    }
+  ]
+}

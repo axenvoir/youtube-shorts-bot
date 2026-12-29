@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Stop Blinking?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "American Academy of Ophthalmology, Why Do We Blink?",
+    "National Eye Institute, Dry Eye overview"
+  ],
+  "lines": [
+    {
+      "text": "If you stopped blinking, your vision would start blurring in just seconds.",
+      "caps": "Stop *blinking | vision *blurs"
+    },
+    {
+      "text": "Every blink spreads a thin tear film that keeps your eye smooth and clear.",
+      "caps": "Thin *tear film | smooth and *clear"
+    },
+    {
+      "text": "Because your cornea has no blood vessels, it also relies on tears for oxygen.",
+      "caps": "No blood *vessels | tears bring *oxygen"
+    },
+    {
+      "text": "Without fresh blinks, that moisture evaporates and leaves dry spots behind.",
+      "caps": "Moisture *evaporates | dry *spots form"
+    },
+    {
+      "text": "First you feel stinging, redness, and a strong reflex forcing your lids shut.",
+      "caps": "Stinging & *redness | forced *reflex"
+    },
+    {
+      "text": "If it went on longer, the dry surface could actually scratch very easily,",
+      "caps": "Dry *surface | *scratches easily"
+    },
+    {
+      "text": "raising the risk of eye infections and blurry light scatter.",
+      "caps": "Infection *risk | blurry *vision"
+    },
+    {
+      "text": "So right now, give your eyes a break and blink a few times.",
+      "caps": "Give eyes a *break | *blink now"
+    }
+  ]
+}

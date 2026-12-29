@@ -1,0 +1,47 @@
+{
+  "title": "Why Reading in a Car Makes You Motion Sick",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "CDC, Motion Sickness",
+    "Cleveland Clinic, Vestibular sensory conflict"
+  ],
+  "lines": [
+    {
+      "text": "Motion sickness happens because your eyes and inner ears disagree about moving.",
+      "caps": "Eyes & *ears | totally *disagree"
+    },
+    {
+      "text": "When you read your phone in a car, your eyes tell your brain you are sitting still.",
+      "caps": "Eyes say *still | locked on *screen"
+    },
+    {
+      "text": "Meanwhile, fluid inside your inner ear feels every single bump and turn.",
+      "caps": "Inner *ear | feels *motion"
+    },
+    {
+      "text": "Those clashing reports confuse your brain's balance center within minutes.",
+      "caps": "Clashing *reports | brain *confused"
+    },
+    {
+      "text": "One theory says your brain mistakes sensory mismatch for swallowing a toxin,",
+      "caps": "Thinks *toxin | hits *alarm"
+    },
+    {
+      "text": "triggering cold sweats, dizziness, and nausea to make you stop immediately.",
+      "caps": "Triggers *nausea | cold *sweats"
+    },
+    {
+      "text": "Looking out the front window at the horizon syncs your eyes and ears again.",
+      "caps": "Watch *horizon | syncs *senses"
+    },
+    {
+      "text": "Put the phone down, look ahead, and the clash clears fast.",
+      "caps": "Look *ahead | clears *fast"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Hold Your Pee Too Long?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Holding Your Pee",
+    "NIDDK, Bladder Infection (UTI)"
+  ],
+  "lines": [
+    {
+      "text": "Holding your pee once in a while will not burst your bladder, but habits matter.",
+      "caps": "Won't *burst | habits *matter"
+    },
+    {
+      "text": "Your bladder is a stretchy pouch that comfortably holds about two cups of liquid.",
+      "caps": "Holds *2 cups | stretchy *pouch"
+    },
+    {
+      "text": "As it fills, stretch sensors fire polite reminders straight to your brain.",
+      "caps": "Stretch *sensors | ping *brain"
+    },
+    {
+      "text": "If you ignore them for hours, your pelvic muscles have to clench nonstop.",
+      "caps": "Muscles *clench | nonstop *strain"
+    },
+    {
+      "text": "Stagnant urine sitting too long gives stray bacteria extra time to multiply,",
+      "caps": "Stagnant *urine | bacteria *grow"
+    },
+    {
+      "text": "which raises your odds of developing an uncomfortable urinary tract infection.",
+      "caps": "Raises *UTI | infection *risk"
+    },
+    {
+      "text": "Doing this daily for years can even weaken how completely your bladder empties.",
+      "caps": "Weaker *emptying | long-term *habit"
+    },
+    {
+      "text": "So when your body sends the signal, listen and take the break.",
+      "caps": "Listen to *body | take the *break"
+    }
+  ]
+}

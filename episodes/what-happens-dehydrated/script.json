@@ -1,0 +1,47 @@
+{
+  "title": "What Dehydration Actually Does to Your Brain",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Dehydration",
+    "Journal of the American College of Nutrition, Mild dehydration cognition"
+  ],
+  "lines": [
+    {
+      "text": "Losing just two percent of your body water already slows down your brain.",
+      "caps": "Just *2% down | slows *brain"
+    },
+    {
+      "text": "Because blood is mostly water, dehydration makes your blood volume slightly drop.",
+      "caps": "Blood *volume | starts *dropping"
+    },
+    {
+      "text": "Your heart has to beat faster just to deliver the same oxygen everywhere.",
+      "caps": "Heart beats *faster | works *harder"
+    },
+    {
+      "text": "Your kidneys get an emergency hormone signal to hold onto every drop they can,",
+      "caps": "Kidneys *conserve | every *drop"
+    },
+    {
+      "text": "which is why your urine turns darker yellow when you need fluids.",
+      "caps": "Darker *yellow | clear *clue"
+    },
+    {
+      "text": "Meanwhile, focus slips, headaches creep in, and workouts feel way harder.",
+      "caps": "Focus *slips | headaches *start"
+    },
+    {
+      "text": "By the time you feel parched, your body has already been compensating.",
+      "caps": "Already *behind | when *parched"
+    },
+    {
+      "text": "Steady small sips through the day keep your brain sharp.",
+      "caps": "Steady *sips | sharp *brain"
+    }
+  ]
+}

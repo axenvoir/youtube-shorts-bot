@@ -1,0 +1,47 @@
+{
+  "title": "Why You Get Dizzy Standing Up Too Fast",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Mayo Clinic, Orthostatic Hypotension",
+    "Cleveland Clinic, Dizziness on Standing"
+  ],
+  "lines": [
+    {
+      "text": "When you jump off the couch and your vision dims, gravity just beat your heart.",
+      "caps": "Gravity *won | vision *dims"
+    },
+    {
+      "text": "The instant you stand, gravity pulls blood straight down toward your legs.",
+      "caps": "Blood drops *down | to your *legs"
+    },
+    {
+      "text": "For a brief moment, less blood reaches your brain, dropping pressure fast.",
+      "caps": "Pressure *dips | less *brain flow"
+    },
+    {
+      "text": "That tiny dip causes lightheadedness and those starry spots in your sight.",
+      "caps": "Starry *spots | brief *dizzy"
+    },
+    {
+      "text": "Pressure sensors in your neck immediately sound the alarm to your brain.",
+      "caps": "Neck *sensors | sound *alarm"
+    },
+    {
+      "text": "Your heart beats faster and blood vessels squeeze tight to push blood back up.",
+      "caps": "Vessels *squeeze | blood *rises"
+    },
+    {
+      "text": "Being slightly dehydrated makes this head rush happen way more often.",
+      "caps": "*Dehydrated | happens *more"
+    },
+    {
+      "text": "Drink water and stand up one beat slower to skip the head rush.",
+      "caps": "Stand *slower | skip the *spin"
+    }
+  ]
+}

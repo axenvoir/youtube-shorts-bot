@@ -1,0 +1,47 @@
+{
+  "title": "What Actually Happens When You Crack Your Neck?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Is Cracking Your Neck Bad?",
+    "Harvard Health Publishing, Joint cavitation"
+  ],
+  "lines": [
+    {
+      "text": "That loud pop when you twist your neck is a gas bubble, just like your knuckles.",
+      "caps": "Just a *bubble | like *knuckles"
+    },
+    {
+      "text": "Your spine joints contain fluid, and stretching drops pressure until gas pops out.",
+      "caps": "Pressure *drops | gas *pops"
+    },
+    {
+      "text": "Right after, your brain releases a brief wave of relief that feels amazing.",
+      "caps": "Brief *relief | feels *good"
+    },
+    {
+      "text": "The catch is your neck also houses major nerves and vital blood vessels.",
+      "caps": "Major *nerves | vital *vessels"
+    },
+    {
+      "text": "Jerking your neck hard over and over can stretch ligaments too loose.",
+      "caps": "Ligaments *stretch | less *stable"
+    },
+    {
+      "text": "That makes your neck feel stiff again sooner, trapping you in a cracking loop.",
+      "caps": "Stiff *again | cracking *loop"
+    },
+    {
+      "text": "In rare extreme snaps, aggressive twisting has even irritated nearby arteries.",
+      "caps": "Rare *risk | nearby *arteries"
+    },
+    {
+      "text": "Slow gentle stretches relieve tightness without the risky snap.",
+      "caps": "Slow *stretches | zero *risk"
+    }
+  ]
+}

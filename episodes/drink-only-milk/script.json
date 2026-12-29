@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Drink Only Milk for a Week?",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard T.H. Chan School of Public Health, Milk and Dairy",
+    "NIH, Lactose Intolerance"
+  ],
+  "lines": [
+    {
+      "text": "Milk looks like a complete food, until you try living on nothing else.",
+      "caps": "Looks *complete | missing *key stuff"
+    },
+    {
+      "text": "For a couple days, its protein, fat, and calcium keep you surprisingly full.",
+      "caps": "Protein & *fat | keeps you *full"
+    },
+    {
+      "text": "Then the first problem hits: milk contains literally zero dietary fiber.",
+      "caps": "Zero *fiber | gut *slows down"
+    },
+    {
+      "text": "Your digestion slows to a crawl while high lactose can trigger heavy bloating.",
+      "caps": "High *lactose | heavy *bloating"
+    },
+    {
+      "text": "Around two thirds of adults worldwide digest lactose poorly after childhood.",
+      "caps": "Most *adults | struggle *lactose"
+    },
+    {
+      "text": "Milk is also super low in iron and vitamin C, leaving you sluggish.",
+      "caps": "Low *iron | no *vitamin C"
+    },
+    {
+      "text": "You would survive a week, just tired, gassy, and craving crunchy food.",
+      "caps": "Survive a *week | feel *sluggish"
+    },
+    {
+      "text": "Great as a drink, terrible as your entire menu.",
+      "caps": "Great *drink | bad full *diet"
+    }
+  ]
+}

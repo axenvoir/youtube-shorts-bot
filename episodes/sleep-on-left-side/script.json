@@ -1,0 +1,47 @@
+{
+  "title": "Why Sleeping on Your Left Side Helps Digestion",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Cleveland Clinic, Best Sleeping Position for Acid Reflux",
+    "American Journal of Gastroenterology"
+  ],
+  "lines": [
+    {
+      "text": "Sleeping on your left side actually uses gravity to protect your esophagus.",
+      "caps": "Left *side | uses *gravity"
+    },
+    {
+      "text": "Your stomach is not a straight bag, it curves naturally toward the left.",
+      "caps": "Stomach *curves | to the *left"
+    },
+    {
+      "text": "When you lie on your right, acid pools right up against the valve to your throat.",
+      "caps": "Right *side | acid *pools up"
+    },
+    {
+      "text": "That makes heartburn and late night reflux much easier to trigger.",
+      "caps": "*Heartburn rises | easy to *trigger"
+    },
+    {
+      "text": "Flip to your left side, and the main pouch sits lower than the exit valve.",
+      "caps": "Flip *left | pouch sits *lower"
+    },
+    {
+      "text": "So stomach acid stays tucked down where it belongs all night long.",
+      "caps": "Acid stays *down | all *night"
+    },
+    {
+      "text": "Studies show left side sleepers also clear stray acid back down faster.",
+      "caps": "Clears acid *faster | better *sleep"
+    },
+    {
+      "text": "Simple gravity trick, zero pills required.",
+      "caps": "Simple *gravity | zero *pills"
+    }
+  ]
+}

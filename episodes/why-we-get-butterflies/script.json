@@ -1,0 +1,47 @@
+{
+  "title": "Why You Feel Butterflies When You Are Nervous",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Harvard Health Publishing, The Gut-Brain Connection",
+    "Johns Hopkins Medicine, Enteric Nervous System"
+  ],
+  "lines": [
+    {
+      "text": "Butterflies in your stomach happen because your gut has its own mini nervous system.",
+      "caps": "Mini *brain | in your *gut"
+    },
+    {
+      "text": "Millions of nerve cells line your digestive tract and chat with your brain nonstop.",
+      "caps": "Millions of *nerves | direct *hotline"
+    },
+    {
+      "text": "When you get nervous or excited, your brain fires a quick fight or flight signal.",
+      "caps": "Nervous *spark | fight-or-*flight"
+    },
+    {
+      "text": "Blood immediately redirects away from your stomach toward your heart and leg muscles.",
+      "caps": "Blood *shifts | to your *muscles"
+    },
+    {
+      "text": "Meanwhile, stomach muscles tighten slightly, slowing digestion down for a moment.",
+      "caps": "Stomach *tightens | slows *down"
+    },
+    {
+      "text": "Your sensitive gut nerves detect that sudden shift as a light, fluttering wave.",
+      "caps": "Feels like *flutter | *butterflies"
+    },
+    {
+      "text": "That is why excitement and anxiety feel almost identical inside your belly.",
+      "caps": "Excitement = *same | body *signal"
+    },
+    {
+      "text": "One slow breath tells your gut everything is fine and the flutter fades.",
+      "caps": "Slow *breath | flutter *fades"
+    }
+  ]
+}

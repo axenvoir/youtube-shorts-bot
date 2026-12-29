@@ -1,0 +1,47 @@
+{
+  "title": "What Laughing Actually Does Inside Your Body",
+  "voice": "am_michael",
+  "speed": 1.0,
+  "lead": 0.35,
+  "outro": 1.0,
+  "gap": 0.25,
+  "music": "bed",
+  "sources": [
+    "Mayo Clinic, Stress relief from laughter",
+    "Cleveland Clinic, Health benefits of laughing"
+  ],
+  "lines": [
+    {
+      "text": "A real belly laugh is basically a ten second workout for your whole body.",
+      "caps": "Belly *laugh | 10-sec *workout"
+    },
+    {
+      "text": "The moment you laugh, your lungs pull in extra oxygen rich air fast.",
+      "caps": "Extra *oxygen | floods *lungs"
+    },
+    {
+      "text": "Your heart rate and blood pressure briefly jump, then drop into deep relaxation.",
+      "caps": "Heart *jumps | then *relaxes"
+    },
+    {
+      "text": "Inside your brain, endorphins surge while stress hormones like cortisol fall.",
+      "caps": "*Endorphins up | *cortisol down"
+    },
+    {
+      "text": "Your abs, diaphragm, and fifteen facial muscles all fire together at once.",
+      "caps": "15 facial *muscles | fire *together"
+    },
+    {
+      "text": "Even your blood vessels widen slightly, giving circulation a healthy little boost.",
+      "caps": "Vessels *widen | better *flow"
+    },
+    {
+      "text": "Laughing with others also releases oxytocin, strengthening social bonds fast.",
+      "caps": "Boosts *oxytocin | social *bond"
+    },
+    {
+      "text": "Turns out laughter really is one of the cheapest upgrades your body has.",
+      "caps": "Free *upgrade | laugh *often"
+    }
+  ]
+}
