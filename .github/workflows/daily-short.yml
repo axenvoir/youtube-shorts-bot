@@ -61,14 +61,18 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           YOUTUBE_PRIVACY: ${{ github.event.inputs.privacy || 'public' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          AUTO_QUEUE_MIN: "3"
         run: python3 scripts/run_daily.py
 
       - name: Commit updated TOPIC_LOG.md and TOPICS_QUEUE.json
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet TOPIC_LOG.md TOPICS_QUEUE.json; then
-            git add TOPIC_LOG.md TOPICS_QUEUE.json
+          git add TOPIC_LOG.md TOPICS_QUEUE.json episodes/
+          if ! git diff --cached --quiet; then
             git commit -m "chore: log published YouTube Short [skip ci]"
             git push
           fi
