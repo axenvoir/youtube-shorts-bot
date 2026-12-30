@@ -48,7 +48,9 @@
       "slug": "eat-spicy-food",
       "topic": "What happens if you eat super spicy food?",
       "title": "What Happens If You Eat Super Spicy Food?",
-      "status": "queued"
+      "status": "published",
+      "youtube_url": "https://www.youtube.com/watch?v=piKWiQoQSTc",
+      "published_at": "2026-12-30"
     },
     {
       "slug": "brain-freeze",
