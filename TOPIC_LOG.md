@@ -9,3 +9,4 @@
 | 2026-12-28 | What happens if you swallow your gum? | What Actually Happens If You Swallow Your Gum? | Yayınlandı (public) — https://www.youtube.com/watch?v=ih6v93QpIFg |
 | 2026-12-28 | What happens if you don't sleep for 3 days? | What Happens If You Don't Sleep for 3 Days? | Yayınlandı (public) — https://www.youtube.com/watch?v=4hbm696KDvs |
 | 2026-12-29 | What actually happens when you crack your knuckles? | What Actually Happens When You Crack Your Knuckles? | Yayınlandı (public) — https://www.youtube.com/watch?v=0Cw5p8nWHlQ |
+| 2026-12-30 | What happens if you drink only seawater? | What Happens If You Drink Only Seawater? | Yayınlandı (public) — https://www.youtube.com/watch?v=QlxzCaQiL40 |
