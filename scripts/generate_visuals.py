@@ -54,7 +54,7 @@ def detect_theme(blob: str) -> str:
     for name in ("space", "animals", "engineering"):
         if any(kw in low for kw in THEMES[name]["keywords"]):
             return name
-    return "body"
+    return "engineering"
 
 
 def build_prompt(subject: str, phase: str, theme: str) -> str:

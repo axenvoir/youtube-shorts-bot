@@ -29,7 +29,7 @@ OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemini-2.0-flash-e
 USER_AGENT = "youtube-shorts-bot/1.0 (+https://github.com/axenvoir/youtube-shorts-bot)"
 
 SYSTEM_PROMPT = """Sen Türkiye'nin en yüksek izlenme oranına sahip "Ne Olur?" ve popüler bilim YouTube Shorts kanalı için uzman bir senarist ve 2D HTML5 Canvas animatörüsün.
-Kanal 4 ana bilim kategorisinde dönüşümlü içerik üretir: (1) İnsan Vücudu, (2) Uzay & Fizik, (3) Hayvanlar & Doğa, (4) Mühendislik & Teknoloji.
+Kanal SADECE 3 ana bilim kategorisinde dönüşümlü içerik üretir: (1) Uzay & Fizik, (2) Hayvanlar & Doğa, (3) Mühendislik & Teknoloji. ASLA insan vücudu, organ, hastalık veya sağlık konusu üretme.
 
 SADECE tek bir geçerli JSON nesnesi döndür (markdown kod bloğu veya açıklama ekleme):
 {
@@ -38,7 +38,7 @@ SADECE tek bir geçerli JSON nesnesi döndür (markdown kod bloğu veya açıkla
   "title": "30-60 karakter arası merak uyandıran Türkçe başlık",
   "description": "2 kısa sürükleyici Türkçe paragraf (toplam 350 karakter altı).",
   "hashtags": "#shorts #bilim #ilginçbilgiler #neolur #merak",
-  "visual_theme": "body | space | animals | engineering",
+  "visual_theme": "space | animals | engineering",
   "visual_hint": "Short English 3D visual description for AI background image generation (e.g. 'human astronaut falling into Jupiter swirling orange clouds')",
   "sources": [
     "Güvenilir kaynak 1 (NASA, Cleveland Clinic, National Geographic, Nature vb.)",
@@ -102,7 +102,7 @@ def build_user_prompt(existing_slugs: set[str], existing_topics: set[str]) -> st
     slug_list = ", ".join(sorted(existing_slugs)) or "(yok)"
     topic_list = "\n".join(f"- {t}" for t in sorted(existing_topics)) or "- (yok)"
     return (
-        "4 ana kategoriden (İnsan Vücudu, Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji) "
+        "SADECE 3 ana kategoriden (Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji — insan vücudu veya sağlık konusu KESİNLİKLE OLMADAN) "
         "dönüşümlü olarak YEPYENİ, viral olabilecek bir Türkçe Shorts bölümü üret.\n\n"
         f"Şu mevcut slug'ları ASLA tekrar etme:\n{slug_list}\n\n"
         f"Şu mevcut konuları ASLA tekrar etme:\n{topic_list}\n\n"
@@ -271,7 +271,7 @@ def save_episode(ep: dict) -> Path:
         "outro": 0.65,
         "gap": 0.12,
         "music": "bed",
-        "visual_theme": str(ep.get("visual_theme", "body")).strip().lower(),
+        "visual_theme": str(ep.get("visual_theme", "space")).strip().lower(),
         "visual_hint": str(ep.get("visual_hint", ep["title"])).strip(),
         "sources": sources,
         "lines": [{"text": str(l["text"]).strip(), "caps": str(l["caps"]).strip()} for l in ep["lines"]],
