@@ -1,0 +1,50 @@
+{
+  "title": "Mariana Çukuru'nun Dibinde Ne Var?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "animals",
+  "visual_hint": "Deep ocean 3D bioluminescent cutaway of Mariana Trench 11km underwater with glowing translucent snailfish and submarine spotlight",
+  "sources": [
+    "NOAA Ocean Exploration",
+    "Woods Hole Oceanographic"
+  ],
+  "lines": [
+    {
+      "text": "Everest Dağı'nı Mariana Çukuru'na koysan zirvesi hâlâ su altında kalır.",
+      "caps": "Everest bile | *su altında kalır"
+    },
+    {
+      "text": "On bir kilometre derinlikteki basınç deniz seviyesinin tam bin katıdır.",
+      "caps": "Basınç tam | *bin katıdır"
+    },
+    {
+      "text": "Bu, vücudunun üzerinde elli adet yolcu uçağı durmasıyla aynıdır.",
+      "caps": "Elli yolcu | uçağı *ağırlığı"
+    },
+    {
+      "text": "Güneş ışığı buraya hiç ulaşmaz ve sıcaklık neredeyse sıfır derecedir.",
+      "caps": "Sıfır *güneş | dondurucu *soğuk"
+    },
+    {
+      "text": "Yine de imkânsız sanılan bu yerde şeffaf salyangoz balıkları yaşar.",
+      "caps": "Burada *şeffaf | balıklar *yaşar"
+    },
+    {
+      "text": "Hücreleri ezilmemek için özel kimyasallarla doludur ve kemikleri esnektir.",
+      "caps": "Kemikleri *esnek | *tasarlanmıştır"
+    },
+    {
+      "text": "Bilim insanlarını en çok üzen keşif ise dipte bulunan plastik poşetti.",
+      "caps": "Dipte bile | *plastik bulundu"
+    },
+    {
+      "text": "Yani insanlığın izi, Dünya'nın en ulaşılmaz noktasına bile varmış durumda.",
+      "caps": "En derine | bile *ulaşmışız"
+    }
+  ]
+}

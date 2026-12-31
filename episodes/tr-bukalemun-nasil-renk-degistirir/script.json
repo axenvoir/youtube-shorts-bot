@@ -1,0 +1,50 @@
+{
+  "title": "Bukalemunlar Neden Renk Değiştirir?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "animals",
+  "visual_hint": "Macro 3D glowing render of a colorful chameleon skin cross-section showing iridescent blue and gold photonic nanocrystals shifting light",
+  "sources": [
+    "University of Geneva Nature Communications",
+    "National Geographic"
+  ],
+  "lines": [
+    {
+      "text": "Bukalemunların sadece saklanmak için renk değiştirdiği bilgisi yanlıştır.",
+      "caps": "Saklanmak için | bilgisi *yanlıştır"
+    },
+    {
+      "text": "Asıl amaçları diğer bukalemunlarla konuşmak ve ruh hâllerini göstermektir.",
+      "caps": "Ruh hâllerini | *göstermek içindir"
+    },
+    {
+      "text": "Sakin bir bukalemun genelde yeşil kalır, ama sinirlendiğinde parlak sarı ve kırmızıya döner.",
+      "caps": "Sinirlenince | *parlak kırmızı olur"
+    },
+    {
+      "text": "Ayrıca üşüdüklerinde güneş ışığını daha çok çekmek için koyulaşırlar.",
+      "caps": "Üşüyünce rengi | *koyulaşır"
+    },
+    {
+      "text": "Peki derileri bu renk değişimini saniyeler içinde nasıl yapıyor?",
+      "caps": "Saniyeler içinde | *nasıl yapıyor"
+    },
+    {
+      "text": "Derilerinin altında boya değil, mikroskobik nano kristaller bulunur.",
+      "caps": "Altında *nano | kristaller *vardır"
+    },
+    {
+      "text": "Bukalemun derisini gerip gevşettikçe bu kristallerin aralığı değişir ve farklı ışık yansıtır.",
+      "caps": "Kristal aralığı | *ışığı değiştirir"
+    },
+    {
+      "text": "Yani bukalemun derisi, doğanın milyonlarca yıl önce icat ettiği canlı bir ekrandır.",
+      "caps": "Doğanın icat | ettiği *canlı ekran"
+    }
+  ]
+}

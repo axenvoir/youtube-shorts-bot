@@ -1,0 +1,50 @@
+{
+  "title": "Işık Hızında Yolculuk Yapsan Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Cinematic 3D futuristic spacecraft streaking through warped glowing blue starlight tunnel at near light speed",
+  "sources": [
+    "NASA Relativity",
+    "CERN Physics"
+  ],
+  "lines": [
+    {
+      "text": "Işık hızına ulaşabilseydin senin için zaman tamamen dururdu.",
+      "caps": "Senin için | *zaman dururdu"
+    },
+    {
+      "text": "Işık saniyede üç yüz bin kilometre yol alır, yani Dünya'yı bir saniyede yedi kez döner.",
+      "caps": "Bir saniyede | *yedi kez döner"
+    },
+    {
+      "text": "Ama kütlesi olan hiçbir cisim bu hıza tam olarak çıkamaz.",
+      "caps": "Hiçbir cisim | *tam çıkamaz"
+    },
+    {
+      "text": "Hızlandıkça gereken enerji sonsuza doğru büyür.",
+      "caps": "Gereken enerji | *sonsuza büyür"
+    },
+    {
+      "text": "Diyelim ki ışık hızının yüzde doksan dokuzuna kadar çıktın.",
+      "caps": "Yüzde doksan | dokuza *çıktın"
+    },
+    {
+      "text": "Etrafındaki tüm yıldızlar tam önünde parlak bir noktada toplanmış gibi görünürdü.",
+      "caps": "Yıldızlar önünde | *tek nokta olur"
+    },
+    {
+      "text": "Gemide sadece bir yıl geçirip döndüğünde Dünya'da yüzlerce yıl geçmiş olurdu.",
+      "caps": "Dünya'da *yüzlerce | yıl *geçerdi"
+    },
+    {
+      "text": "Yani ışık hızı aslında geleceğe açılan tek yönlü bir zaman makinesidir.",
+      "caps": "Geleceğe tek | yönlü *makine"
+    }
+  ]
+}

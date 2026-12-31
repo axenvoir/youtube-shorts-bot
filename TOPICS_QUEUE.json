@@ -133,6 +133,150 @@
       "status": "queued"
     },
     {
+      "slug": "tr-ay-yok-olursa",
+      "topic": "Ay aniden yok olursa Dünya'ya ne olur?",
+      "title": "Ay Aniden Yok Olursa Dünya'ya Ne Olur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-mariana-cukuru-basinci",
+      "topic": "Mariana Çukuru'nun en dibinde ne var?",
+      "title": "Mariana Çukuru'nun Dibinde Ne Var?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-telefon-yuzde-yuz-sarj",
+      "topic": "Telefonu gece boyu şarjda bırakmak bataryayı bozar mı?",
+      "title": "Telefonu Gece Boyu Şarjda Bırakmak Zararlı mı?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-uzayda-giysisiz-kalmak",
+      "topic": "Uzayda koruyucu kıyafet olmadan kalırsan ne olur?",
+      "title": "Uzayda Kıyafetsiz Kalırsan Ne Olur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-tardigrad-neden-olmez",
+      "topic": "Uzayda bile hayatta kalan su ayısı (tardigrad) nasıl ölmez?",
+      "title": "Uzayda Bile Ölmeyen Canlı: Su Ayısı!",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-ucaklar-neden-beyaz",
+      "topic": "Yolcu uçakları neden neredeyse hep beyaz boyanır?",
+      "title": "Uçaklar Neden Neredeyse Hep Beyazdır?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-isik-hizinda-gitsen",
+      "topic": "Işık hızında yolculuk yapabilsen ne olurdu?",
+      "title": "Işık Hızında Yolculuk Yapsan Ne Olur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-karincalar-neden-olmez-dusunce",
+      "topic": "Karınca gökdelenden düşerse neden ölmez?",
+      "title": "Karınca Gökdelenden Düşerse Neden Ölmez?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-internet-kablolari-okyanus",
+      "topic": "İnternetin yüzde 99'u neden okyanus dibindeki kablolardan geçiyor?",
+      "title": "İnternetin %99'u Neden Okyanus Dibinde?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-saturn-halkalari-yok-oluyor",
+      "topic": "Satürn'ün halkaları neden hızla yok oluyor?",
+      "title": "Satürn'ün Halkaları Neden Yok Oluyor?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-cita-neden-cabuk-yorulur",
+      "topic": "Çita neden sadece 30 saniye tam hızda koşabilir?",
+      "title": "Çita Neden Sadece 30 Saniye Koşabilir?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-gokdelenler-neden-sallanir",
+      "topic": "Dev gökdelenler rüzgarda neden bilerek sallanacak şekilde yapılır?",
+      "title": "Dev Gökdelenler Rüzgarda Neden Sallanır?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-marsa-gitmek-kac-ay",
+      "topic": "Mars'a gitsen orada 1 gün nasıl geçer?",
+      "title": "Mars'a Gitsen Orada 1 Gün Nasıl Geçer?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-mavi-balina-kalbi",
+      "topic": "Mavi balinanın sesi neden 1.000 kilometre uzaktan duyulur?",
+      "title": "Mavi Balinanın Sesi Neden 1.000 km Duyulur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-nukleer-santral-buhari",
+      "topic": "Nükleer santral bacalarından çıkan şey duman mı?",
+      "title": "Nükleer Santral Bacasından Çıkan Duman mı?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-dunya-iki-kat-buyuse",
+      "topic": "Dünya 2 kat daha büyük olsaydı ne olurdu?",
+      "title": "Dünya 2 Kat Büyük Olsaydı Ne Olur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-elektrikli-yilan-baligi",
+      "topic": "Elektrikli yılan balığı kendini neden çarpmıyor?",
+      "title": "Elektrikli Yılan Balığı Kendini Neden Çarpmaz?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-gps-saatleri-neden-kayar",
+      "topic": "Einstein olmasa telefonundaki GPS neden her gün hata verirdi?",
+      "title": "Einstein Olmasa GPS Neden Hata Verirdi?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-venuste-bir-gun",
+      "topic": "Venüs'te 1 gün neden 1 yıldan daha uzundur?",
+      "title": "Venüs'te 1 Gün Neden 1 Yıldan Uzun?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-bukalemun-nasil-renk-degistirir",
+      "topic": "Bukalemunlar gerçekten kamuflaj için mi renk değiştirir?",
+      "title": "Bukalemunlar Neden Renk Değiştirir?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-denizaltilar-nasil-dalar",
+      "topic": "Denizaltı okyanus dibinde neden ezilmez ve nasıl tekrar yükselir?",
+      "title": "Denizaltı Okyanus Dibinde Neden Ezilmez?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-asteroit-dunyaya-carparsa",
+      "topic": "Dev bir asteroit Dünya'ya doğru gelse onu durdurabilir miyiz?",
+      "title": "Dev Bir Asteroit Dünya'ya Çarparsa?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-volkan-lavina-cop-atmak",
+      "topic": "Dünyadaki tüm çöpleri aktif bir yanardağa atsak ne olur?",
+      "title": "Yanardağa Tüm Çöpleri Atsak Ne Olur?",
+      "status": "queued"
+    },
+    {
+      "slug": "tr-hizli-tren-havada-gider",
+      "topic": "Raylara hiç değmeden saatte 600 km giden maglev treni nasıl çalışır?",
+      "title": "Raylara Hiç Değmeden 600 km Giden Tren!",
+      "status": "queued"
+    },
+    {
       "slug": "fall-into-jupiter",
       "topic": "What happens if you fall into Jupiter?",
       "title": "What Happens If You Fall Into Jupiter?",

@@ -1,0 +1,50 @@
+{
+  "title": "Raylara Hiç Değmeden 600 km Giden Tren!",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "engineering",
+  "visual_hint": "3D futuristic maglev bullet train levitating above glowing blue magnetic rails with cyan electromagnetic field lines",
+  "sources": [
+    "JR Central Maglev",
+    "MIT Engineering"
+  ],
+  "lines": [
+    {
+      "text": "Bu tren raylara hiç değmeden saatte altı yüz kilometre hıza çıkabiliyor.",
+      "caps": "Raylara değmeden | *600 km hız"
+    },
+    {
+      "text": "Maglev adı verilen bu araçlarda bildiğimiz tekerlek ve ray sürtünmesi yoktur.",
+      "caps": "Tekerlek ve | *sürtünme yoktur"
+    },
+    {
+      "text": "Tren, rayın yaklaşık on santimetre üzerinde dev mıknatıslarla havada asılı durur.",
+      "caps": "On santim | *havada süzülür"
+    },
+    {
+      "text": "Tıpkı iki mıknatısın aynı kutuplarının birbirini itmesi gibi tren yukarı kalkar.",
+      "caps": "Mıknatıslar treni | *yukarı iter"
+    },
+    {
+      "text": "Yan duvarlardaki elektromıknatıslar ise saniyede yüzlerce kez kutup değiştirir.",
+      "caps": "Kutuplar hızla | *değişir"
+    },
+    {
+      "text": "Öndeki mıknatıs treni çekerken arkadaki iter ve araç ok gibi fırlar.",
+      "caps": "Önden çeker | *arkadan iter"
+    },
+    {
+      "text": "Sürtünme olmadığı için hem inanılmaz sessizdir hem de parçaları kolay aşınmaz.",
+      "caps": "İnanılmaz *sessiz | *aşınma yok"
+    },
+    {
+      "text": "Japonya'da altı yüz üç kilometreye ulaşan bu teknoloji geleceğin karayolu uçağıdır.",
+      "caps": "Geleceğin *yer | *uçağıdır"
+    }
+  ]
+}

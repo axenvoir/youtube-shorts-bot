@@ -1,0 +1,12 @@
+Title:
+Einstein Olmasa GPS Neden Hata Verirdi?
+
+Description:
+Telefonundaki harita uygulaması her saniye Einstein'ın görelilik teorisini kullanıyor. Kullanmasa konumun günde 11 km şaşardı!
+
+Sources:
+- NASA GPS Relativity
+- Physics Central
+
+Hashtags:
+#shorts #teknoloji #fizik #einstein #bilim

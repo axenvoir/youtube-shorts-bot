@@ -1,0 +1,50 @@
+{
+  "title": "Uzayda Bile Ölmeyen Canlı: Su Ayısı!",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "animals",
+  "visual_hint": "Ultra sharp 3D electron microscope render of a glowing cyan tardigrade water bear floating in starry space",
+  "sources": [
+    "ESA Tardigrades in Space",
+    "National Geographic"
+  ],
+  "lines": [
+    {
+      "text": "Dünya'nın en dayanıklı canlısı yarım milimetreden bile küçüktür.",
+      "caps": "Yarım milimetreden | *daha küçük"
+    },
+    {
+      "text": "Su ayısı olarak bilinen tardigradlar yüz elli derece sıcakta bile ölmez.",
+      "caps": "Yüz elli derecede | *bile ölmez"
+    },
+    {
+      "text": "Eksi iki yüz yetmiş derece soğukta ve uzay boşluğunda hayatta kalabilirler.",
+      "caps": "Uzay boşluğunda | *yaşayabilirler"
+    },
+    {
+      "text": "İnsan için ölümcül olan radyasyonun bin katına dayanabilirler.",
+      "caps": "Bin kat | *radyasyona dayanır"
+    },
+    {
+      "text": "Peki bu küçücük canlı bunu nasıl başarıyor?",
+      "caps": "Bunu nasıl | *başarıyor"
+    },
+    {
+      "text": "Tehlike anında suyunu atıp büzüşür ve kendini cam gibi bir zırhla kaplar.",
+      "caps": "Kendini *cam | zırhla *kaplar"
+    },
+    {
+      "text": "Bu uyku hâlinde otuz yıl boyunca yemek ve su olmadan bekleyebilir.",
+      "caps": "Otuz yıl | *susuz bekler"
+    },
+    {
+      "text": "Üzerine tek bir damla su değdiği an kaldığı yerden yürümeye devam eder.",
+      "caps": "Tek damla | suyla *uyanır"
+    }
+  ]
+}

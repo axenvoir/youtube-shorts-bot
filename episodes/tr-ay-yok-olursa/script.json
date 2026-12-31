@@ -1,0 +1,50 @@
+{
+  "title": "Ay Aniden Yok Olursa Dünya'ya Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Cinematic 3D view of Earth from space with glowing ocean tides collapsing as the Moon dissolves into stardust",
+  "sources": [
+    "NASA Moon Science",
+    "Royal Observatory Greenwich"
+  ],
+  "lines": [
+    {
+      "text": "Ay şu an yok olsa Dünya'nın mevsimleri tamamen çıldırırdı.",
+      "caps": "Mevsimler | *tamamen çıldırır"
+    },
+    {
+      "text": "İlk anda gecelerimiz şu ankinden binlerce kat daha karanlık olurdu.",
+      "caps": "Geceler *binlerce | kat *kararır"
+    },
+    {
+      "text": "Okyanuslardaki gelgitler yüzde yetmiş beş oranında zayıflardı.",
+      "caps": "Gelgitler | *yüzde 75 düşer"
+    },
+    {
+      "text": "Kıyı ekosistemleri ve okyanus akıntıları birkaç yıl içinde çökerdi.",
+      "caps": "Okyanus *akıntıları | *çökerdi"
+    },
+    {
+      "text": "Ama asıl felaket daha yavaş gelir: Ay Dünya'nın eğimini sabit tutuyor.",
+      "caps": "Ay Dünya'nın | *dengesini tutar"
+    },
+    {
+      "text": "Ay olmadan gezegenimiz topaç gibi yalpalamaya başlardı.",
+      "caps": "Gezegenimiz | *topaç gibi yalpalar"
+    },
+    {
+      "text": "Ekvator buzullarla kaplanırken kutuplar kavurucu çöllere dönebilirdi.",
+      "caps": "Kutuplar *çöle | *dönebilirdi"
+    },
+    {
+      "text": "Yani Ay sadece güzel bir manzara değil, Dünya'nın sessiz denge çarkıdır.",
+      "caps": "Dünya'nın sessiz | *denge çarkı"
+    }
+  ]
+}
