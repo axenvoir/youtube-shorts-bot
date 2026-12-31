@@ -50,7 +50,9 @@ jobs:
           key: faceless-shorts-${{ runner.os }}-v1
 
       - name: Run skill setup (Python env, Kokoro, Whisper)
-        run: bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
+        run: |
+          bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
+          bash .agents/skills/ai-antigravity-video-skill/scripts/py -m pip install -q edge-tts
 
       - name: Install YouTube API dependencies
         run: python3 -m pip install -r requirements.txt
@@ -65,6 +67,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           AUTO_QUEUE_MIN: "3"
+          YOUTUBE_LANGUAGE: "tr"
         run: python3 scripts/run_daily.py
 
       - name: Commit updated TOPIC_LOG.md and TOPICS_QUEUE.json
