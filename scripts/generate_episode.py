@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
-"""Automatic YouTube Shorts episode generator for axenvoir/youtube-shorts-bot.
+"""Automatic Turkish YouTube Shorts episode generator for axenvoir/youtube-shorts-bot.
 
-Generates new 2D Inside Out episodes (script.json, shots.js, metadata.txt) and
-appends them to TOPICS_QUEUE.json using free-tier LLM APIs with automatic fallback:
-  1. Google Gemini API  (GEMINI_API_KEY)
-  2. Groq API           (GROQ_API_KEY)
-  3. OpenRouter API     (OPENROUTER_API_KEY)
-
-Zero external pip dependencies (uses Python stdlib urllib.request).
-Validates JSON structure, deduplication against TOPIC_LOG.md & TOPICS_QUEUE.json,
-and runs `node --input-type=module --check` on generated shots.js before saving.
+Generates new 2D/Hybrid Inside Out Turkish science episodes (script.json, shots.js, metadata.txt)
+and appends them to TOPICS_QUEUE.json using free-tier LLM APIs (Gemini, Groq, OpenRouter).
 """
 from __future__ import annotations
 
@@ -35,58 +28,56 @@ OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemini-2.0-flash-e
 
 USER_AGENT = "youtube-shorts-bot/1.0 (+https://github.com/axenvoir/youtube-shorts-bot)"
 
-SYSTEM_PROMPT = """You are an expert science YouTube Shorts writer and 2D HTML5 Canvas animator for a global English "What Happens If...?" curiosity & science channel covering 4 pillars: (1) Space & Physics, (2) Animals & Nature, (3) Engineering & Everyday Tech, and (4) Human Body & Biology.
+SYSTEM_PROMPT = """Sen Türkiye'nin en yüksek izlenme oranına sahip "Ne Olur?" ve popüler bilim YouTube Shorts kanalı için uzman bir senarist ve 2D HTML5 Canvas animatörüsün.
+Kanal 4 ana bilim kategorisinde dönüşümlü içerik üretir: (1) İnsan Vücudu, (2) Uzay & Fizik, (3) Hayvanlar & Doğa, (4) Mühendislik & Teknoloji.
 
-Return ONLY a single valid JSON object (no markdown fences, no commentary) with this exact schema:
+SADECE tek bir geçerli JSON nesnesi döndür (markdown kod bloğu veya açıklama ekleme):
 {
-  "slug": "kebab-case-ascii-slug",
-  "topic": "What happens if ...?",
-  "title": "35-60 character click-worthy English title",
-  "description": "2 short engaging paragraphs (under 350 chars total).",
-  "hashtags": "#shorts #humanbody #science #whathappensif #biology",
+  "slug": "tr-kebab-case-ascii-slug",
+  "topic": "Ne olur ...?",
+  "title": "30-60 karakter arası merak uyandıran Türkçe başlık",
+  "description": "2 kısa sürükleyici Türkçe paragraf (toplam 350 karakter altı).",
+  "hashtags": "#shorts #bilim #ilginçbilgiler #neolur #merak",
+  "visual_theme": "body | space | animals | engineering",
+  "visual_hint": "Short English 3D visual description for AI background image generation (e.g. 'human astronaut falling into Jupiter swirling orange clouds')",
   "sources": [
-    "Authoritative source 1 (e.g. Cleveland Clinic, Mayo Clinic, Harvard Health, NIH, peer-reviewed journal)",
-    "Authoritative source 2"
+    "Güvenilir kaynak 1 (NASA, Cleveland Clinic, National Geographic, Nature vb.)",
+    "Güvenilir kaynak 2"
   ],
   "lines": [
-    { "text": "Spoken line 1...", "caps": "Short *hook | two *chunks" }
+    { "text": "Konuşulan Türkçe cümle 1...", "caps": "Kısa *kanca | iki *kelime" }
   ],
   "shots_js": "// full ES module code for src/shots.js"
 }
 
-STRICT CONTENT RULES:
-1. Exactly 8 objects in "lines", total spoken words across all 8 lines between 85 and 115 words (~35 seconds).
-2. Line 0 MUST hook immediately in the first 2 seconds with a surprising claim/consequence. NEVER start with "Hey guys", "Did you know", or "Welcome back".
-3. Write simple, universal global English (A2-B1 level, easy for non-native viewers & YouTube Auto-Dubbing). Use metric units (liters, °C, hours—never Fahrenheit or gallons). Include a mid-video twist at line 4, and write line 7 so it loops smoothly back into line 0. Accurate science, no gore.
-4. Every "caps" string uses pipe-separated 1-3 word chunks with an asterisk before the highlighted word, e.g. "Pull the *finger | space gets *wider".
-5. "title" must be 30 to 60 characters. "slug" must be lowercase letters, numbers, and hyphens only (3-32 chars).
+KESİN İÇERİK KURALLARI:
+1. "lines" içinde TAM OLARAK 8 nesne olsun; 8 satırdaki toplam kelime sayısı 65 ile 110 kelime arasında olsun (~32-38 saniye).
+2. 0. satır ilk 2 saniyede şaşırtıcı bir soru veya sonuçla doğrudan konuya girsin. ASLA "Merhaba arkadaşlar", "Biliyor muydunuz" gibi girişler yapma.
+3. Doğal, akıcı, günlük Türkçe kullan (metrik birimler: km, °C, litre). 4. satırda şaşırtıcı bir kırılma/bilgi ver, 7. satırı başa döngü olacak şekilde bağla.
+4. Her "caps" dizesinde `|` ile ayrılmış 1-3 kelimelik parçalar ve vurgulu kelimenin başında `*` olsun, örn: "Basınç *20 kat | aniden *artar".
+5. "title" 25-60 karakter arası olsun. "slug" sadece küçük ASCII harf, rakam ve tire içersin (`tr-` ile başlasın, 5-34 karakter).
 
-STRICT shots_js RULES (CRITICAL - MUST PASS node --input-type=module --check):
-1. Start with these exact 3 import lines:
+KESİN shots_js KURALLARI (node --input-type=module --check GEÇMELİ):
+1. Şu 3 import satırıyla başla:
    import { ctx, C, W, H, clamp, lerp, seg, eo, eio, eob, rnd, rr, circle, ell, bigText } from './core/lib.js';
    import { L, Wd, T } from './core/timing.js';
    import * as K from './core/kit.js';
-2. Export `export function buildShots()` returning `{ shots: S, cues: CUES }`.
-3. Define helpers inside `buildShots()`:
+2. `export function buildShots()` fonksiyonu `{ shots: S, cues: CUES }` döndürsün.
+3. İçinde şu yardımcıları tanımla:
    const S = [], CUES = [];
    const add = (o) => (S.push(o), o);
    const cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
    const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
-4. Add exactly 8 shots (`S01` through `S08`) placed with `cut(0)` .. `cut(7)`.
-5. ONLY use these verified Kit & Lib functions/constants:
-   - Colors: C.red, C.cyan, C.yellow, C.white, C.ink (and hex strings like '#1E4E5F')
-   - Shapes/Text: rr(x,y,w,h,r), circle(x,y,r), ell(x,y,rx,ry,rot), bigText(txt,x,y,size,color,rot,scale)
-   - Kit: K.room(), K.xray(t), K.man({ x, y, s, arm, eyes, mouth, brow }), K.ARM.point / K.ARM.up / K.ARM.wave, K.pill(text, x, y, size, bg, fg, scale), K.redX(x, y, scale, alpha), K.shockLines(x, y, radius, alpha), K.stopwatch(x, y, scale, angle)
-   - Cues: 'whoosh', 'pop', 'slam', 'tock', 'slide'
-6. Keep all labels/pills above y=1050 so they never collide with the caption zone (y=1250-1550).
-7. Avoid unescaped apostrophes inside single-quoted JS strings (use double quotes for strings containing contractions like "DON'T").
+4. `cut(0)` .. `cut(7)` ile TAM 8 sahne (`S01`..`S08`) ekle. Ekrandaki `K.pill` ve `bigText` etiketleri TÜRKÇE ve kısa (1-3 kelime) olsun.
+5. SADECE şu doğrulanmış fonksiyonları kullan: C.red, C.cyan, C.yellow, C.white, C.ink, rr, circle, ell, bigText, K.room(), K.xray(t), K.man({x,y,s,arm,eyes,mouth,brow}), K.ARM.point/up/wave, K.pill, K.redX, K.shockLines, K.stopwatch.
+6. Tüm etiketleri y=1050 üzerinde tut (altyazı bölgesi y=1250-1550 ile çakışmasın).
+7. Tek tırnaklı JS dizelerinde kesme işareti (`'`) kullanma; gerekirse çift tırnak kullan.
 """
 
 
 def load_existing_topics_and_slugs() -> tuple[set[str], set[str]]:
     slugs: set[str] = set()
     topics: set[str] = set()
-
     if QUEUE_FILE.exists():
         data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
         for item in data.get("queue", []):
@@ -94,33 +85,28 @@ def load_existing_topics_and_slugs() -> tuple[set[str], set[str]]:
                 slugs.add(item["slug"].strip().lower())
             if item.get("topic"):
                 topics.add(item["topic"].strip().lower())
-
     if EPISODES_DIR.is_dir():
         for child in EPISODES_DIR.iterdir():
             if child.is_dir():
                 slugs.add(child.name.strip().lower())
-
     if LOG_FILE.exists():
         for line in LOG_FILE.read_text(encoding="utf-8").splitlines():
             if line.startswith("|"):
                 parts = [p.strip().lower() for p in line.split("|")]
                 if len(parts) >= 3 and parts[2] and parts[2] not in ("konu", "---"):
                     topics.add(parts[2])
-
     return slugs, topics
 
 
 def build_user_prompt(existing_slugs: set[str], existing_topics: set[str]) -> str:
-    slug_list = ", ".join(sorted(existing_slugs)) or "(none)"
-    topic_list = "\n".join(f"- {t}" for t in sorted(existing_topics)) or "- (none)"
+    slug_list = ", ".join(sorted(existing_slugs)) or "(yok)"
+    topic_list = "\n".join(f"- {t}" for t in sorted(existing_topics)) or "- (yok)"
     return (
-        "Create ONE brand-new, viral-worthy global English 'What Happens If...?' or 'How Does ... Actually Work?' Short episode. Rotate across Space & Physics, Animals & Nature, Engineering & Tech, and Human Body so the channel never gets stuck on one topic.\n\n"
-        f"DO NOT repeat or overlap with any of these existing slugs:\n{slug_list}\n\n"
-        f"DO NOT repeat or overlap with any of these existing topics:\n{topic_list}\n\n"
-        "Pick a fresh, high-retention global topic (examples: black holes, deep ocean creatures, airplane physics, skyscrapers, lightning, human body mysteries, volcanoes, robotics, etc. — "
-        "drinking only milk, skipping sleep, eating ice, holding urine, cold plunge, loud headphones, sugar rush, etc. — "
-        "strictly avoiding anything already listed above).\n"
-        "Return ONLY the raw JSON object."
+        "4 ana kategoriden (İnsan Vücudu, Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji) "
+        "dönüşümlü olarak YEPYENİ, viral olabilecek bir Türkçe Shorts bölümü üret.\n\n"
+        f"Şu mevcut slug'ları ASLA tekrar etme:\n{slug_list}\n\n"
+        f"Şu mevcut konuları ASLA tekrar etme:\n{topic_list}\n\n"
+        "Sadece ham JSON nesnesini döndür."
     )
 
 
@@ -144,10 +130,7 @@ def call_gemini(user_prompt: str, api_key: str) -> str:
     payload = {
         "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
         "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-        "generationConfig": {
-            "temperature": 0.85,
-            "responseMimeType": "application/json",
-        },
+        "generationConfig": {"temperature": 0.85, "responseMimeType": "application/json"},
     }
     res = http_post_json(url, {}, payload)
     candidates = res.get("candidates") or []
@@ -178,24 +161,16 @@ def call_openai_compatible(url: str, api_key: str, model: str, user_prompt: str,
 
 
 def call_any_provider(user_prompt: str) -> tuple[str, str]:
-    providers: list[tuple[str, callable]] = []
-
+    providers = []
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
         providers.append((f"gemini:{GEMINI_MODEL}", lambda: call_gemini(user_prompt, gemini_key)))
-
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
         providers.append((
             f"groq:{GROQ_MODEL}",
-            lambda: call_openai_compatible(
-                "https://api.groq.com/openai/v1/chat/completions",
-                groq_key,
-                GROQ_MODEL,
-                user_prompt,
-            ),
+            lambda: call_openai_compatible("https://api.groq.com/openai/v1/chat/completions", groq_key, GROQ_MODEL, user_prompt),
         ))
-
     openrouter_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if openrouter_key:
         providers.append((
@@ -208,21 +183,16 @@ def call_any_provider(user_prompt: str) -> tuple[str, str]:
                 extra_headers={"HTTP-Referer": "https://github.com/axenvoir/youtube-shorts-bot"},
             ),
         ))
-
     if not providers:
-        raise RuntimeError(
-            "No LLM API key configured. Set GEMINI_API_KEY (recommended), GROQ_API_KEY, or OPENROUTER_API_KEY."
-        )
-
-    errors: list[str] = []
+        raise RuntimeError("No LLM API key configured.")
+    errors = []
     for name, fn in providers:
         try:
-            print(f"[generate_episode] Requesting new episode from {name}...", flush=True)
+            print(f"[generate_episode] Requesting new Turkish episode from {name}...", flush=True)
             return name, fn()
         except Exception as exc:
             print(f"[generate_episode] Provider {name} failed: {exc}", file=sys.stderr, flush=True)
             errors.append(f"{name}: {exc}")
-
     raise RuntimeError("All LLM providers failed: " + " | ".join(errors))
 
 
@@ -236,30 +206,25 @@ def strip_code_fences(raw: str) -> str:
 
 def validate_episode(ep: dict, existing_slugs: set[str], existing_topics: set[str]) -> list[str]:
     errs: list[str] = []
-    required = ["slug", "topic", "title", "description", "hashtags", "sources", "lines", "shots_js"]
-    for key in required:
+    for key in ("slug", "topic", "title", "description", "hashtags", "sources", "lines", "shots_js"):
         if key not in ep or not ep[key]:
             errs.append(f"Missing or empty field: {key}")
     if errs:
         return errs
-
     slug = str(ep["slug"]).strip().lower()
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+){1,6}", slug):
         errs.append(f"Invalid slug format: {slug!r}")
     if slug in existing_slugs:
         errs.append(f"Duplicate slug: {slug}")
-
     topic = str(ep["topic"]).strip()
     if topic.lower() in existing_topics:
         errs.append(f"Duplicate topic: {topic}")
-
     title = str(ep["title"]).strip()
-    if not (20 <= len(title) <= 68):
+    if not (18 <= len(title) <= 68):
         errs.append(f"Title length out of range ({len(title)}): {title!r}")
-
     lines = ep["lines"]
     if not isinstance(lines, list) or not (6 <= len(lines) <= 10):
-        errs.append(f"Expected 6-10 lines, got {type(lines).__name__} len={len(lines) if isinstance(lines, list) else 0}")
+        errs.append(f"Expected 6-10 lines, got {len(lines) if isinstance(lines, list) else 0}")
     else:
         total_words = 0
         for idx, line in enumerate(lines):
@@ -268,25 +233,17 @@ def validate_episode(ep: dict, existing_slugs: set[str], existing_topics: set[st
                 continue
             total_words += len(str(line["text"]).split())
             if "*" not in str(line["caps"]):
-                errs.append(f"Line {idx} caps missing * highlight: {line['caps']!r}")
-        if not (65 <= total_words <= 140):
+                errs.append(f"Line {idx} caps missing * highlight")
+        if not (50 <= total_words <= 135):
             errs.append(f"Word count out of range: {total_words}")
-
     shots_js = str(ep["shots_js"])
     if "export function buildShots()" not in shots_js:
-        errs.append("shots_js missing `export function buildShots()`")
-
+        errs.append("shots_js missing export function buildShots()")
     node_bin = shutil.which("node")
     if node_bin:
-        res = subprocess.run(
-            [node_bin, "--input-type=module", "--check"],
-            input=shots_js,
-            text=True,
-            capture_output=True,
-        )
+        res = subprocess.run([node_bin, "--input-type=module", "--check"], input=shots_js, text=True, capture_output=True)
         if res.returncode != 0:
             errs.append(f"shots_js Node syntax error: {res.stderr.strip()[:300]}")
-
     return errs
 
 
@@ -294,12 +251,10 @@ def save_episode(ep: dict) -> Path:
     slug = str(ep["slug"]).strip().lower()
     ep_dir = EPISODES_DIR / slug
     ep_dir.mkdir(parents=True, exist_ok=True)
-
     sources = [str(s).strip() for s in ep["sources"] if str(s).strip()]
     hashtags = str(ep["hashtags"]).strip()
     if "#shorts" not in hashtags.lower():
         hashtags = "#shorts " + hashtags
-
     metadata_txt = (
         f"Title:\n{ep['title'].strip()}\n\n"
         f"Description:\n{ep['description'].strip()}\n\n"
@@ -307,28 +262,22 @@ def save_episode(ep: dict) -> Path:
         f"Hashtags:\n{hashtags}\n"
     )
     (ep_dir / "metadata.txt").write_text(metadata_txt, encoding="utf-8")
-
     script_json = {
         "title": ep["title"].strip(),
-        "voice": "am_michael",
+        "lang": "tr",
+        "voice": "tr-TR-AhmetNeural",
         "speed": 1.08,
         "lead": 0.20,
         "outro": 0.65,
         "gap": 0.12,
         "music": "bed",
+        "visual_theme": str(ep.get("visual_theme", "body")).strip().lower(),
+        "visual_hint": str(ep.get("visual_hint", ep["title"])).strip(),
         "sources": sources,
-        "lines": [
-            {"text": str(l["text"]).strip(), "caps": str(l["caps"]).strip()}
-            for l in ep["lines"]
-        ],
+        "lines": [{"text": str(l["text"]).strip(), "caps": str(l["caps"]).strip()} for l in ep["lines"]],
     }
-    (ep_dir / "script.json").write_text(
-        json.dumps(script_json, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
-
+    (ep_dir / "script.json").write_text(json.dumps(script_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (ep_dir / "shots.js").write_text(str(ep["shots_js"]).strip() + "\n", encoding="utf-8")
-
     queue_data = json.loads(QUEUE_FILE.read_text(encoding="utf-8")) if QUEUE_FILE.exists() else {"queue": []}
     queue_data.setdefault("queue", []).append({
         "slug": slug,
@@ -336,10 +285,7 @@ def save_episode(ep: dict) -> Path:
         "title": ep["title"].strip(),
         "status": "queued",
     })
-    QUEUE_FILE.write_text(
-        json.dumps(queue_data, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    QUEUE_FILE.write_text(json.dumps(queue_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return ep_dir
 
 
@@ -348,33 +294,25 @@ def generate_one(existing_slugs: set[str], existing_topics: set[str], dry_run: b
     for attempt in range(1, 4):
         prompt = build_user_prompt(existing_slugs, existing_topics)
         if last_errors:
-            prompt += "\n\nPrevious attempt had validation errors—fix ALL of them:\n- " + "\n- ".join(last_errors)
+            prompt += "\n\nÖnceki denemedeki hataları düzelt:\n- " + "\n- ".join(last_errors)
         provider, raw = call_any_provider(prompt)
         try:
             ep = json.loads(strip_code_fences(raw))
         except json.JSONDecodeError as exc:
             last_errors = [f"Invalid JSON from {provider}: {exc}"]
-            print(f"[generate_episode] Attempt {attempt}/3 JSON error: {exc}", file=sys.stderr, flush=True)
             continue
-
         errs = validate_episode(ep, existing_slugs, existing_topics)
         if errs:
             last_errors = errs
-            print(f"[generate_episode] Attempt {attempt}/3 validation failed: {errs}", file=sys.stderr, flush=True)
             continue
-
         slug = ep["slug"].strip().lower()
         existing_slugs.add(slug)
         existing_topics.add(ep["topic"].strip().lower())
-
         if not dry_run:
             ep_dir = save_episode(ep)
             print(f"[generate_episode] Saved {slug} -> {ep_dir} (via {provider})", flush=True)
-        else:
-            print(f"[generate_episode] DRY-RUN OK: {slug} ({ep['title']}) via {provider}", flush=True)
         return ep
-
-    raise RuntimeError(f"Failed to generate a valid episode after 3 attempts: {last_errors}")
+    raise RuntimeError(f"Failed to generate valid Turkish episode after 3 attempts: {last_errors}")
 
 
 def count_queued() -> int:
@@ -385,24 +323,19 @@ def count_queued() -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Auto-generate 2D YouTube Shorts episodes into TOPICS_QUEUE.json")
-    parser.add_argument("--count", type=int, default=0, help="Generate exactly N new episodes")
-    parser.add_argument("--ensure-min", type=int, default=0, help="Top up queue if queued count < M")
-    parser.add_argument("--max-new", type=int, default=2, help="Maximum new episodes to generate in a single --ensure-min run")
-    parser.add_argument("--dry-run", action="store_true", help="Generate and validate without writing files")
+    parser = argparse.ArgumentParser(description="Auto-generate Turkish 2D YouTube Shorts episodes")
+    parser.add_argument("--count", type=int, default=0)
+    parser.add_argument("--ensure-min", type=int, default=0)
+    parser.add_argument("--max-new", type=int, default=2)
+    parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
-
     to_generate = args.count
     if args.ensure_min > 0:
         queued = count_queued()
         needed = max(0, args.ensure_min - queued)
         to_generate = min(needed, max(1, args.max_new)) if needed > 0 else 0
-        print(f"[generate_episode] Queued={queued}, target_min={args.ensure_min}, will_generate={to_generate}", flush=True)
-
     if to_generate <= 0:
-        print("[generate_episode] Queue already healthy; nothing to generate.", flush=True)
         return 0
-
     existing_slugs, existing_topics = load_existing_topics_and_slugs()
     for _ in range(to_generate):
         generate_one(existing_slugs, existing_topics, dry_run=args.dry_run)

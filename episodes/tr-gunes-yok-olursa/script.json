@@ -1,0 +1,50 @@
+{
+  "title": "Güneş Aniden Yok Olursa Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Cinematic 3D view of Earth plunging into sudden darkness in deep space as the distant Sun vanishes with glowing light rays fading",
+  "sources": [
+    "NASA Science",
+    "Cornell Ask an Astronomer"
+  ],
+  "lines": [
+    {
+      "text": "Güneş şu an yok olsa bunu sekiz dakika boyunca fark etmezsin.",
+      "caps": "Sekiz *dakika | fark *etmezsin"
+    },
+    {
+      "text": "Çünkü Güneş ışığının Dünya'ya ulaşması tam sekiz dakika yirmi saniye sürer.",
+      "caps": "Işık *sekiz | dakikada *gelir"
+    },
+    {
+      "text": "Süre dolduğu anda gökyüzü aniden zifiri karanlığa gömülür.",
+      "caps": "Gökyüzü aniden | *kararır"
+    },
+    {
+      "text": "Aynı saniyede kütleçekimi de biter ve Dünya düz çizgide uzaya savrulur.",
+      "caps": "Dünya uzaya | *savrulur"
+    },
+    {
+      "text": "Bitkilerde fotosentez durur ama oksijen hemen bitmez.",
+      "caps": "Fotosentez | *anında durur"
+    },
+    {
+      "text": "Bir yıl içinde yüzey sıcaklığı eksi yetmiş derecenin altına iner.",
+      "caps": "Sıcaklık *eksi | yetmişe *iner"
+    },
+    {
+      "text": "Okyanusların üstü tamamen donar, sadece en dipte sıcak sular kalır.",
+      "caps": "Okyanuslar | *tamamen donar"
+    },
+    {
+      "text": "Kısacası her sabah gördüğümüz o ışık, gezegenimizin tek canlılık kalkanı.",
+      "caps": "Gezegenimizin | *yaşam kalkanı"
+    }
+  ]
+}

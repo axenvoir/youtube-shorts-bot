@@ -1,0 +1,50 @@
+{
+  "title": "Mikrodalga Yemeği İçten Dışa mı Isıtır?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "engineering",
+  "visual_hint": "3D technical cutaway of a microwave oven emitting glowing blue electromagnetic waves vibrating water molecules inside food",
+  "sources": [
+    "FDA Microwave Oven Radiation",
+    "MIT Physics"
+  ],
+  "lines": [
+    {
+      "text": "Mikrodalga yemeği içten dışa ısıtır bilgisi tamamen yanlıştır.",
+      "caps": "İçten dışa | bilgisi *yanlıştır"
+    },
+    {
+      "text": "Cihaz, yemeğin içindeki su moleküllerini saniyede milyarlarca kez titreştirir.",
+      "caps": "Su *moleküllerini | *titreştirir"
+    },
+    {
+      "text": "Bu hızlı hareket sürtünme yaratır ve yemeği ısıtan şey tam budur.",
+      "caps": "Sürtünme | *ısıyı yaratır"
+    },
+    {
+      "text": "Dalgalar yemeğin içine sadece birkaç santimetre derinliğe kadar girebilir.",
+      "caps": "Sadece birkaç | *santim girer"
+    },
+    {
+      "text": "Peki bazen yemeğin dışı yanarken ortası neden buz gibi kalır?",
+      "caps": "Ortası neden | *buz gibi kalır"
+    },
+    {
+      "text": "Çünkü fırının içinde dalgaların zayıf kaldığı soğuk noktalar oluşur.",
+      "caps": "İçeride *soğuk | noktalar *oluşur"
+    },
+    {
+      "text": "Dönen cam tabla da yemeği sürekli bu sıcak bölgelerden geçirmek içindir.",
+      "caps": "Dönen tabla | *bunun içindir"
+    },
+    {
+      "text": "Yemeği tabağın ortasına değil kenarına koyarsan çok daha eşit ısınır.",
+      "caps": "Kenara *koyarsan | *eşit ısınır"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "title": "Jüpiter'e Düşsen Sana Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Astronaut falling through giant glowing swirling orange and white storm clouds of planet Jupiter in deep space",
+  "sources": [
+    "NASA Jet Propulsion Laboratory",
+    "ESA Space Science"
+  ],
+  "lines": [
+    {
+      "text": "Jüpiter'e inmeye çalışsan ayak basacak hiçbir zemin bulamazsın.",
+      "caps": "Ayak basacak | *zemin yok"
+    },
+    {
+      "text": "Önce eksi yüz kırk derecelik zehirli amonyak bulutlarından geçersin.",
+      "caps": "Amonyak *bulutu | eksi *140 derece"
+    },
+    {
+      "text": "Saatte altı yüz kilometreyi aşan fırtınalar seni savurur.",
+      "caps": "Saatte *600 km | dev *fırtına"
+    },
+    {
+      "text": "Derine indikçe atmosfer basıncı okyanus dibinin binlerce katına ulaşır.",
+      "caps": "Basınç *binlerce | kat *artar"
+    },
+    {
+      "text": "Ama asıl şok burada: gazlar basınçla sıvı metalik hidrojene dönüşür.",
+      "caps": "Gazlar *sıvı | metale *dönüşür"
+    },
+    {
+      "text": "Çekirdeğe yaklaştığında sıcaklık Güneş yüzeyini bile geride bırakır.",
+      "caps": "Sıcaklık *Güneş'i | bile *geçer"
+    },
+    {
+      "text": "Özel bir kapsülde bile saniyeler içinde ezilip buharlaşırsın.",
+      "caps": "Saniyeler içinde | *buharlaşırsın"
+    },
+    {
+      "text": "Çünkü Jüpiter bir kaya değil, ucu bucağı olmayan dev bir gaz fırtınası.",
+      "caps": "Kaya değil | dev *gaz fırtınası"
+    }
+  ]
+}

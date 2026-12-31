@@ -1,0 +1,50 @@
+{
+  "title": "Köpekbalıkları Yüzmeyi Bırakırsa Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "animals",
+  "visual_hint": "3D underwater cinematic close-up of a great white shark swimming through glowing blue oxygen currents flowing over its gills",
+  "sources": [
+    "Smithsonian Ocean",
+    "NOAA Fisheries"
+  ],
+  "lines": [
+    {
+      "text": "Bazı köpekbalıkları yüzmeyi bırakırsa dakikalar içinde boğulur.",
+      "caps": "Yüzmeyi *bırakırsa | *boğulur"
+    },
+    {
+      "text": "Büyük beyaz gibi türlerin solungaçlarına su pompalayan kasları yoktur.",
+      "caps": "Su pompalayan | *kasları yoktur"
+    },
+    {
+      "text": "Oksijen alabilmek için ağzı açık şekilde sürekli ileri yüzmek zorundadırlar.",
+      "caps": "Sürekli *ileri | yüzmek *zorunda"
+    },
+    {
+      "text": "Ayrıca diğer balıklar gibi havayla dolu yüzme keseleri de bulunmaz.",
+      "caps": "Yüzme *keseleri | de *bulunmaz"
+    },
+    {
+      "text": "Ama şaşırtıcı gerçek şu: tüm köpekbalıkları böyle değildir.",
+      "caps": "Tüm türler | *böyle değildir"
+    },
+    {
+      "text": "Hemşire köpekbalığı gibi türler okyanus dibinde hareketsiz dinlenebilir.",
+      "caps": "Dipte *hareketsiz | dinlenebilirler"
+    },
+    {
+      "text": "Sürekli yüzenler ise beyinlerinin yarısını dinlendirerek yarı uykuda kalır.",
+      "caps": "Yarı *uykuda | yüzmeye *devam eder"
+    },
+    {
+      "text": "Yani büyük beyaz için durmak yok, hayatta kalmak harekete bağlı.",
+      "caps": "Hayatta kalmak | *harekete bağlı"
+    }
+  ]
+}

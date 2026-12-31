@@ -1,0 +1,50 @@
+{
+  "title": "Dünya 1 Saniyeliğine Dursa Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Dramatic 3D view of planet Earth from orbit with massive glowing atmospheric wind shockwaves sweeping across continents",
+  "sources": [
+    "NASA Earth Observatory",
+    "Smithsonian Magazine"
+  ],
+  "lines": [
+    {
+      "text": "Dünya bir saniyeliğine dursa hepimiz doğuya doğru fırlardık.",
+      "caps": "Doğuya doğru | *fırlardık"
+    },
+    {
+      "text": "Çünkü gezegenimiz ekvatorda saatte bin altı yüz yetmiş kilometreyle dönüyor.",
+      "caps": "Saatte *1.670 km | hızla *dönüyor"
+    },
+    {
+      "text": "Araba ani fren yapınca öne savrulman gibi yerdeki her şey savrulur.",
+      "caps": "Ani *fren | etkisi *yaratır"
+    },
+    {
+      "text": "Atmosfer dönmeye devam edeceği için ses hızını aşan rüzgarlar eser.",
+      "caps": "Ses hızını | aşan *rüzgarlar"
+    },
+    {
+      "text": "Ama şaşırtıcı bir istisna var: tam kutup noktalarında hız neredeyse sıfırdır.",
+      "caps": "Kutuplarda hız | neredeyse *sıfır"
+    },
+    {
+      "text": "Okyanus suları ise kıtaların içine doğru dev dalgalar hâlinde taşar.",
+      "caps": "Okyanuslar | *kıtalara taşar"
+    },
+    {
+      "text": "Sadece bir saniyelik duruş bile yeryüzünün şeklini sonsuza dek değiştirirdi.",
+      "caps": "Yeryüzünü | *sonsuza dek değiştirir"
+    },
+    {
+      "text": "Neyse ki uzayda Dünya'ya ani fren yaptıracak bir güç yok.",
+      "caps": "Ani *fren | yapacak güç *yok"
+    }
+  ]
+}

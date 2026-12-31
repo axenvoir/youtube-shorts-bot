@@ -1,0 +1,50 @@
+{
+  "title": "3 Gün Boyunca Hiç Uyumazsan Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "body",
+  "visual_hint": "3D medical X-ray of a tired human brain with flickering blue neural sparks and glowing clock showing 72 hours",
+  "sources": [
+    "Sleep Foundation",
+    "NIH"
+  ],
+  "lines": [
+    {
+      "text": "Üç gün hiç uyumazsan beynin uyanıkken bile rüya görmeye başlar.",
+      "caps": "Uyanıkken bile | *rüya görürsün"
+    },
+    {
+      "text": "İlk yirmi dört saatte tepki süren alkollü bir sürücü kadar yavaşlar.",
+      "caps": "Tepki süren | *ciddi yavaşlar"
+    },
+    {
+      "text": "Kırk sekizinci saatte beynin senden habersiz mikro uykulara kapanır.",
+      "caps": "Senden habersiz | *mikro uyku"
+    },
+    {
+      "text": "Gözlerin açık olsa bile birkaç saniyeliğine bilincin tamamen gider.",
+      "caps": "Gözlerin açık | *bilincin gider"
+    },
+    {
+      "text": "Yetmiş ikinci saatte ise gerçeklik algın ciddi şekilde bozulur.",
+      "caps": "Gerçeklik *algın | hızla *bozulur"
+    },
+    {
+      "text": "Olmayan gölgeler görmeye ve basit kelimeleri unutmaya başlarsın.",
+      "caps": "Olmayan *gölgeler | görmeye *başlarsın"
+    },
+    {
+      "text": "Çünkü beynin sadece uyurken günün zehirli atıklarını temizleyebilir.",
+      "caps": "Beyin sadece | *uyurken temizlenir"
+    },
+    {
+      "text": "Yani uykudan çalmak zaman kazandırmaz, doğrudan zihninden eksiltir.",
+      "caps": "Zaman *kazandırmaz | zihninden *eksiltir"
+    }
+  ]
+}

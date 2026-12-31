@@ -1,0 +1,50 @@
+{
+  "title": "Sadece Şeker Yersen Vücuduna Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "body",
+  "visual_hint": "3D medical visualization of glowing sugar crystals entering bloodstream causing bright dopamine spike in brain then rapid crash",
+  "sources": [
+    "Harvard T.H. Chan School of Public Health",
+    "WHO"
+  ],
+  "lines": [
+    {
+      "text": "Sadece şeker yersen ilk yarım saatte kendini harika hissedersin.",
+      "caps": "İlk yarım saat | *harika hissettirir"
+    },
+    {
+      "text": "Kan şekerin hızla fırlar ve beynin yoğun dopamin salgılar.",
+      "caps": "Beynin yoğun | *dopamin salgılar"
+    },
+    {
+      "text": "Hemen ardından pankreasın şekeri düşürmek için bolca insülin gönderir.",
+      "caps": "Pankreas bolca | *insülin gönderir"
+    },
+    {
+      "text": "Bir saat içinde enerjin dibe vurur ve yeniden tatlı istersin.",
+      "caps": "Enerjin aniden | *dibe vurur"
+    },
+    {
+      "text": "Asıl tehlike üçüncü günde başlar: vücudun protein ve vitamin bulamaz.",
+      "caps": "Protein ve | *vitamin biter"
+    },
+    {
+      "text": "Kasların onarılamaz, karaciğerin ise fazla şekeri yağa dönüştürmeye başlar.",
+      "caps": "Fazla şeker | *yağa dönüşür"
+    },
+    {
+      "text": "Bağışıklık sistemin zayıflar ve odaklanman belirgin şekilde bozulur.",
+      "caps": "Odaklanman | *hızla bozulur"
+    },
+    {
+      "text": "Şeker hızlı bir kıvılcımdır ama vücudunu tek başına ayakta tutamaz.",
+      "caps": "Hızlı kıvılcım | ama *yetmez"
+    }
+  ]
+}

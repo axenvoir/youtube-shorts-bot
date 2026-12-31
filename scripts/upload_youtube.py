@@ -1,17 +1,5 @@
 #!/usr/bin/env python3
-"""Upload a vertical video (YouTube Short) via YouTube Data API v3.
-
-Reads OAuth credentials from environment variables:
-  - YOUTUBE_CLIENT_ID
-  - YOUTUBE_CLIENT_SECRET
-  - YOUTUBE_REFRESH_TOKEN
-
-Example:
-  python3 scripts/upload_youtube.py \
-    --video renders/hold-breath-3-min.mp4 \
-    --metadata renders/hold-breath-3-min.txt \
-    --privacy public
-"""
+"""Upload a vertical video (YouTube Short) via YouTube Data API v3."""
 from __future__ import annotations
 
 import argparse
@@ -44,9 +32,8 @@ def parse_metadata_file(path: Path) -> tuple[str, str, list[str]]:
 
     tags = [t.lstrip("#").strip() for t in hashtags_raw.split() if t.startswith("#")]
     if not tags:
-        tags = ["shorts", "science", "humanbody"]
+        tags = ["shorts", "bilim", "ilginçbilgiler"]
 
-    # Ensure #shorts is present in description for Shorts classification
     if "#shorts" not in description.lower():
         description = f"{description}\n\n{' '.join('#' + t for t in tags)}".strip()
     elif hashtags_raw not in description:
@@ -95,6 +82,7 @@ def upload_video(
     if not video_path.is_file():
         raise FileNotFoundError(f"Video file not found: {video_path}")
 
+    lang = (os.environ.get("YOUTUBE_LANGUAGE") or "tr").strip() or "tr"
     youtube = get_youtube_service()
     body = {
         "snippet": {
@@ -102,8 +90,8 @@ def upload_video(
             "description": description,
             "tags": tags,
             "categoryId": category_id,
-            "defaultLanguage": "en",
-            "defaultAudioLanguage": "en",
+            "defaultLanguage": lang,
+            "defaultAudioLanguage": lang,
         },
         "status": {
             "privacyStatus": privacy,
@@ -129,7 +117,7 @@ def upload_video(
 
     video_id = response["id"]
     url = f"https://www.youtube.com/watch?v={video_id}"
-    print(f"UPLOAD_OK id={video_id} url={url} privacy={privacy}", flush=True)
+    print(f"UPLOAD_OK id={video_id} url={url} privacy={privacy} lang={lang}", flush=True)
     return video_id
 
 

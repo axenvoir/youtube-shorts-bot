@@ -1,0 +1,50 @@
+{
+  "title": "Asansörün Halatı Koparsa Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "engineering",
+  "visual_hint": "3D technical cutaway of a modern elevator shaft showing multiple thick steel cables and glowing mechanical safety brakes gripping steel rails",
+  "sources": [
+    "ASME Safety Code for Elevators",
+    "MIT Engineering"
+  ],
+  "lines": [
+    {
+      "text": "Filmlerdeki gibi bir asansörün halatı kopunca kabin aşağı çakılmaz.",
+      "caps": "Kabin aşağı | *asla çakılmaz"
+    },
+    {
+      "text": "Öncelikle modern asansörler tek değil, sekiz kadar çelik halatla taşınır.",
+      "caps": "Sekiz *çelik | halatla *taşınır"
+    },
+    {
+      "text": "Üstelik bu halatlardan tek biri bile dolu kabini rahatça taşıyabilir.",
+      "caps": "Tek bir halat | *kabini taşır"
+    },
+    {
+      "text": "Diyelim ki hepsi birden koptu, yine de serbest düşüş yaşanmaz.",
+      "caps": "Hepsi kopsa | bile *düşmez"
+    },
+    {
+      "text": "Çünkü kabin normalden hızlı indiğinde mekanik hız regülatörü devreye girer.",
+      "caps": "Hız *regülatörü | devreye *girer"
+    },
+    {
+      "text": "Bu parça elektrik kesik olsa bile raylara çelik kıskaçları kilitler.",
+      "caps": "Raylara *çelik | kıskaç *kilitler"
+    },
+    {
+      "text": "Kuyunun en dibinde de darbeyi emen dev hidrolik tamponlar vardır.",
+      "caps": "Dipte dev | *hidrolik tampon"
+    },
+    {
+      "text": "Yani asansörler, sanılanın aksine dünyadaki en güvenli ulaşım aracıdır.",
+      "caps": "Dünyadaki en | *güvenli araç"
+    }
+  ]
+}

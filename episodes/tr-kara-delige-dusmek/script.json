@@ -1,0 +1,50 @@
+{
+  "title": "Bir Kara Deliğe Düşsen Ne Olur?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "space",
+  "visual_hint": "Cinematic 3D black hole with glowing orange accretion disk bending starlight around an astronaut approaching the event horizon",
+  "sources": [
+    "NASA Black Holes",
+    "ESA"
+  ],
+  "lines": [
+    {
+      "text": "Bir kara deliğe düşsen dışarıdan bakan biri seni donmuş görür.",
+      "caps": "Dışarıdan bakan | *donmuş görür"
+    },
+    {
+      "text": "Olay ufkuna yaklaştıkça kütleçekimi zamanı aşırı derecede yavaşlatır.",
+      "caps": "Kütleçekimi | *zamanı yavaşlatır"
+    },
+    {
+      "text": "Sen içeri doğru hızla düşerken dış dünyada yüzyıllar geçebilir.",
+      "caps": "Dış dünyada | *yüzyıllar geçer"
+    },
+    {
+      "text": "Olay ufkunu geçtiğin anda artık ışık bile geri kaçamaz.",
+      "caps": "Artık *ışık | bile *kaçamaz"
+    },
+    {
+      "text": "Sonra fiziğin en tuhaf olayı başlar: spagettileşme etkisi.",
+      "caps": "En tuhaf olay: | *spagettileşme"
+    },
+    {
+      "text": "Ayaklarına etki eden çekim, başına etki edenden milyonlarca kat güçlüdür.",
+      "caps": "Ayakların *milyon | kat fazla *çekilir"
+    },
+    {
+      "text": "Bu fark seni incecik bir atom ipine dönüşene kadar uzatır.",
+      "caps": "İncecik bir | *ipe dönüşürsün"
+    },
+    {
+      "text": "Ve kara deliğin merkezinde bildiğimiz tüm fizik yasaları sona erer.",
+      "caps": "Fizik yasaları | *sona erer"
+    }
+  ]
+}

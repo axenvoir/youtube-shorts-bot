@@ -1,0 +1,50 @@
+{
+  "title": "Ahtapotların Neden 3 Kalbi ve 9 Beyni Var?",
+  "lang": "tr",
+  "voice": "tr-TR-AhmetNeural",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "visual_theme": "animals",
+  "visual_hint": "Bioluminescent 3D cutaway of a deep sea octopus glowing with three cyan hearts and neural networks along eight tentacles",
+  "sources": [
+    "Woods Hole Oceanographic Institution",
+    "National Geographic"
+  ],
+  "lines": [
+    {
+      "text": "Bir ahtapotun vücudunda tam üç kalp ve dokuz beyin bulunur.",
+      "caps": "Üç *kalp | dokuz *beyin"
+    },
+    {
+      "text": "İki kalp kanı solungaçlara, üçüncü kalp ise tüm vücuda pompalar.",
+      "caps": "İki kalp | *solungaçlara pompalar"
+    },
+    {
+      "text": "Kanları demir değil bakır içerdiği için kırmızı değil mavidir.",
+      "caps": "Kanları kırmızı | değil *mavidir"
+    },
+    {
+      "text": "Fakat ilginç bir detay var: ahtapot yüzerken ana kalbi atmayı bırakır.",
+      "caps": "Yüzerken ana | kalbi *durur"
+    },
+    {
+      "text": "Bu yüzden yüzmek onları çabuk yorar ve yürümeyi tercih ederler.",
+      "caps": "Yüzmek onları | *çabuk yorar"
+    },
+    {
+      "text": "Sinir hücrelerinin çoğu kafasında değil, sekiz kolunun içine dağılmıştır.",
+      "caps": "Her kol kendi | *kararını verir"
+    },
+    {
+      "text": "Yani her kol dokunduğu nesneyi ana beyne sormadan inceleyebilir.",
+      "caps": "Ana beyne | *sormadan çalışır"
+    },
+    {
+      "text": "Ahtapotlar Dünya'daki en sıra dışı zekâya sahip canlılardan biridir.",
+      "caps": "Sıra dışı | *okyanus zekâsı"
+    }
+  ]
+}
