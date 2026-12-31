@@ -1,0 +1,19 @@
+name: Apply Audit Fix
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply E2E audit fixes
+        run: |
+          python3 scripts/apply_audit_fix.txt
+          rm -f scripts/apply_audit_fix.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix: E2E audit fixes (shots.js id/at/hasBg, Turkish Unicode captions, setup.sh uv edge-tts) [skip ci]"
+          git push
