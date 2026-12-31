@@ -1,0 +1,47 @@
+{
+  "title": "Why Charging to 100% Ages Your Phone Battery",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "Battery University, How to Prolong Lithium-based Batteries",
+    "Apple / Android Optimized Battery Charging docs"
+  ],
+  "lines": [
+    {
+      "text": "Leaving your phone at one hundred percent all night slowly stresses its battery chemistry.",
+      "caps": "*100% | stresses *battery"
+    },
+    {
+      "text": "Inside your phone, lithium ions shuttle back and forth between two thin layers.",
+      "caps": "Lithium *ions | move *layers"
+    },
+    {
+      "text": "Charging from zero to eighty percent is easy, like finding open seats in a cinema.",
+      "caps": "0 to *80% | easy *flow"
+    },
+    {
+      "text": "Wait, pushing that final twenty percent forces ions in under much higher voltage.",
+      "caps": "Final *20% | high *voltage"
+    },
+    {
+      "text": "Higher voltage plus extra heat gradually forms tiny permanent deposits that steal capacity.",
+      "caps": "Heat + *voltage | steals *life"
+    },
+    {
+      "text": "That is why modern phones pause around eighty percent overnight until right before you wake.",
+      "caps": "Pauses at *80% | smart *charge"
+    },
+    {
+      "text": "Keeping your battery mostly between twenty and eighty percent can stretch its lifespan years.",
+      "caps": "*20-80 rule | lasts *years"
+    },
+    {
+      "text": "Heat is a battery's worst enemy, which is why...",
+      "caps": "Avoid *heat | smart *charge"
+    }
+  ]
+}

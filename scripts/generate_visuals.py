@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Optional free 3D/X-ray background visual generator for hybrid Inside Out Shorts.
+"""Optional free 3D/cutaway background visual generator for hybrid Shorts.
 
-Generates 4 cohesive 9:16 3D medical/X-ray illustrations for a project's script.json
-and writes proj_dir/assets/manifest.json so main.js can render them with Ken Burns
-motion behind the vector overlays and captions.
-
-Free providers (tried in order, zero pip dependencies):
-  1. Pollinations.ai free Flux endpoint (no API key needed)
+Automatically adapts 3D art direction to the episode's pillar:
+  - Space & Physics
+  - Animals & Nature
+  - Engineering & Tech
+  - Human Body & Biology (default)
 
 Fails gracefully: if network or image validation fails, cleans up manifest.json
 so the video still renders cleanly using the upgraded 2D Canvas engine.
@@ -26,8 +25,34 @@ USER_AGENT = "youtube-shorts-bot/1.0 (+https://github.com/axenvoir/youtube-short
 def is_valid_image(data: bytes) -> bool:
     if len(data) < 12_000:
         return False
-    # JPEG or PNG magic header
     return data.startswith(b"\xff\xd8\xff") or data.startswith(b"\x89PNG\r\n\x1a\n")
+
+
+def detect_visual_style(title: str, lines_text: str) -> str:
+    blob = f"{title} {lines_text}".lower()
+    if any(w in blob for w in ("jupiter", "earth", "space", "planet", "sun", "moon", "black hole", "mars", "gravity", "asteroid", "orbit", "galaxy")):
+        return (
+            "cinematic 3D space science documentary render, dramatic cosmic lighting, glowing cyan telemetry aura, "
+            "deep space navy background, ultra sharp volumetric detail, vertical 9:16 composition, centered subject, "
+            "NO text, NO words, NO letters, NO watermark"
+        )
+    if any(w in blob for w in ("shark", "shrimp", "octopus", "bee", "cheetah", "whale", "spider", "animal", "ocean", "ant", "dolphin", "eagle")):
+        return (
+            "cinematic 3D wildlife documentary render with glowing X-ray biology highlight, crisp studio lighting, "
+            "deep ocean or dark natural background, ultra sharp detail, vertical 9:16 composition, centered subject, "
+            "NO text, NO words, NO letters, NO watermark"
+        )
+    if any(w in blob for w in ("airplane", "plane", "engine", "microwave", "elevator", "submarine", "bridge", "rocket", "lightning", "phone", "battery", "car", "train")):
+        return (
+            "cinematic 3D engineering cutaway render, glowing cyan and amber mechanical interior, dark technical studio "
+            "background, ultra sharp volumetric lighting, vertical 9:16 composition, centered subject, "
+            "NO text, NO words, NO letters, NO watermark"
+        )
+    return (
+        "cinematic 3D medical scientific illustration, glowing cyan and warm coral X-ray cutaway, "
+        "clean dark navy studio background, ultra sharp volumetric lighting, Pixar-meets-anatomical 3D render, "
+        "vertical 9:16 composition, centered subject, NO text, NO words, NO letters, NO watermark"
+    )
 
 
 def fetch_pollinations_image(prompt: str, seed: int, timeout: int = 45) -> bytes:
@@ -45,19 +70,14 @@ def fetch_pollinations_image(prompt: str, seed: int, timeout: int = 45) -> bytes
 
 
 def build_scene_prompts(title: str, lines: list[dict]) -> list[str]:
-    base_style = (
-        "cinematic 3D medical scientific illustration, glowing cyan and warm coral X-ray cutaway, "
-        "clean dark navy studio background, ultra sharp volumetric lighting, Pixar-meets-anatomical 3D render, "
-        "vertical 9:16 composition, centered subject, NO text, NO words, NO letters, NO watermark"
-    )
-    # Group 8 lines into 4 visual beats (2 lines per beat)
+    all_text = " ".join(str(c.get("text", "")) for c in lines)
+    base_style = detect_visual_style(title, all_text)
     prompts: list[str] = []
     step = max(1, len(lines) // 4)
     for b in range(4):
         chunk = lines[b * step : (b + 1) * step]
         beat_text = " ".join(str(c.get("text", "")) for c in chunk).strip()
-        prompt = f"{title}. Scene focus: {beat_text[:180]}. {base_style}"
-        prompts.append(prompt)
+        prompts.append(f"{title}. Scene focus: {beat_text[:180]}. {base_style}")
     return prompts
 
 
@@ -102,14 +122,11 @@ def generate_for_project(proj_dir: Path) -> bool:
             manifest_path.unlink()
         return False
 
-    # Map every shot index to the closest available generated visual
     shot_map: dict[str, str] = {}
     num_shots = max(8, len(lines))
     for s_idx in range(num_shots):
         bucket = min(3, (s_idx * 4) // num_shots)
-        chosen = generated_files[bucket]
-        if not chosen:
-            chosen = next((f for f in generated_files if f), None)
+        chosen = generated_files[bucket] or next((f for f in generated_files if f), None)
         if chosen:
             shot_map[str(s_idx)] = chosen
 
@@ -122,8 +139,7 @@ def main() -> int:
     if len(sys.argv) < 2:
         print("Usage: python3 scripts/generate_visuals.py <project_dir>", file=sys.stderr)
         return 1
-    proj_dir = Path(sys.argv[1]).resolve()
-    generate_for_project(proj_dir)
+    generate_for_project(Path(sys.argv[1]).resolve())
     return 0
 
 

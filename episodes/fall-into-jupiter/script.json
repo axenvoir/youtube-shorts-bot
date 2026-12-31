@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Fall Into Jupiter?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "NASA, Jupiter Overview",
+    "NASA Galileo Atmospheric Probe data"
+  ],
+  "lines": [
+    {
+      "text": "If you jumped onto Jupiter, you would never hit the ground because there is none.",
+      "caps": "No *ground | endless *fall"
+    },
+    {
+      "text": "At first, you plunge through freezing ammonia clouds at blinding speed.",
+      "caps": "Freezing *clouds | blinding *speed"
+    },
+    {
+      "text": "Screaming winds faster than any hurricane on Earth whip past your suit.",
+      "caps": "*500 km/h | monster *winds"
+    },
+    {
+      "text": "Wait, it gets wilder: deeper down, all sunlight vanishes into total blackness.",
+      "caps": "Total *blackness | zero *light"
+    },
+    {
+      "text": "The air pressure climbs until it crushes a steel submarine like a soda can.",
+      "caps": "Crushes *steel | like a *can"
+    },
+    {
+      "text": "Meanwhile, temperatures climb hotter than the surface of the sun.",
+      "caps": "Hotter than *sun | extreme *heat"
+    },
+    {
+      "text": "Hydrogen gas gets squeezed so hard it turns into a glowing liquid metal ocean.",
+      "caps": "Liquid *metal | glowing *ocean"
+    },
+    {
+      "text": "You would simply vaporize long before reaching the core, which is why...",
+      "caps": "Vaporized *fast | no *landing"
+    }
+  ]
+}

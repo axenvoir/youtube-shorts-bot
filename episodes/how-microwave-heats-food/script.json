@@ -1,0 +1,47 @@
+{
+  "title": "How a Microwave Actually Heats Your Food",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "FDA, Microwave Oven Radiation",
+    "Physics Central, How Microwave Ovens Work"
+  ],
+  "lines": [
+    {
+      "text": "A microwave does not heat food from the inside out, it spins water molecules.",
+      "caps": "Spins *water | pure *friction"
+    },
+    {
+      "text": "Inside the wall sits a magnetron firing harmless radio waves at two point four gigahertz.",
+      "caps": "Radio *waves | *2.45 GHz"
+    },
+    {
+      "text": "Every water molecule acts like a tiny magnet with a positive and negative end.",
+      "caps": "Tiny *magnets | inside *food"
+    },
+    {
+      "text": "Wait, the wave flips direction over two billion times every single second.",
+      "caps": "*2 billion | flips/sec"
+    },
+    {
+      "text": "Water molecules twist wildly to keep up, bumping neighbors and creating instant friction heat.",
+      "caps": "Wild *twist | friction *heat"
+    },
+    {
+      "text": "That is why dry ceramic plates stay cool while watery soup turns scalding hot.",
+      "caps": "Water *heats | dry stays *cool"
+    },
+    {
+      "text": "The rotating turntable stops standing wave cold spots from leaving the middle frozen.",
+      "caps": "Turntable *fixes | cold *spots"
+    },
+    {
+      "text": "And the metal door mesh reflects waves safely inside, which is how...",
+      "caps": "Safe *mesh | smart *physics"
+    }
+  ]
+}

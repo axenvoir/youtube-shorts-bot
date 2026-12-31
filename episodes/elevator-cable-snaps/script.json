@@ -1,0 +1,47 @@
+{
+  "title": "What If an Elevator Cable Actually Snapped?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "ASME A17.1 Elevator Safety Code",
+    "MIT / Otis Elevator Safety Brake History"
+  ],
+  "lines": [
+    {
+      "text": "If an elevator cable snapped right now, you still would not free fall to the basement.",
+      "caps": "Won't *fall | movie *myth"
+    },
+    {
+      "text": "First, elevators never hang on one cable, they use four to eight braided steel ropes.",
+      "caps": "*4-8 cables | each holds *all"
+    },
+    {
+      "text": "Even a single surviving cable is engineered to hold the entire loaded cab alone.",
+      "caps": "Just *1 cable | holds *cab"
+    },
+    {
+      "text": "Wait, what if every single cable snapped at the exact same millisecond?",
+      "caps": "What if *all | cables *snap?"
+    },
+    {
+      "text": "A mechanical speed governor detects overspeed instantly without needing any electricity.",
+      "caps": "No *power | needed to *lock"
+    },
+    {
+      "text": "Heavy spring loaded steel clamps snap outward and bite hard onto the shaft rails.",
+      "caps": "Steel *clamps | bite *rails"
+    },
+    {
+      "text": "Even at the very bottom sits a giant hydraulic shock absorber as a final cushion.",
+      "caps": "Final *buffer | giant *shock"
+    },
+    {
+      "text": "That is why elevators are statistically safer than walking down stairs, and...",
+      "caps": "Safer than *stairs | smart *design"
+    }
+  ]
+}

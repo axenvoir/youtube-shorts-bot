@@ -1,0 +1,47 @@
+{
+  "title": "What Happens If You Fall Into a Black Hole?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "NASA, Black Holes & Spaghettification",
+    "ESA, Event Horizon physics"
+  ],
+  "lines": [
+    {
+      "text": "Falling feet first into a black hole literally stretches you like a strand of spaghetti.",
+      "caps": "Stretched *thin | like *spaghetti"
+    },
+    {
+      "text": "As you approach the edge called the event horizon, gravity grows unimaginably strong.",
+      "caps": "Event *horizon | extreme *pull"
+    },
+    {
+      "text": "To a friend watching from far away, your clock slows down until you appear frozen.",
+      "caps": "Time *slows | looks *frozen"
+    },
+    {
+      "text": "Wait, here is the terrifying part: gravity pulls way harder on your feet than your head.",
+      "caps": "Feet pulled *harder | huge *gap"
+    },
+    {
+      "text": "That tidal force stretches you vertically while squeezing your sides razor thin.",
+      "caps": "Stretched *long | squeezed *thin"
+    },
+    {
+      "text": "Scientists actually gave this real physics effect the name spaghettification.",
+      "caps": "Real *term | *spaghetti effect"
+    },
+    {
+      "text": "Once you cross the horizon, not even light itself moves fast enough to escape.",
+      "caps": "Even *light | cannot *escape"
+    },
+    {
+      "text": "Everything inside is pulled straight toward the center, which is why...",
+      "caps": "No *escape | cosmic *trap"
+    }
+  ]
+}

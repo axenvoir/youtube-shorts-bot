@@ -1,0 +1,47 @@
+{
+  "title": "Why a Honeybee Dies After Stinging You",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "University of Florida Entomology, Honey Bee Stinger",
+    "National Geographic, Why Bees Die After Stinging"
+  ],
+  "lines": [
+    {
+      "text": "A honeybee does not die when it stings another insect, only thick skin like yours.",
+      "caps": "Insects: *fine | Humans: *fatal"
+    },
+    {
+      "text": "Under a microscope, a honeybee stinger is covered in tiny backward facing barbs.",
+      "caps": "Tiny *barbs | like a *harpoon"
+    },
+    {
+      "text": "Against hard insect shells, the bee pulls its stinger straight back out cleanly.",
+      "caps": "Pulls *clean | from *insects"
+    },
+    {
+      "text": "Wait, human skin is elastic, so those barbs lock tight and refuse to let go.",
+      "caps": "Skin *locks | barbs *trapped"
+    },
+    {
+      "text": "When the bee flies away, the stinger and venom sac tear right out of its body.",
+      "caps": "Stinger *tears | bee *dies"
+    },
+    {
+      "text": "Even after detaching, tiny muscles keep pumping venom into your skin for seconds.",
+      "caps": "Keeps *pumping | extra *venom"
+    },
+    {
+      "text": "That is why you should scrape a bee stinger off sideways instead of pinching it.",
+      "caps": "*Scrape off | don't *pinch"
+    },
+    {
+      "text": "Wasps have smooth stingers so they can strike repeatedly, while...",
+      "caps": "Wasps *smooth | bees *once"
+    }
+  ]
+}

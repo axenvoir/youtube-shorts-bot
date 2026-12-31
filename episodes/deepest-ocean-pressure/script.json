@@ -1,0 +1,47 @@
+{
+  "title": "What Happens at the Bottom of the Ocean?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "NOAA Ocean Exploration, Mariana Trench",
+    "Woods Hole Oceanographic Institution, Hadal Zone"
+  ],
+  "lines": [
+    {
+      "text": "At the bottom of the Mariana Trench, water pressure hits over one thousand times normal.",
+      "caps": "*1,000x | ocean *pressure"
+    },
+    {
+      "text": "That is eleven kilometers down, deeper than Mount Everest is tall.",
+      "caps": "*11 km deep | beats *Everest"
+    },
+    {
+      "text": "Down there, it feels like stacking fifty jumbo jets directly onto one human body.",
+      "caps": "*50 jets | crushing *weight"
+    },
+    {
+      "text": "Wait, somehow delicate translucent fish actually live and swim down there happily.",
+      "caps": "Fish *live | down *there!"
+    },
+    {
+      "text": "How do they survive without getting flattened instantly?",
+      "caps": "How do they *survive | that *crush?"
+    },
+    {
+      "text": "They have zero air pockets and soft, flexible bones filled with pressure balancing fluid.",
+      "caps": "Zero *air | fluid *balance"
+    },
+    {
+      "text": "Bring them up to the surface, and their bodies literally fall apart from low pressure.",
+      "caps": "Built for *deep | only *there"
+    },
+    {
+      "text": "Every drop of Earth's deepest trench proves life adapts anywhere, because...",
+      "caps": "Life *adapts | deep *planet"
+    }
+  ]
+}

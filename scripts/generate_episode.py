@@ -35,7 +35,7 @@ OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "google/gemini-2.0-flash-e
 
 USER_AGENT = "youtube-shorts-bot/1.0 (+https://github.com/axenvoir/youtube-shorts-bot)"
 
-SYSTEM_PROMPT = """You are an expert science YouTube Shorts writer and 2D HTML5 Canvas animator for a global English "What Happens If...?" human body & everyday science channel (Zack D. Films style, 2D Inside Out flat vector X-ray look).
+SYSTEM_PROMPT = """You are an expert science YouTube Shorts writer and 2D HTML5 Canvas animator for a global English "What Happens If...?" curiosity & science channel covering 4 pillars: (1) Space & Physics, (2) Animals & Nature, (3) Engineering & Everyday Tech, and (4) Human Body & Biology.
 
 Return ONLY a single valid JSON object (no markdown fences, no commentary) with this exact schema:
 {
@@ -114,10 +114,10 @@ def build_user_prompt(existing_slugs: set[str], existing_topics: set[str]) -> st
     slug_list = ", ".join(sorted(existing_slugs)) or "(none)"
     topic_list = "\n".join(f"- {t}" for t in sorted(existing_topics)) or "- (none)"
     return (
-        "Create ONE brand-new, viral-worthy English 'What Happens If...?' human body or everyday science Short episode.\n\n"
+        "Create ONE brand-new, viral-worthy global English 'What Happens If...?' or 'How Does ... Actually Work?' Short episode. Rotate across Space & Physics, Animals & Nature, Engineering & Tech, and Human Body so the channel never gets stuck on one topic.\n\n"
         f"DO NOT repeat or overlap with any of these existing slugs:\n{slug_list}\n\n"
         f"DO NOT repeat or overlap with any of these existing topics:\n{topic_list}\n\n"
-        "Pick a fresh, high-retention topic (examples of good directions: hiccups, yawning, goosebumps, cracking neck, "
+        "Pick a fresh, high-retention global topic (examples: black holes, deep ocean creatures, airplane physics, skyscrapers, lightning, human body mysteries, volcanoes, robotics, etc. — "
         "drinking only milk, skipping sleep, eating ice, holding urine, cold plunge, loud headphones, sugar rush, etc. — "
         "strictly avoiding anything already listed above).\n"
         "Return ONLY the raw JSON object."

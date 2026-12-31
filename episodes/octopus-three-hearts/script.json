@@ -1,0 +1,47 @@
+{
+  "title": "Why an Octopus Has 3 Hearts and Blue Blood",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "Smithsonian Magazine, Octopus Three Hearts & Hemocyanin",
+    "Woods Hole Oceanographic Institution"
+  ],
+  "lines": [
+    {
+      "text": "An octopus has three hearts, blue blood, and one heart actually stops when it swims.",
+      "caps": "*3 hearts | *blue blood"
+    },
+    {
+      "text": "Two smaller hearts pump blood strictly through its gills to pick up ocean oxygen.",
+      "caps": "2 hearts *gills | 1 heart *body"
+    },
+    {
+      "text": "The third main heart pushes that oxygen rich blood to the rest of its body.",
+      "caps": "Main *heart | feeds *body"
+    },
+    {
+      "text": "Wait, why is its blood bright blue instead of red like ours?",
+      "caps": "Why *blue | not *red?"
+    },
+    {
+      "text": "Instead of iron, octopuses use copper based protein that carries oxygen better in icy water.",
+      "caps": "Uses *copper | cold *ocean"
+    },
+    {
+      "text": "When an octopus swims fast, its main body heart stops beating, exhausting it quickly.",
+      "caps": "Heart *stops | tires *fast"
+    },
+    {
+      "text": "That is why octopuses prefer crawling along rocks rather than swimming long distances.",
+      "caps": "Prefers *crawling | saves *energy"
+    },
+    {
+      "text": "Add eight arm nerve hubs plus one central brain, and...",
+      "caps": "Alien *biology | ocean *genius"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "title": "What If the Sun Disappeared Right Now?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "NASA, Speed of Light from Sun to Earth (8 min 20 sec)",
+    "Caltech, Gravitational Waves Speed"
+  ],
+  "lines": [
+    {
+      "text": "If the Sun vanished right now, you would not even notice for eight whole minutes.",
+      "caps": "*8 minutes | zero *clue"
+    },
+    {
+      "text": "Sunlight takes eight minutes and twenty seconds to cross space and reach your eyes.",
+      "caps": "Light *travels | 8m 20s *trip"
+    },
+    {
+      "text": "Even wilder, gravity travels at the exact same speed as light.",
+      "caps": "*Gravity too | same *speed"
+    },
+    {
+      "text": "Then suddenly, the sky turns pitch black and Earth flies straight into deep space.",
+      "caps": "Pitch *black | flies *straight"
+    },
+    {
+      "text": "Without sunlight, plants stop making oxygen, though Earth still holds centuries of air.",
+      "caps": "Plants *stop | air *lasts"
+    },
+    {
+      "text": "Within one week, average surface temperatures drop below zero degrees Celsius.",
+      "caps": "Week *one | below *0°C"
+    },
+    {
+      "text": "Within a year, oceans freeze on top, yet deep thermal vents stay warm for billions of years.",
+      "caps": "Oceans *freeze | vents stay *warm"
+    },
+    {
+      "text": "So every sunrise is actually eight minutes old, which means...",
+      "caps": "8 mins *old | pure *physics"
+    }
+  ]
+}

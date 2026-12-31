@@ -67,9 +67,21 @@
       "status": "queued"
     },
     {
+      "slug": "fall-into-jupiter",
+      "topic": "What happens if you fall into Jupiter?",
+      "title": "What Happens If You Fall Into Jupiter?",
+      "status": "queued"
+    },
+    {
       "slug": "drink-coffee-daily",
       "topic": "What happens if you drink coffee every day?",
       "title": "What Happens If You Drink Coffee Every Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "earth-stops-spinning",
+      "topic": "What if Earth stopped spinning for 1 second?",
+      "title": "What If Earth Stopped Spinning for 1 Second?",
       "status": "queued"
     },
     {
@@ -79,9 +91,21 @@
       "status": "queued"
     },
     {
+      "slug": "sun-vanishes-8-minutes",
+      "topic": "What happens if the Sun suddenly disappeared?",
+      "title": "What If the Sun Disappeared Right Now?",
+      "status": "queued"
+    },
+    {
       "slug": "stare-at-screens",
       "topic": "What happens if you stare at screens all day?",
       "title": "What Happens If You Stare at Screens All Day?",
+      "status": "queued"
+    },
+    {
+      "slug": "jump-on-the-moon",
+      "topic": "Why can you jump 6 times higher on the Moon?",
+      "title": "How High Could You Really Jump on the Moon?",
       "status": "queued"
     },
     {
@@ -91,9 +115,21 @@
       "status": "queued"
     },
     {
+      "slug": "black-hole-spaghettification",
+      "topic": "What happens if you fall into a black hole?",
+      "title": "What Happens If You Fall Into a Black Hole?",
+      "status": "queued"
+    },
+    {
       "slug": "stop-blinking",
       "topic": "What happens if you stop blinking?",
       "title": "What Happens If You Stop Blinking?",
+      "status": "queued"
+    },
+    {
+      "slug": "space-without-spacesuit",
+      "topic": "What happens to your body in space without a suit?",
+      "title": "In Space Without a Suit: What Really Happens?",
       "status": "queued"
     },
     {
@@ -103,9 +139,21 @@
       "status": "queued"
     },
     {
+      "slug": "mantis-shrimp-punch",
+      "topic": "What happens if a mantis shrimp punches you?",
+      "title": "What If a Mantis Shrimp Punched Your Hand?",
+      "status": "queued"
+    },
+    {
       "slug": "cold-shower-30-days",
       "topic": "What happens if you take cold showers for 30 days?",
       "title": "Cold Showers for 30 Days: What Really Changes?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-sharks-never-stop",
+      "topic": "What happens if a great white shark stops swimming?",
+      "title": "Why Some Sharks Die If They Stop Swimming",
       "status": "queued"
     },
     {
@@ -115,9 +163,21 @@
       "status": "queued"
     },
     {
+      "slug": "octopus-three-hearts",
+      "topic": "Why does an octopus have 3 hearts and blue blood?",
+      "title": "Why an Octopus Has 3 Hearts and Blue Blood",
+      "status": "queued"
+    },
+    {
       "slug": "drink-too-much-water",
       "topic": "What happens if you drink too much water?",
       "title": "Can Too Much Water Actually Hurt You?",
+      "status": "queued"
+    },
+    {
+      "slug": "why-bees-die-stinging",
+      "topic": "Why does a honeybee die after stinging you?",
+      "title": "Why a Honeybee Dies After Stinging You",
       "status": "queued"
     },
     {
@@ -127,9 +187,21 @@
       "status": "queued"
     },
     {
+      "slug": "deepest-ocean-pressure",
+      "topic": "What happens at the bottom of the Mariana Trench?",
+      "title": "What Happens at the Bottom of the Ocean?",
+      "status": "queued"
+    },
+    {
       "slug": "sleep-on-left-side",
       "topic": "What happens if you sleep on your left side?",
       "title": "Why Sleeping on Your Left Side Helps Digestion",
+      "status": "queued"
+    },
+    {
+      "slug": "plane-loses-both-engines",
+      "topic": "What happens if an airplane loses both engines?",
+      "title": "What If a Plane Loses Both Engines Mid-Flight?",
       "status": "queued"
     },
     {
@@ -139,9 +211,21 @@
       "status": "queued"
     },
     {
+      "slug": "how-microwave-heats-food",
+      "topic": "How does a microwave heat food so fast without fire?",
+      "title": "How a Microwave Actually Heats Your Food",
+      "status": "queued"
+    },
+    {
       "slug": "pop-a-pimple",
       "topic": "What happens if you pop a pimple?",
       "title": "Why Popping a Pimple Makes It Worse",
+      "status": "queued"
+    },
+    {
+      "slug": "lightning-hits-airplane",
+      "topic": "What happens when lightning strikes an airplane?",
+      "title": "What Happens When Lightning Hits an Airplane?",
       "status": "queued"
     },
     {
@@ -151,9 +235,21 @@
       "status": "queued"
     },
     {
+      "slug": "elevator-cable-snaps",
+      "topic": "What happens if an elevator cable actually snaps?",
+      "title": "What If an Elevator Cable Actually Snapped?",
+      "status": "queued"
+    },
+    {
       "slug": "why-we-hiccup",
       "topic": "What actually happens inside when you hiccup?",
       "title": "What Actually Happens Inside When You Hiccup?",
+      "status": "queued"
+    },
+    {
+      "slug": "phone-battery-100-percent",
+      "topic": "Why does charging your phone to 100% wear out the battery?",
+      "title": "Why Charging to 100% Ages Your Phone Battery",
       "status": "queued"
     },
     {

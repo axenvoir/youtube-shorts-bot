@@ -1,0 +1,47 @@
+{
+  "title": "What Happens When Lightning Hits an Airplane?",
+  "voice": "am_michael",
+  "speed": 1.08,
+  "lead": 0.2,
+  "outro": 0.65,
+  "gap": 0.12,
+  "music": "bed",
+  "sources": [
+    "NOAA National Weather Service, Airplanes and Lightning",
+    "FAA, Lightning Protection Design"
+  ],
+  "lines": [
+    {
+      "text": "Every commercial airplane gets struck by lightning roughly once a year and keeps flying.",
+      "caps": "*1x / year | keeps *flying"
+    },
+    {
+      "text": "A single bolt packs thirty thousand amps and burns hotter than the sun's surface.",
+      "caps": "*30,000 amps | extreme *bolt"
+    },
+    {
+      "text": "Usually lightning enters through the nose or wingtip where metal points into the storm.",
+      "caps": "Hits *nose | or *wingtip"
+    },
+    {
+      "text": "Wait, why do passengers sitting inches away not even feel a tiny shock?",
+      "caps": "Why *zero | shock *inside?"
+    },
+    {
+      "text": "The plane's conductive outer shell acts as a flying Faraday cage around the cabin.",
+      "caps": "Faraday *cage | shields *cabin"
+    },
+    {
+      "text": "Electricity races strictly across the outside skin and exits harmlessly out the tail.",
+      "caps": "Races *outside | exits *tail"
+    },
+    {
+      "text": "Fuel tanks and cockpit wires are also triple shielded against stray sparks.",
+      "caps": "Triple *shield | zero *sparks"
+    },
+    {
+      "text": "So even inside a thundercloud, physics keeps you safe, because...",
+      "caps": "Pure *physics | safe *flight"
+    }
+  ]
+}
