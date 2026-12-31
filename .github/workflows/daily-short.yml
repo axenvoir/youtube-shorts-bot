@@ -44,12 +44,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.faceless-shorts
-          key: faceless-shorts-${{ runner.os }}-v1
-
+          key: faceless-shorts-${{ runner.os }}-v3
       - name: Run skill setup (Python env, Kokoro, Whisper)
         run: |
           bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
-          bash .agents/skills/ai-antigravity-video-skill/scripts/py -m pip install -q edge-tts
 
       - name: Install YouTube API dependencies
         run: python3 -m pip install -r requirements.txt
