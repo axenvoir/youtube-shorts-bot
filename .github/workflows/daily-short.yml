@@ -1,9 +1,6 @@
 name: Daily YouTube Short
 
 on:
-  schedule:
-    # 14:17 UTC = 17:17 Europe/Istanbul (1 video/day)
-    - cron: "17 14 * * *"
   workflow_dispatch:
     inputs:
       privacy:
