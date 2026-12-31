@@ -11,7 +11,8 @@ jobs:
       - name: Apply Turkish migration patch
         run: |
           python3 scripts/apply_turkish.txt
-          rm -f scripts/apply_turkish.txt .github/workflows/apply-turkish.yml
+          git checkout -- .github/workflows/daily-short.yml
+          rm -f scripts/apply_turkish.txt
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add -A
