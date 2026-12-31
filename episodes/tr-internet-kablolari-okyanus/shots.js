@@ -8,7 +8,8 @@ export function buildShots() {
   const cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
 
-  const backdrop = (t, xrayMode) => {
+  const backdrop = (t, xrayMode, hasBg) => {
+    if (hasBg) return;
     if (xrayMode) {
       K.xray(t);
     } else {
@@ -18,9 +19,9 @@ export function buildShots() {
   };
 
   add({
-    name: 'S01', t0: cut(0),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S01', at: cut(0),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.shockLines(540, 620, 260 + Math.sin(lt * 8) * 18, 0.55);
       circle(540, 620, 140 + eo(clamp(lt / 0.4, 0, 1)) * 30, "#38BDF8");
       bigText("OKYANUSTAKİ İNTERNET!", 540, 360, 70, C.white, -0.02, 0.9 + eo(clamp(lt / 0.35, 0, 1)) * 0.12);
@@ -30,9 +31,9 @@ export function buildShots() {
   cue(cut(0) + 0.05, 'slam');
 
   add({
-    name: 'S02', t0: cut(1),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S02', at: cut(1),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.4, 0, 1));
       K.man({ x: 540, y: 760, s: 0.95, arm: K.ARM.point, eyes: 'wide', mouth: 'o', brow: 'up' });
       K.pill("%99 DENİZ ALTI", 540, 320, 46, C.cyan, C.ink, 0.85 + s * 0.15);
@@ -41,9 +42,9 @@ export function buildShots() {
   cue(cut(1) + 0.05, 'whoosh');
 
   add({
-    name: 'S03', t0: cut(2),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S03', at: cut(2),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       const pProg = eo(clamp(lt / 0.6, 0, 1));
       K.stopwatch(540, 600, 1.35, pProg * Math.PI * 1.4);
       K.pill("1.4 MİLYON KM", 540, 940, 46, C.yellow, C.ink, 1.0);
@@ -52,9 +53,9 @@ export function buildShots() {
   cue(cut(2) + 0.06, 'tock');
 
   add({
-    name: 'S04', t0: cut(3),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S04', at: cut(3),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const pulse = 1 + Math.sin(lt * 10) * 0.08;
       circle(540, 620, 165 * pulse, C.red);
       circle(540, 620, 105 * pulse, C.yellow);
@@ -64,9 +65,9 @@ export function buildShots() {
   cue(cut(3) + 0.05, 'pop');
 
   add({
-    name: 'S05', t0: cut(4),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S05', at: cut(4),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.shockLines(540, 600, 300, 0.7);
       K.redX(540, 600, 1.25, eo(clamp(lt / 0.35, 0, 1)));
       K.pill("SAÇ TELİ FİBER", 540, 320, 48, C.yellow, C.ink, 1.05);
@@ -75,9 +76,9 @@ export function buildShots() {
   cue(cut(4) + 0.04, 'slam');
 
   add({
-    name: 'S06', t0: cut(5),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S06', at: cut(5),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.45, 0, 1));
       ell(540, 630, 220 * s, 130 * s, Math.sin(lt * 3) * 0.15, "#38BDF8");
       K.pill("GEMİ ÇAPASI RİSKİ", 540, 930, 46, C.cyan, C.ink, 1.0);
@@ -86,9 +87,9 @@ export function buildShots() {
   cue(cut(5) + 0.05, 'slide');
 
   add({
-    name: 'S07', t0: cut(6),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S07', at: cut(6),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.man({ x: 540, y: 760, s: 1.0, arm: K.ARM.up, eyes: 'wide', mouth: 'open', brow: 'up' });
       K.pill("ÖZEL TAMİR GEMİSİ", 540, 310, 46, "#38BDF8", C.ink, 1.05);
     }
@@ -96,9 +97,9 @@ export function buildShots() {
   cue(cut(6) + 0.05, 'pop');
 
   add({
-    name: 'S08', t0: cut(7),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S08', at: cut(7),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.4, 0, 1));
       bigText("IŞIK HIZINDA VERİ!", 540, 560, 72, C.yellow, 0, 0.9 + s * 0.12);
       K.pill("GİZLİ OMURGA", 540, 880, 44, C.white, C.ink, 1.0);

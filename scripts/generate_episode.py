@@ -68,7 +68,7 @@ KESİN shots_js KURALLARI (node --input-type=module --check GEÇMELİ):
    const add = (o) => (S.push(o), o);
    const cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
    const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
-4. `cut(0)` .. `cut(7)` ile TAM 8 sahne (`S01`..`S08`) ekle. Ekrandaki `K.pill` ve `bigText` etiketleri TÜRKÇE ve kısa (1-3 kelime) olsun.
+4. `cut(0)` .. `cut(7)` ile TAM 8 sahne ekle: her sahne `add({ id: "S01", at: cut(0), draw(lt, d, t, hasBg) { ... } })` formatinda olmali (asla `t0` veya `name` kullanma; `hasBg` true ise opak arka plan boyama). Ekrandaki `K.pill` ve `bigText` etiketleri TÜRKÇE ve kısa (1-3 kelime) olsun.
 5. SADECE şu doğrulanmış fonksiyonları kullan: C.red, C.cyan, C.yellow, C.white, C.ink, rr, circle, ell, bigText, K.room(), K.xray(t), K.man({x,y,s,arm,eyes,mouth,brow}), K.ARM.point/up/wave, K.pill, K.redX, K.shockLines, K.stopwatch.
 6. Tüm etiketleri y=1050 üzerinde tut (altyazı bölgesi y=1250-1550 ile çakışmasın).
 7. Tek tırnaklı JS dizelerinde kesme işareti (`'`) kullanma; gerekirse çift tırnak kullan.

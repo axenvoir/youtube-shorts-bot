@@ -8,7 +8,8 @@ export function buildShots() {
   const cue = (t, type, o = {}) => CUES.push({ t: +t.toFixed(3), type, ...o });
   const cut = (i) => (i === 0 ? 0 : L(i) - 0.08);
 
-  const backdrop = (t, xrayMode) => {
+  const backdrop = (t, xrayMode, hasBg) => {
+    if (hasBg) return;
     if (xrayMode) {
       K.xray(t);
     } else {
@@ -19,9 +20,9 @@ export function buildShots() {
 
   // S01: Hook
   add({
-    name: 'S01', t0: cut(0),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S01', at: cut(0),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.shockLines(540, 620, 260 + Math.sin(lt * 8) * 18, 0.55);
       circle(540, 620, 140 + eo(clamp(lt / 0.4, 0, 1)) * 30, "#22D3EE");
       bigText("DURURSA BOĞULUR!", 540, 360, 72, C.white, -0.02, 0.9 + eo(clamp(lt / 0.35, 0, 1)) * 0.12);
@@ -32,9 +33,9 @@ export function buildShots() {
 
   // S02: Mechanism 1
   add({
-    name: 'S02', t0: cut(1),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S02', at: cut(1),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.4, 0, 1));
       K.man({ x: 540, y: 760, s: 0.95, arm: K.ARM.point, eyes: 'wide', mouth: 'o', brow: 'up' });
       K.pill("SOLUNGAÇ AKIŞI", 540, 320, 48, C.cyan, C.ink, 0.85 + s * 0.15);
@@ -44,9 +45,9 @@ export function buildShots() {
 
   // S03: Escalation
   add({
-    name: 'S03', t0: cut(2),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S03', at: cut(2),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       const pProg = eo(clamp(lt / 0.6, 0, 1));
       K.stopwatch(540, 600, 1.35, pProg * Math.PI * 1.4);
       K.pill("BÜYÜK BEYAZ", 540, 940, 46, C.yellow, C.ink, 1.0);
@@ -56,9 +57,9 @@ export function buildShots() {
 
   // S04: Deep Dive
   add({
-    name: 'S04', t0: cut(3),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S04', at: cut(3),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const pulse = 1 + Math.sin(lt * 10) * 0.08;
       circle(540, 620, 165 * pulse, C.red);
       circle(540, 620, 105 * pulse, C.yellow);
@@ -69,9 +70,9 @@ export function buildShots() {
 
   // S05: Mid-video Twist
   add({
-    name: 'S05', t0: cut(4),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S05', at: cut(4),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.shockLines(540, 600, 300, 0.7);
       K.redX(540, 600, 1.25, eo(clamp(lt / 0.35, 0, 1)));
       K.pill("HEPSİ DEĞİL", 540, 320, 50, C.yellow, C.ink, 1.05);
@@ -81,9 +82,9 @@ export function buildShots() {
 
   // S06: Consequence
   add({
-    name: 'S06', t0: cut(5),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S06', at: cut(5),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.45, 0, 1));
       ell(540, 630, 220 * s, 130 * s, Math.sin(lt * 3) * 0.15, "#22D3EE");
       K.pill("DİPTE DİNLENENLER", 540, 930, 46, C.cyan, C.ink, 1.0);
@@ -93,9 +94,9 @@ export function buildShots() {
 
   // S07: Climax
   add({
-    name: 'S07', t0: cut(6),
-    draw(t, lt) {
-      backdrop(t, false);
+    id: 'S07', at: cut(6),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, false, hasBg);
       K.man({ x: 540, y: 760, s: 1.0, arm: K.ARM.up, eyes: 'wide', mouth: 'open', brow: 'up' });
       K.pill("UYKU MODU", 540, 310, 48, "#22D3EE", C.ink, 1.05);
     }
@@ -104,9 +105,9 @@ export function buildShots() {
 
   // S08: Loop Ending
   add({
-    name: 'S08', t0: cut(7),
-    draw(t, lt) {
-      backdrop(t, true);
+    id: 'S08', at: cut(7),
+    draw(lt, d, t, hasBg) {
+      backdrop(t, true, hasBg);
       const s = eo(clamp(lt / 0.4, 0, 1));
       bigText("SÜREKLİ HAREKET!", 540, 560, 74, C.yellow, 0, 0.9 + s * 0.12);
       K.pill("OKYANUS AVCISI", 540, 880, 44, C.white, C.ink, 1.0);

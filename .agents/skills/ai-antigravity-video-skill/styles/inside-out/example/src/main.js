@@ -130,14 +130,14 @@ function draw(t) {
   ctx.translate(-cx, -cy);
 
   if (bgImg) {
-    // Hybrid 3D/X-ray mode: draw animated 3D background + semi-transparent 2D overlay
+    // Hybrid 3D mode: draw animated 3D Ken Burns background + crisp foreground overlay
     drawBgImage(bgImg, lt, d, i);
     ctx.save();
-    ctx.globalAlpha = 0.88;
-    sh.draw(lt, d, t);
+    ctx.globalAlpha = 1.0;
+    sh.draw(lt, d, t, true);
     ctx.restore();
   } else {
-    sh.draw(lt, d, t);
+    sh.draw(lt, d, t, false);
   }
   ctx.restore();
 
