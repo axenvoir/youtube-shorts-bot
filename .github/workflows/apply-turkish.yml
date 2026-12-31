@@ -1,0 +1,19 @@
+name: Apply Turkish Migration
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply Turkish migration patch
+        run: |
+          python3 scripts/apply_turkish.txt
+          rm -f scripts/apply_turkish.txt .github/workflows/apply-turkish.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: switch channel to Turkish (Edge Neural TTS, Whisper tr, 16 Turkish multi-topic episodes) [skip ci]"
+          git push
