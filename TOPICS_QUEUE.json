@@ -56,7 +56,9 @@
       "slug": "brain-freeze",
       "topic": "What actually happens during brain freeze?",
       "title": "What Actually Happens During Brain Freeze?",
-      "status": "queued"
+      "status": "published",
+      "youtube_url": "https://www.youtube.com/watch?v=sWj9or5bK9A",
+      "published_at": "2026-12-31"
     },
     {
       "slug": "hold-in-sneeze",

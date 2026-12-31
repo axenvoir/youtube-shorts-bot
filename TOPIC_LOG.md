@@ -11,3 +11,4 @@
 | 2026-12-29 | What actually happens when you crack your knuckles? | What Actually Happens When You Crack Your Knuckles? | Yayınlandı (public) — https://www.youtube.com/watch?v=0Cw5p8nWHlQ |
 | 2026-12-30 | What happens if you drink only seawater? | What Happens If You Drink Only Seawater? | Yayınlandı (public) — https://www.youtube.com/watch?v=QlxzCaQiL40 |
 | 2026-12-30 | What happens if you eat super spicy food? | What Happens If You Eat Super Spicy Food? | Yayınlandı (public) — https://www.youtube.com/watch?v=piKWiQoQSTc |
+| 2026-12-31 | What actually happens during brain freeze? | What Actually Happens During Brain Freeze? | Yayınlandı (public) — https://www.youtube.com/watch?v=sWj9or5bK9A |
