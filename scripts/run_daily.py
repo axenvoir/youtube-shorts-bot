@@ -177,14 +177,12 @@ def produce_and_upload(item: dict) -> str:
     elif item.get("template") != "inside-out-example":
         raise RuntimeError(f"Episode folder missing for '{slug}': {ep_dir}")
 
-    # Apply snappy global Shorts pacing & optional hybrid 3D/X-ray visuals
+    # Apply snappy Shorts pacing
     apply_global_pacing(proj_dir / "script.json")
-    maybe_generate_visuals(proj_dir)
 
-    # Voice, word timestamps, check (with Chrome retry), cues, audio mix, full MP4 render
+    # Voice (Gemini 2.5 TTS / ElevenLabs / Studio-mastered Edge-TTS) + Whisper Turkish word timings
     run([py_wrapper, str(SKILL / "scripts" / "voice.py"), "."], cwd=proj_dir)
     run([py_wrapper, str(SKILL / "scripts" / "words.py"), "."], cwd=proj_dir)
-    run_with_retry(["node", "tools/capture.mjs", "check"], cwd=proj_dir, attempts=3, delay=3.0)
     run_with_retry(["node", "tools/capture.mjs", "cues"], cwd=proj_dir, attempts=3, delay=3.0)
     run([py_wrapper, "tools/mix.py", "."], cwd=proj_dir)
 
@@ -192,7 +190,19 @@ def produce_and_upload(item: dict) -> str:
     out_txt = proj_dir / "renders" / f"{slug}.txt"
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
-    run_with_retry(["node", "tools/capture.mjs", "video", f"renders/{slug}.mp4"], cwd=proj_dir, attempts=2, delay=4.0)
+    cinematic_rendered = False
+    cinematic_script = ROOT / "scripts" / "render_cinematic.py"
+    if os.environ.get("PIXABAY_API_KEY", "").strip() and cinematic_script.is_file():
+        try:
+            run([sys.executable, str(cinematic_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
+            cinematic_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
+        except Exception as exc:
+            print(f"[run_daily] WARNING: Cinematic Pixabay render failed ({exc}); falling back to 2D Canvas.", file=sys.stderr, flush=True)
+
+    if not cinematic_rendered:
+        maybe_generate_visuals(proj_dir)
+        run_with_retry(["node", "tools/capture.mjs", "check"], cwd=proj_dir, attempts=3, delay=3.0)
+        run_with_retry(["node", "tools/capture.mjs", "video", f"renders/{slug}.mp4"], cwd=proj_dir, attempts=2, delay=4.0)
 
     if ep_dir.is_dir() and (ep_dir / "metadata.txt").is_file():
         shutil.copy2(ep_dir / "metadata.txt", out_txt)

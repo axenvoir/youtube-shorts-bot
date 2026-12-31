@@ -1,10 +1,12 @@
-"""Narration for $0: Microsoft Edge Neural TTS (Turkish & multilingual) + Kokoro-82M fallback (English).
+"""Narration with automatic best-available studio voice:
+1. Gemini 2.5 Flash Preview TTS (GEMINI_API_KEY — free, natural Turkish documentary narrator)
+2. ElevenLabs Multilingual v2 (ELEVENLABS_API_KEY — optional ultra-realistic voice)
+3. Microsoft Edge Neural TTS (tr-TR-EmelNeural / tr-TR-AhmetNeural, free fallback, tuned natural rate/pitch)
+4. Kokoro-82M (English fallback)
 
-  scripts/py scripts/voice.py <project>          script.json -> data/narration.wav + data/lines.json
-  scripts/py scripts/voice.py --list             voices that narrate well
-  scripts/py scripts/voice.py --download         fetch Kokoro model files (~340 MB, once)
+All outputs receive subtle FFmpeg studio broadcast mastering (warmth + clarity + loudness normalization).
 """
-import argparse, asyncio, json, os, re, subprocess, sys, tempfile, time, urllib.request
+import argparse, asyncio, base64, json, os, re, subprocess, sys, tempfile, time, urllib.error, urllib.request
 from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
@@ -15,13 +17,8 @@ FILES = {
     'kokoro-v1.0.onnx': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx',
     'voices-v1.0.bin': 'https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin',
 }
-GOOD = {
-    'tr-TR-AhmetNeural': 'Turkish male, natural explainer (Edge Neural TTS)',
-    'tr-TR-EmelNeural': 'Turkish female, warm & clear (Edge Neural TTS)',
-    'am_michael': 'US male, steady explainer (Kokoro)',
-    'af_heart': 'US female, warm (Kokoro)',
-}
 SR = 24000
+USER_AGENT = "youtube-shorts-bot/1.0 (+https://github.com/axenvoir/youtube-shorts-bot)"
 
 
 def ensure_models():
@@ -37,17 +34,15 @@ def ensure_models():
 
 
 def trim(x, thr=0.008):
-    """cut leading/trailing silence so line start/end times are exact"""
     idx = np.where(np.abs(x) > thr)[0]
     if not len(idx):
         return x
-    a = max(0, idx[0] - int(0.01 * SR))
-    b = min(len(x), idx[-1] + int(0.03 * SR))
+    a = max(0, idx[0] - int(0.015 * SR))
+    b = min(len(x), idx[-1] + int(0.04 * SR))
     return x[a:b]
 
 
 def silences(x, thr=0.012, min_len=0.06):
-    """pauses inside speech: [(start_s, end_s)] where the 10 ms RMS stays under thr for >= min_len"""
     hop = int(0.01 * SR)
     n = len(x) // hop
     if n <= 0:
@@ -68,14 +63,121 @@ def silences(x, thr=0.012, min_len=0.06):
     return out
 
 
+def master_wav_inplace(wav_path: Path) -> None:
+    """Apply subtle broadcast-studio mastering (warm EQ + gentle compression + -14 LUFS loudness)."""
+    tmp_out = wav_path.with_suffix('.master.wav')
+    af = (
+        "highpass=f=75,"
+        "equalizer=f=170:width_type=o:width=1.2:g=2.5,"
+        "equalizer=f=3200:width_type=o:width=1.5:g=1.8,"
+        "acompressor=threshold=-18dB:ratio=2.8:attack=10:release=120:makeup=2,"
+        "loudnorm=I=-14:TP=-1.5:LRA=9"
+    )
+    try:
+        subprocess.run(
+            ['ffmpeg', '-v', 'error', '-y', '-i', str(wav_path), '-af', af, '-ac', '1', '-ar', str(SR), str(tmp_out)],
+            check=True,
+        )
+        if tmp_out.is_file() and tmp_out.stat().st_size > 4000:
+            tmp_out.replace(wav_path)
+    except Exception as exc:
+        print(f"[voice.py] Studio mastering skipped: {exc}", file=sys.stderr, flush=True)
+        if tmp_out.exists():
+            tmp_out.unlink()
+
+
+def synth_gemini_tts(full_text: str, api_key: str) -> np.ndarray:
+    """Synthesize full script in 1 call via Gemini 2.5 Flash Preview TTS (24kHz 16-bit PCM)."""
+    voice_name = os.environ.get("GEMINI_TTS_VOICE", "Charon").strip() or "Charon"
+    model = os.environ.get("GEMINI_TTS_MODEL", "gemini-2.5-flash-preview-tts").strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key.strip()}"
+    prompt = (
+        "Aşağıdaki Türkçe bilim Shorts metnini doğal, akıcı, merak uyandıran bir belgesel anlatıcısı "
+        "gibi seslendir. Robotik olma, cümle aralarında doğal nefes ve vurgu kullan:\n\n"
+        f"{full_text}"
+    )
+    payload = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "responseModalities": ["AUDIO"],
+            "speechConfig": {
+                "voiceConfig": {
+                    "prebuiltVoiceConfig": {"voiceName": voice_name}
+                }
+            },
+        },
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        res = json.loads(resp.read().decode("utf-8"))
+    parts = res.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+    b64_audio = ""
+    for part in parts:
+        inline = part.get("inlineData") or {}
+        if inline.get("data"):
+            b64_audio = inline["data"]
+            break
+    if not b64_audio:
+        raise RuntimeError(f"Gemini TTS returned no audio data: {str(res)[:300]}")
+    pcm_bytes = base64.b64decode(b64_audio)
+    arr = np.frombuffer(pcm_bytes, dtype=np.int16).astype(np.float64) / 32768.0
+    if len(arr) < SR * 2:
+        raise RuntimeError("Gemini TTS returned unexpectedly short audio")
+    return trim(arr)
+
+
+def synth_elevenlabs_tts(full_text: str, api_key: str) -> np.ndarray:
+    """Synthesize full script in 1 call via ElevenLabs Multilingual v2."""
+    voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB").strip()  # Adam (deep documentary)
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}"
+    payload = {
+        "text": full_text,
+        "model_id": "eleven_multilingual_v2",
+        "voice_settings": {"stability": 0.45, "similarity_boost": 0.80, "style": 0.35, "use_speaker_boost": True},
+    }
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "xi-api-key": api_key.strip(),
+            "Content-Type": "application/json",
+            "Accept": "audio/mpeg",
+            "User-Agent": USER_AGENT,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=90) as resp:
+        mp3_bytes = resp.read()
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tf:
+        tf.write(mp3_bytes)
+        tmp_mp3 = tf.name
+    try:
+        raw = subprocess.run(
+            ['ffmpeg', '-v', 'error', '-i', tmp_mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+            capture_output=True,
+            check=True,
+        ).stdout
+        return trim(np.frombuffer(raw, dtype=np.float32).astype(np.float64))
+    finally:
+        if os.path.exists(tmp_mp3):
+            os.unlink(tmp_mp3)
+
+
 def make_edge_speaker(voice: str, speed: float):
     import edge_tts
 
-    pct = int(round((float(speed) - 1.0) * 100))
+    # Use natural documentary pacing (+3% instead of fast robotic +8%, warmer -2Hz pitch)
+    pct = max(-10, min(6, int(round((float(speed) - 1.0) * 50))))
     rate = f"{pct:+d}%"
+    pitch = "-2Hz" if "Ahmet" in voice else "+0Hz"
 
     async def _synth_to_mp3(text: str, out_mp3: str):
-        comm = edge_tts.Communicate(text, voice=voice, rate=rate)
+        comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
         await comm.save(out_mp3)
 
     def say(text: str):
@@ -87,10 +189,7 @@ def make_edge_speaker(voice: str, speed: float):
                     tmp_mp3 = tf.name
                 asyncio.run(_synth_to_mp3(text, tmp_mp3))
                 raw = subprocess.run(
-                    [
-                        'ffmpeg', '-v', 'error', '-i', tmp_mp3,
-                        '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-',
-                    ],
+                    ['ffmpeg', '-v', 'error', '-i', tmp_mp3, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
                     capture_output=True,
                     check=True,
                 ).stdout
@@ -122,8 +221,7 @@ def main():
     ap.add_argument('--speed', type=float)
     a = ap.parse_args()
     if a.list:
-        for k, v in GOOD.items():
-            print(f'{k:18s} {v}')
+        print("gemini-2.5-flash-preview-tts (Charon) · elevenlabs · tr-TR-EmelNeural · tr-TR-AhmetNeural")
         return
     if a.download:
         ensure_models()
@@ -133,8 +231,53 @@ def main():
 
     P = Path(a.project)
     S = json.loads((P / 'script.json').read_text(encoding='utf-8'))
-    voice = a.voice or S.get('voice', 'tr-TR-AhmetNeural')
-    speed = float(a.speed or S.get('speed', 1.08))
+    (P / 'data').mkdir(exist_ok=True)
+    lead_s = float(S.get('lead', 0.22))
+    outro_s = float(S.get('outro', 0.55))
+
+    full_text = " ".join(ln['text'].strip() for ln in S['lines'])
+    eleven_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
+
+    # Try premium natural single-pass voices first (ElevenLabs -> Gemini 2.5 Flash TTS)
+    single_pass_audio = None
+    used_engine = ""
+    if eleven_key:
+        try:
+            print("[voice.py] Synthesizing natural Turkish voice via ElevenLabs...", flush=True)
+            single_pass_audio = synth_elevenlabs_tts(full_text, eleven_key)
+            used_engine = "elevenlabs:multilingual_v2"
+        except Exception as exc:
+            print(f"[voice.py] ElevenLabs failed ({exc}), trying next voice engine...", file=sys.stderr, flush=True)
+
+    if single_pass_audio is None and gemini_key:
+        try:
+            print("[voice.py] Synthesizing natural Turkish documentary voice via Gemini 2.5 Flash TTS...", flush=True)
+            single_pass_audio = synth_gemini_tts(full_text, gemini_key)
+            used_engine = f"gemini-tts:{os.environ.get('GEMINI_TTS_VOICE', 'Charon')}"
+        except Exception as exc:
+            print(f"[voice.py] Gemini TTS failed ({exc}), falling back to Edge Neural TTS...", file=sys.stderr, flush=True)
+
+    if single_pass_audio is not None:
+        y = np.concatenate([np.zeros(int(lead_s * SR)), single_pass_audio, np.zeros(int(outro_s * SR))])
+        y = y / (np.abs(y).max() + 1e-9) * 0.9
+        wav_path = P / 'data/narration.wav'
+        wavfile.write(wav_path, SR, (y * 32767).astype(np.int16))
+        master_wav_inplace(wav_path)
+        # Remove stale lines.json so words.py builds exact line timings via Whisper!
+        lines_json = P / 'data/lines.json'
+        if lines_json.exists():
+            lines_json.unlink()
+        dur = len(y) / SR
+        print(f'data/narration.wav ({dur:.2f} s, {used_engine}) ready. Next: words.py (Whisper builds lines.json)', flush=True)
+        return
+
+    # Fallback: Edge Neural TTS (prefer smoother tr-TR-EmelNeural if env requests or default Ahmet with warm mastering)
+    voice = os.environ.get("EDGE_TTS_VOICE", "").strip() or a.voice or S.get('voice', 'tr-TR-EmelNeural')
+    if voice == 'tr-TR-AhmetNeural' and not os.environ.get("EDGE_TTS_VOICE"):
+        # EmelNeural has noticeably more natural Turkish prosody than AhmetNeural in Edge-TTS
+        voice = 'tr-TR-EmelNeural'
+    speed = float(a.speed or S.get('speed', 1.04))
 
     use_edge = ('Neural' in voice) or voice.lower().startswith(('tr-', 'es-', 'de-', 'fr-', 'ar-'))
     if use_edge:
@@ -146,7 +289,6 @@ def main():
         lang = 'en-gb' if voice.startswith('b') else 'en-us'
         say = lambda text: trim(np.asarray(k.create(text, voice=voice, speed=speed, lang=lang)[0], dtype=np.float64))
 
-    # group the lines into whole sentences
     groups, cur = [], []
     for i, ln in enumerate(S['lines']):
         cur.append(i)
@@ -154,7 +296,7 @@ def main():
             groups.append(cur)
             cur = []
 
-    out = [np.zeros(int(float(S.get('lead', 0.25)) * SR))]
+    out = [np.zeros(int(lead_s * SR))]
     t = len(out[0]) / SR
     lines = [None] * len(S['lines'])
     for g in groups:
@@ -180,18 +322,18 @@ def main():
         out += [x, gap]
         t += (len(x) + len(gap)) / SR
 
-    outro = np.zeros(int(float(S.get('outro', 0.65)) * SR))
-    out.append(outro)
+    out.append(np.zeros(int(outro_s * SR)))
     y = np.concatenate(out)
     y = y / (np.abs(y).max() + 1e-9) * 0.9
-    (P / 'data').mkdir(exist_ok=True)
-    wavfile.write(P / 'data/narration.wav', SR, (y * 32767).astype(np.int16))
+    wav_path = P / 'data/narration.wav'
+    wavfile.write(wav_path, SR, (y * 32767).astype(np.int16))
+    master_wav_inplace(wav_path)
     dur = len(y) / SR
     (P / 'data/lines.json').write_text(
         json.dumps({'duration': round(dur, 3), 'voice': voice, 'speed': speed, 'lines': lines}, indent=1, ensure_ascii=False),
         encoding='utf-8',
     )
-    print(f'data/narration.wav ({dur:.2f} s, {voice} x{speed}) + data/lines.json. Next: words.py')
+    print(f'data/narration.wav ({dur:.2f} s, {voice} studio-mastered) + data/lines.json. Next: words.py', flush=True)
 
 
 if __name__ == '__main__':
