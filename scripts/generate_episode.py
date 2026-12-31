@@ -57,7 +57,7 @@ Return ONLY a single valid JSON object (no markdown fences, no commentary) with 
 STRICT CONTENT RULES:
 1. Exactly 8 objects in "lines", total spoken words across all 8 lines between 85 and 115 words (~35 seconds).
 2. Line 0 MUST hook immediately in the first 2 seconds with a surprising claim/consequence. NEVER start with "Hey guys", "Did you know", or "Welcome back".
-3. Write natural flowing spoken English with connectors ("When", "So", "Because", "Then", "Meanwhile"). Spell out small numbers as spoken words ("three", "twenty"). Accurate science, no gore, no scary misinformation.
+3. Write simple, universal global English (A2-B1 level, easy for non-native viewers & YouTube Auto-Dubbing). Use metric units (liters, °C, hours—never Fahrenheit or gallons). Include a mid-video twist at line 4, and write line 7 so it loops smoothly back into line 0. Accurate science, no gore.
 4. Every "caps" string uses pipe-separated 1-3 word chunks with an asterisk before the highlighted word, e.g. "Pull the *finger | space gets *wider".
 5. "title" must be 30 to 60 characters. "slug" must be lowercase letters, numbers, and hyphens only (3-32 chars).
 
@@ -311,10 +311,10 @@ def save_episode(ep: dict) -> Path:
     script_json = {
         "title": ep["title"].strip(),
         "voice": "am_michael",
-        "speed": 1.0,
-        "lead": 0.35,
-        "outro": 1.0,
-        "gap": 0.25,
+        "speed": 1.08,
+        "lead": 0.20,
+        "outro": 0.65,
+        "gap": 0.12,
         "music": "bed",
         "sources": sources,
         "lines": [

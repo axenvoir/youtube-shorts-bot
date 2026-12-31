@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Daily automated 2D Inside Out Short producer & YouTube uploader.
+"""Daily automated 2D/Hybrid Inside Out Short producer & YouTube uploader.
 
 Reads TOPICS_QUEUE.json, auto-refills the queue via scripts/generate_episode.py
 when remaining queued topics drop below AUTO_QUEUE_MIN (default: 3) and a free
-LLM API key is configured, skips any topic already logged as published in
-TOPIC_LOG.md, renders the next queued 2D episode via ai-antigravity-video-skill
-(inside-out style), uploads it publicly via scripts/upload_youtube.py, and
-records it in TOPIC_LOG.md.
+LLM API key is configured, applies snappy global Shorts pacing (1.08x speed,
+0.12s gap), optionally generates hybrid 3D/X-ray scene visuals, renders the
+episode with Chrome startup retry resilience, uploads publicly via
+scripts/upload_youtube.py, and records it in TOPIC_LOG.md.
 """
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +38,22 @@ def run(cmd: list[str], cwd: Path | None = None, capture: bool = False) -> subpr
         text=True,
         capture_output=capture,
     )
+
+
+def run_with_retry(cmd: list[str], cwd: Path | None = None, attempts: int = 3, delay: float = 3.0) -> None:
+    for attempt in range(1, attempts + 1):
+        try:
+            run(cmd, cwd=cwd)
+            return
+        except subprocess.CalledProcessError as exc:
+            if attempt >= attempts:
+                raise
+            print(
+                f"[run_daily] Command failed (attempt {attempt}/{attempts}): {exc}. Retrying in {delay}s...",
+                file=sys.stderr,
+                flush=True,
+            )
+            time.sleep(delay)
 
 
 def already_published_topics() -> set[str]:
@@ -108,6 +125,36 @@ def maybe_refill_queue(queued_count: int) -> None:
             raise
 
 
+def apply_global_pacing(script_path: Path) -> None:
+    """Upgrade default slow pacing (speed=1.0, gap=0.25) to snappy global Shorts pacing."""
+    if not script_path.is_file():
+        return
+    data = json.loads(script_path.read_text(encoding="utf-8"))
+    if float(data.get("speed", 1.0)) <= 1.02:
+        data["speed"] = 1.08
+    if float(data.get("gap", 0.25)) >= 0.20:
+        data["gap"] = 0.12
+    if float(data.get("lead", 0.35)) >= 0.30:
+        data["lead"] = 0.20
+    if float(data.get("outro", 1.0)) >= 0.90:
+        data["outro"] = 0.65
+    script_path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(
+        f"[run_daily] Global pacing applied: speed={data['speed']} gap={data['gap']} lead={data['lead']} outro={data['outro']}",
+        flush=True,
+    )
+
+
+def maybe_generate_visuals(proj_dir: Path) -> None:
+    vis_script = ROOT / "scripts" / "generate_visuals.py"
+    if not vis_script.is_file():
+        return
+    try:
+        run([sys.executable, str(vis_script), str(proj_dir)], cwd=ROOT)
+    except Exception as exc:
+        print(f"[run_daily] WARNING: Hybrid visuals skipped ({exc}); using 2D Canvas.", file=sys.stderr, flush=True)
+
+
 def produce_and_upload(item: dict) -> str:
     slug = item["slug"]
     topic = item["topic"]
@@ -130,18 +177,22 @@ def produce_and_upload(item: dict) -> str:
     elif item.get("template") != "inside-out-example":
         raise RuntimeError(f"Episode folder missing for '{slug}': {ep_dir}")
 
-    # Voice, word timestamps, check, cues, audio mix, full 2D MP4 render
+    # Apply snappy global Shorts pacing & optional hybrid 3D/X-ray visuals
+    apply_global_pacing(proj_dir / "script.json")
+    maybe_generate_visuals(proj_dir)
+
+    # Voice, word timestamps, check (with Chrome retry), cues, audio mix, full MP4 render
     run([py_wrapper, str(SKILL / "scripts" / "voice.py"), "."], cwd=proj_dir)
     run([py_wrapper, str(SKILL / "scripts" / "words.py"), "."], cwd=proj_dir)
-    run(["node", "tools/capture.mjs", "check"], cwd=proj_dir)
-    run(["node", "tools/capture.mjs", "cues"], cwd=proj_dir)
+    run_with_retry(["node", "tools/capture.mjs", "check"], cwd=proj_dir, attempts=3, delay=3.0)
+    run_with_retry(["node", "tools/capture.mjs", "cues"], cwd=proj_dir, attempts=3, delay=3.0)
     run([py_wrapper, "tools/mix.py", "."], cwd=proj_dir)
 
     out_mp4 = proj_dir / "renders" / f"{slug}.mp4"
     out_txt = proj_dir / "renders" / f"{slug}.txt"
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
-    run(["node", "tools/capture.mjs", "video", f"renders/{slug}.mp4"], cwd=proj_dir)
+    run_with_retry(["node", "tools/capture.mjs", "video", f"renders/{slug}.mp4"], cwd=proj_dir, attempts=2, delay=4.0)
 
     if ep_dir.is_dir() and (ep_dir / "metadata.txt").is_file():
         shutil.copy2(ep_dir / "metadata.txt", out_txt)
@@ -183,7 +234,6 @@ def main() -> int:
     data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
     published = already_published_topics()
 
-    # Sync any already-logged topics first
     for item in data.get("queue", []):
         if item.get("status") == "queued" and item["topic"].strip().lower() in published:
             item["status"] = "published"
