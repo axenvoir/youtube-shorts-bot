@@ -1,0 +1,19 @@
+name: Add 24 Viral Turkish Episodes
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack 24 viral Turkish episodes
+        run: |
+          python3 scripts/add_viral_24.txt
+          rm -f scripts/add_viral_24.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "feat: add 24 viral Turkish Shorts episodes (36-day queue) [skip ci]"
+          git push
