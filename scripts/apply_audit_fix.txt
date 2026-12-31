@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# Apply E2E audit fixes (setup.sh, timing.js, captions.js, main.js, all tr-* shots.js)
+from __future__ import annotations
+import base64, json, re, shutil, subprocess, zlib
+from pathlib import Path
+
+PAYLOAD = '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'
+
+def fix_shots_js(code: str) -> str:
+    code = re.sub(r"\bname:\s*('S\d+')", r"id: \1", code)
+    code = re.sub(r"\bt0:\s*(cut\(\d+\))", r"at: \1", code)
+    code = code.replace("draw(t, lt)", "draw(lt, d, t, hasBg)")
+    code = code.replace(
+        "const backdrop = (t, xrayMode) => {",
+        "const backdrop = (t, xrayMode, hasBg) => {\n    if (hasBg) return;",
+    )
+    code = code.replace("backdrop(t, false);", "backdrop(t, false, hasBg);")
+    code = code.replace("backdrop(t, true);", "backdrop(t, true, hasBg);")
+    return code
+
+def main() -> int:
+    root = Path.cwd()
+    data = json.loads(zlib.decompress(base64.b64decode(PAYLOAD)).decode('utf-8'))
+    for rel, content in data['files'].items():
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(content, encoding='utf-8')
+        print(f'UPDATED: {rel}')
+    node_bin = shutil.which('node')
+    fixed_shots = 0
+    for ep_dir in sorted((root / 'episodes').glob('tr-*')):
+        sf = ep_dir / 'shots.js'
+        if not sf.is_file():
+            continue
+        raw = sf.read_text(encoding='utf-8')
+        updated = fix_shots_js(raw)
+        assert "id: 'S01'" in updated and 'at: cut(0)' in updated, f'Fix failed for {sf}'
+        assert 'draw(lt, d, t, hasBg)' in updated, f'Draw sig failed for {sf}'
+        assert 'if (hasBg) return;' in updated, f'hasBg guard missing in {sf}'
+        if node_bin:
+            r = subprocess.run([node_bin, '--input-type=module', '--check'], input=updated, text=True, capture_output=True)
+            assert r.returncode == 0, f'Node syntax error in {sf}: {r.stderr}'
+        sf.write_text(updated, encoding='utf-8')
+        fixed_shots += 1
+    gen_ep = root / 'scripts' / 'generate_episode.py'
+    if gen_ep.is_file():
+        gtxt = gen_ep.read_text(encoding='utf-8')
+        gtxt = gtxt.replace(
+            '4. `cut(0)` .. `cut(7)` ile TAM 8 sahne (`S01`..`S08`) ekle.',
+            '4. `cut(0)` .. `cut(7)` ile TAM 8 sahne ekle: her sahne `add({ id: "S01", at: cut(0), draw(lt, d, t, hasBg) { ... } })` formatinda olmali (asla `t0` veya `name` kullanma; `hasBg` true ise opak arka plan boyama).',
+        )
+        gen_ep.write_text(gtxt, encoding='utf-8')
+        print('UPDATED: scripts/generate_episode.py')
+    print(f'AUDIT_FIX_OK fixed_shots={fixed_shots}')
+    return 0
+
+if __name__ == '__main__':
+    raise SystemExit(main())
