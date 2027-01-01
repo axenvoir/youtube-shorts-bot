@@ -12,6 +12,20 @@ export const INK = "#141414";
 export const FONT =
   "'DejaVu Sans', 'Liberation Sans', 'Noto Sans', Arial, sans-serif";
 
+export const COLORS = {
+  yellow: "#FFE14D",
+  red: "#FF4D4F",
+  green: "#2ECC71",
+  blue: "#38BDF8",
+  orange: "#FB923C",
+  purple: "#A855F7",
+  cream: "#F6F0E4",
+  navy: "#0B132B",
+  slate: "#1E293B",
+  white: "#FFFFFF",
+  ink: "#141414",
+} as const;
+
 export const PALETTE = {
   yellow: { bg: "#FFE14D", fg: "#141414" },
   red: { bg: "#FF4D4F", fg: "#FFFFFF" },
@@ -20,7 +34,7 @@ export const PALETTE = {
   orange: { bg: "#FB923C", fg: "#141414" },
   white: { bg: "#FFFFFF", fg: "#141414" },
   dark: { bg: "#1E293B", fg: "#FFFFFF" },
-};
+} as const;
 
 export const StudioStage: React.FC<{
   theme?: "cream" | "navy" | "sky";
@@ -56,7 +70,7 @@ export const StudioStage: React.FC<{
               strokeWidth="2"
             />
           </pattern>
-          <radialGradient id="studioVignette" cx="50%" cy="42%" r="68%">
+          <radialGradient id="studioVignette" cx="50%" cy="40%" r="68%">
             <stop offset="0%" stopColor="rgba(255,255,255,0)" />
             <stop
               offset="100%"
@@ -100,7 +114,7 @@ export const BeatLayer: React.FC<{
   endFrame: number;
   fadeFrames?: number;
   children: (localFrame: number, duration: number) => React.ReactNode;
-}> = ({ startFrame, endFrame, fadeFrames = 10, children }) => {
+}> = ({ startFrame, endFrame, fadeFrames = 8, children }) => {
   const frame = useCurrentFrame();
   const dur = Math.max(15, endFrame - startFrame);
   const f = fadeFrames;
@@ -119,14 +133,14 @@ export const BeatLayer: React.FC<{
     extrapolateRight: "clamp",
   });
   const opacity = Math.min(fadeIn, fadeOut);
-  const scale = interpolate(fadeIn, [0, 1], [0.96, 1]);
+  const scale = interpolate(fadeIn, [0, 1], [0.97, 1]);
 
   return (
     <AbsoluteFill
       style={{
         opacity,
         transform: `scale(${scale})`,
-        transformOrigin: "center 42%",
+        transformOrigin: "center 40%",
       }}
     >
       {children(localFrame, dur)}
