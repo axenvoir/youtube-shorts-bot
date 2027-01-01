@@ -191,8 +191,20 @@ def produce_and_upload(item: dict) -> str:
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
     cinematic_rendered = False
+    ai_story_script = ROOT / "scripts" / "render_ai_story.py"
+    if (
+        os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+        and os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+        and ai_story_script.is_file()
+    ):
+        try:
+            run([sys.executable, str(ai_story_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
+            cinematic_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
+        except Exception as exc:
+            print(f"[run_daily] WARNING: AI Story render failed ({exc}); trying Pixabay fallback.", file=sys.stderr, flush=True)
+
     cinematic_script = ROOT / "scripts" / "render_cinematic.py"
-    if os.environ.get("PIXABAY_API_KEY", "").strip() and cinematic_script.is_file():
+    if not cinematic_rendered and os.environ.get("PIXABAY_API_KEY", "").strip() and cinematic_script.is_file():
         try:
             run([sys.executable, str(cinematic_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
             cinematic_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
