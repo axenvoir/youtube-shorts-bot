@@ -19,3 +19,4 @@
 | 2027-01-01 | Ahtapotların neden 3 kalbi ve 9 beyni var? | Ahtapotların Neden 3 Kalbi ve 9 Beyni Var? | Yayınlandı (private) — https://www.youtube.com/watch?v=lz49856FRk0 |
 | 2027-01-01 | Uçağa yıldırım çarparsa ne olur? | Uçağa Yıldırım Çarparsa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=ez_WELkLzVY |
 | 2027-01-01 | Güneş aniden yok olursa ne olur? | Güneş Aniden Yok Olursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=6yS4ye2baBU |
+| 2027-01-01 | Köpekbalıkları yüzmeyi bırakırsa ne olur? | Köpekbalıkları Yüzmeyi Bırakırsa Ne Olur? | Yayınlandı (public) — https://www.youtube.com/watch?v=_g8VW0HQlZg |
