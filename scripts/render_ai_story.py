@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""2D Cel-Shaded Interactive Simulation Engine (v3) — 1080x1920 @ 30fps."""
+"""2D Cel-Shaded Interactive Simulation Engine (v3.1) — 1080x1920 @ 30fps."""
 from __future__ import annotations
 import base64, http.client, json, os, re, socket, struct, subprocess, sys, tempfile, time
 from pathlib import Path
 from urllib.parse import urlparse
 
-USER_AGENT = "youtube-shorts-bot/3.0"
+USER_AGENT = "youtube-shorts-bot/3.1"
 GEMINI_MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-2.5-flash-lite"]
 
 SIM_KIT_JS = r"""
 const KIT = {
+  _ctx: null,
+  _isCtx(x) { return !!(x && typeof x.save === 'function' && typeof x.beginPath === 'function'); },
   clamp(v, a, b) { return Math.max(a, Math.min(b, v)); },
   lerp(a, b, t) { return a + (b - a) * this.clamp(t, 0, 1); },
   easeOutCubic(t) { t = this.clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); },
@@ -20,11 +22,15 @@ const KIT = {
     return 1 - Math.pow(2, -10 * t) * Math.cos((t * 10 - 0.75) * (2 * Math.PI) / 3);
   },
   phase(t, start, dur) { return this.clamp((t - start) / Math.max(0.001, dur), 0, 1); },
-  ink(ctx, lw = 4.5, color = '#1E1B18') {
+  ink(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [lw = 4.5, color = '#1E1B18'] = args;
     ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   },
-  roundRect(ctx, x, y, w, h, r, fill, lw = 4.5, stroke = '#1E1B18') {
-    r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  roundRect(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    let [x, y, w, h, r = 12, fill = null, lw = 4.5, stroke = '#1E1B18'] = args;
+    r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
     ctx.beginPath();
     ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
     ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
@@ -32,32 +38,42 @@ const KIT = {
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
   },
-  circle(ctx, x, y, r, fill, lw = 4.5, stroke = '#1E1B18') {
+  circle(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, r, fill = null, lw = 4.5, stroke = '#1E1B18'] = args;
     ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2);
     if (fill) { ctx.fillStyle = fill; ctx.fill(); }
     if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
   },
-  drawBadge(ctx, x, y, text, bg = '#FF8C42', textColor = '#FFFFFF', pop = 1, fontSize = 42) {
+  drawBadge(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, text, bg = '#FF8C42', textColor = '#FFFFFF', pop = 1, fontSize = 42] = args;
     if (pop <= 0.01) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
     ctx.font = `900 ${fontSize}px "DejaVu Sans", Arial, sans-serif`;
-    const bw = ctx.measureText(text).width + 56, bh = fontSize + 28;
+    const s = String(text ?? '');
+    const bw = ctx.measureText(s).width + 56, bh = fontSize + 28;
     this.roundRect(ctx, -bw/2 + 4, -bh/2 + 6, bw, bh, bh/2, 'rgba(0,0,0,0.22)', 0);
     this.roundRect(ctx, -bw/2, -bh/2, bw, bh, bh/2, bg, 4.5, '#1E1B18');
     ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = 5; ctx.strokeStyle = '#1E1B18'; ctx.strokeText(text, 0, 2); ctx.fillText(text, 0, 2);
+    ctx.lineWidth = 5; ctx.strokeStyle = '#1E1B18'; ctx.strokeText(s, 0, 2); ctx.fillText(s, 0, 2);
     ctx.restore();
   },
-  drawConceptTitle(ctx, x, y, text, color = '#4AD66D', pop = 1) {
+  drawConceptTitle(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, text, color = '#4AD66D', pop = 1] = args;
     if (pop <= 0.01) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
     ctx.font = '900 58px "DejaVu Sans", Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.lineWidth = 11; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1B18';
-    ctx.strokeText(text, 0, 0); ctx.fillStyle = color; ctx.fillText(text, 0, 0);
+    const s = String(text ?? '');
+    ctx.strokeText(s, 0, 0); ctx.fillStyle = color; ctx.fillText(s, 0, 0);
     ctx.restore();
   },
-  drawCheck(ctx, x, y, pop = 1, r = 34) {
+  drawCheck(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, pop = 1, r = 34] = args;
     if (pop <= 0.01) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
     this.circle(ctx, 3, 5, r, 'rgba(0,0,0,0.22)', 0);
@@ -65,7 +81,9 @@ const KIT = {
     ctx.beginPath(); ctx.moveTo(-r*0.42, 0); ctx.lineTo(-r*0.1, r*0.34); ctx.lineTo(r*0.45, -r*0.34);
     this.ink(ctx, 8, '#FFFFFF'); ctx.stroke(); ctx.restore();
   },
-  drawCross(ctx, x, y, pop = 1, r = 34) {
+  drawCross(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, pop = 1, r = 34] = args;
     if (pop <= 0.01) return;
     ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
     this.circle(ctx, 0, 0, r, '#E63946', 4.5, '#1E1B18');
@@ -73,7 +91,9 @@ const KIT = {
     ctx.moveTo(r*0.35, -r*0.35); ctx.lineTo(-r*0.35, r*0.35);
     this.ink(ctx, 8, '#FFFFFF'); ctx.stroke(); ctx.restore();
   },
-  drawArrow(ctx, x1, y1, x2, y2, color = '#FFD54F', doubleHead = false, lw = 10) {
+  drawArrow(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x1, y1, x2, y2, color = '#FFD54F', doubleHead = false, lw = 10] = args;
     const ang = Math.atan2(y2 - y1, x2 - x1), hl = 26;
     ctx.save();
     ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); this.ink(ctx, lw + 7, '#1E1B18'); ctx.stroke();
@@ -87,9 +107,11 @@ const KIT = {
     head(x2, y2, ang); if (doubleHead) head(x1, y1, ang + Math.PI);
     ctx.restore();
   },
-  drawTimeSkip(ctx, label, alpha = 1) {
+  drawTimeSkip(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [label = '', alpha = 1] = args;
     if (alpha <= 0.01) return;
-    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.save(); ctx.globalAlpha = this.clamp(Number(alpha) || 1, 0, 1);
     const x = 68, y = 175;
     for (let i = 0; i < 2; i++) {
       const tx = x + i * 26;
@@ -98,11 +120,14 @@ const KIT = {
     }
     ctx.font = '800 40px "DejaVu Sans", Arial, sans-serif';
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineWidth = 8; ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#1E1B18'; ctx.strokeText(label, x + 62, y + 1);
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText(label, x + 62, y + 1);
+    const s = String(label ?? '');
+    ctx.strokeStyle = '#1E1B18'; ctx.strokeText(s, x + 62, y + 1);
+    ctx.fillStyle = '#FFFFFF'; ctx.fillText(s, x + 62, y + 1);
     ctx.restore();
   },
-  drawSmoke(ctx, x, y, t, count = 5) {
+  drawSmoke(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, t = 0, count = 5] = args;
     ctx.save();
     for (let i = 0; i < count; i++) {
       const p = (t * 0.7 + i / count) % 1;
@@ -111,17 +136,24 @@ const KIT = {
     }
     ctx.restore();
   },
-  drawShiver(ctx, x, y, r, t) {
+  drawShiver(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, r = 30, t = 0] = args;
     ctx.save(); const wob = Math.sin(t * 42) * 4; this.ink(ctx, 4, '#1E1B18');
     for (const s of [-1, 1]) {
       ctx.beginPath(); ctx.arc(x + s*(r+12) + wob, y, 16, s < 0 ? 2.2 : -0.9, s < 0 ? 4.1 : 0.9); ctx.stroke();
     }
     ctx.restore();
   },
-  drawZone(ctx, x, y, w, h, color, alpha = 0.28) {
+  drawZone(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [x, y, w, h, color = '#FF8C42', alpha = 0.28] = args;
     ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fillRect(x, y, w, h); ctx.restore();
   },
-  withCamera(ctx, zoom, cx, cy, drawFn) {
+  withCamera(...args) {
+    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
+    const [zoom = 1, cx = 540, cy = 960, drawFn] = args;
+    if (typeof drawFn !== 'function') return;
     ctx.save(); ctx.translate(540, 960); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy); drawFn(); ctx.restore();
   },
   drawSubtitles(ctx, groups, t) {
@@ -239,7 +271,7 @@ def generate_scene_js_via_gemini(script: dict, lines_data: dict) -> str | None:
         f"1. Draw ONE rich, cohesive, cel-shaded 2D world with crisp dark #1E1B18 outlines (4.5px), flat cel colors, highlights, and shadows. FILL THE ENTIRE 1080x1920 VERTICAL FRAME richly: top area y=150..550 has sky/ceiling/stars/clouds/gauges, middle y=550..1300 has the detailed animated main hero subject/machine/creature, bottom y=1300..1920 has ground/floor/cutaway layers/textures (leaving y=1420..1560 clean enough for white subtitles).\n"
         f"2. Animate EVERY beat literally synced to `lines[i].start`..`lines[i].end`: moving parts, physical reactions, cutaway cross-sections, shaking/smoking/glowing problems, and visual solutions popping in smoothly!\n"
         f"3. Use smooth camera zoom/pan (`kit.withCamera`) to zoom into the active detail on key lines and pull back for reveals.\n"
-        f"4. Include 4-6 crisp Turkish callout badges (`kit.drawBadge` / `kit.drawConceptTitle`), yellow pointer/measurement arrows (`kit.drawArrow`), green checkmarks (`kit.drawCheck`), and a top-left `kit.drawTimeSkip(...)` if time passes.\n"
+        f"4. Include 4-6 crisp Turkish callout badges (`kit.drawBadge` / `kit.drawConceptTitle`), yellow pointer/measurement arrows (`kit.drawArrow`), green checkmarks (`kit.drawCheck`), and a top-left `kit.drawTimeSkip(ctx, ...)` if time passes.\n"
         f"5. NEVER draw subtitles yourself. Pure vanilla Canvas2D JS only, NO external assets, NO async, NO syntax errors. Return ONLY code inside ```javascript ... ```."
     )
     body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.5}}).encode("utf-8")
@@ -323,7 +355,9 @@ const DUR = {total_dur:.4f};
 {SIM_KIT_JS}
 {scene_js}
 const ctx = document.getElementById('c').getContext('2d');
+KIT._ctx = ctx;
 window.renderAt = function(t) {{
+  KIT._ctx = ctx;
   ctx.clearRect(0, 0, 1080, 1920);
   renderScene(ctx, t, DUR, LINES, KIT);
   KIT.drawSubtitles(ctx, SUBS, t);
@@ -374,7 +408,7 @@ window.renderAt(0);
             ff.stdin.write(base64.b64decode(shot["data"]))
         ff.stdin.close()
         if ff.wait() != 0: raise RuntimeError("FFmpeg encode failed")
-        print(f"RENDER_OK {out_mp4} ({out_mp4.stat().st_size//1024} KB, {total_frames} frames @ 30fps, 2D Cel-Shaded Sim v3)", flush=True)
+        print(f"RENDER_OK {out_mp4} ({out_mp4.stat().st_size//1024} KB, {total_frames} frames @ 30fps, 2D Cel-Shaded Sim v3.1)", flush=True)
     finally:
         if cdp: cdp.close()
         proc.terminate()
