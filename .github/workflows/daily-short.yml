@@ -40,18 +40,18 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-dejavu-core build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config chromium-browser || sudo apt-get install -y -qq ffmpeg fonts-dejavu-core build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config google-chrome-stable
 
-      - name: Cache Remotion dependencies & skills
+      - name: Cache Remotion & high-star animation stack + skills
         uses: actions/cache@v4
         with:
           path: |
             remotion/node_modules
             .agents/skills/remotion-skills
-          key: remotion-v7-${{ runner.os }}-${{ hashFiles('remotion/package.json') }}
+          key: remotion-v8-${{ runner.os }}-${{ hashFiles('remotion/package.json') }}
 
-      - name: Install Remotion studio libraries & official Remotion skills
+      - name: Install high-star animation libraries & official Remotion skills
         run: |
           cd remotion
-          npm install --no-audit --no-fund
+          npm install --legacy-peer-deps --no-audit --no-fund
           cd ..
           if [ ! -d ".agents/skills/remotion-skills" ]; then
             npx --yes degit remotion-dev/skills .agents/skills/remotion-skills || true
@@ -67,10 +67,10 @@ jobs:
         run: |
           bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
 
-      - name: Install Python video & animation libraries (YouTube API + Manim)
+      - name: Install Python video & animation repos (Manim, MoviePy, SciPy, Pillow)
         run: |
           python3 -m pip install -q -r requirements.txt
-          python3 -m pip install -q manim || true
+          python3 -m pip install -q manim moviepy scipy pillow || true
 
       - name: Produce next 2D Short and upload to YouTube
         env:
@@ -101,7 +101,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-short-v7
+          name: rendered-short-v8
           path: rendered_output/
           retention-days: 7
           if-no-files-found: ignore
