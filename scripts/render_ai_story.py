@@ -1,9 +1,10 @@
-"""2D Cel-Shaded Studio Engine (1080x1920 @ 30fps) with StudioKit + Visual Quality Gate.
+"""2D Cel-Shaded Studio Engine (1080x1920 @ 30fps) with StudioKit + Center-Stage Visual QA Gate.
 Reads exact Whisper timestamps from data/words.json ({w, line, s, e}) and
-data/lines.json ({duration, lines: [{i, text, start, end}]}), generates a bespoke
-2D cel-shaded Remotion scene using the channel's consistent StudioKit design system,
-validates TypeScript (`npx tsc --noEmit`), runs an automated post-render visual
-quality gate (samples frames to verify non-empty motion), and muxes event-driven SFX.
+data/lines.json ({duration, lines: [{i, text, start, end}]}), builds a contiguous
+frame-accurate timeline, generates a bespoke 2D cel-shaded Remotion scene using
+the channel's StudioKit design system, validates TypeScript (`npx tsc --noEmit`),
+runs a center-stage visual QA gate (verifying non-blank hero art + real motion),
+and muxes event-driven SFX.
 """
 
 import http.client
@@ -85,7 +86,9 @@ def build_subtitle_groups(words_data, total_dur: float) -> list[dict]:
     return groups
 
 
-def format_narration_timeline(lines_data, words_data, total_dur: float) -> list[dict]:
+def format_narration_timeline(
+    lines_data, words_data, total_dur: float, total_frames: int
+) -> list[dict]:
     raw_lines = []
     if isinstance(lines_data, dict) and isinstance(lines_data.get("lines"), list):
         raw_lines = lines_data["lines"]
@@ -132,6 +135,15 @@ def format_narration_timeline(lines_data, words_data, total_dur: float) -> list[
                     "text": txt,
                 }
             )
+
+    if beats:
+        beats[0]["startFrame"] = 0
+        for i in range(len(beats) - 1):
+            next_start = max(beats[i]["startFrame"] + 15, beats[i + 1]["startFrame"])
+            beats[i]["endFrame"] = next_start
+            beats[i + 1]["startFrame"] = next_start
+        beats[-1]["endFrame"] = max(beats[-1]["startFrame"] + 15, total_frames)
+
     return beats
 
 
@@ -203,37 +215,41 @@ def generate_episode_tsx(
 EPISODE TITLE: {title}
 STAGE THEME: "{stage_theme}"
 FORMAT: 1080x1920 vertical 9:16, {FPS} fps, total {total_frames} frames.
-SAFE VISUAL STAGE: Keep all hero illustrations and labels inside y = 140..1460 (bottom 420px is reserved for synced Turkish subtitles).
+SAFE VISUAL STAGE: Keep ALL hero illustrations, gauges, stamps, and callout pills inside y = 140..1360 (y = 1380..1920 is reserved for synced Turkish subtitles and Shorts UI).
 
-EXACT NARRATION TIMELINE ({len(beats)} beats — ANIMATE EVERY BEAT IN EXACT SYNC):
+EXACT CONTIGUOUS NARRATION TIMELINE ({len(beats)} beats — ANIMATE EVERY BEAT IN EXACT SYNC):
 {timeline_str}
 
 USE OUR CHANNEL'S DESIGN SYSTEM (`./StudioKit`) SO EVERY VIDEO LOOKS LIKE ONE PROFESSIONAL STUDIO:
 Available exports from `"./StudioKit"`:
-- `INK` ("#141414"), `FONT`, `PALETTE`
+- `INK` ("#141414"), `FONT`
+- `COLORS`: flat hex string map (`COLORS.yellow`, `COLORS.red`, `COLORS.green`, `COLORS.blue`, `COLORS.orange`, `COLORS.purple`, `COLORS.cream`, `COLORS.navy`, `COLORS.slate`, `COLORS.white`, `COLORS.ink`) — use `COLORS.*` directly in SVG `fill` / `stroke`!
 - `<StudioStage theme="{stage_theme}" headerTag="SHORT TURKISH TAG">...</StudioStage>`
 - `<BeatLayer startFrame={{startF}} endFrame={{endF}}>{{(localFrame, duration) => ( ... )}}</BeatLayer>`
 - `<CalloutPill text="35°C" x={{540}} y={{240}} color="yellow|red|green|blue|orange|white|dark" localFrame={{localFrame}} />`
 - `<TimeSkipBanner label="8 DAKİKA SONRA" localFrame={{localFrame}} />`
-- `<CurvedArrow d="M 320 340 Q 440 280 510 420" localFrame={{localFrame}} />` (use inside `<svg>`)
-- `<DialGauge x={{820}} y={{300}} label="HIZ" valueText="0 km/s" percent={{15}} localFrame={{localFrame}} />` (use inside `<svg>`)
-- `<StatusStamp x={{880}} y={{1260}} kind="check|cross" localFrame={{localFrame}} />` (use inside `<svg>`)
-- `<CuteEyes x={{540}} y={{700}} mood="normal|worried|happy" localFrame={{localFrame}} scale={{1.2}} />` (use inside `<svg>` for animals/characters)
+- `<CurvedArrow d="M 320 340 Q 440 280 510 420" localFrame={{localFrame}} />` (inside `<svg>`)
+- `<DialGauge x={{820}} y={{320}} label="HIZ" valueText="0 km/s" percent={{15}} localFrame={{localFrame}} />` (inside `<svg>`)
+- `<StatusStamp x={{880}} y={{1200}} kind="check|cross" localFrame={{localFrame}} />` (inside `<svg>`)
+- `<CuteEyes x={{540}} y={{700}} mood="normal|worried|happy" localFrame={{localFrame}} scale={{1.2}} />` (inside `<svg>`)
+
+STRICT TYPESCRIPT RULES (ZERO COMPILE ERRORS ON FIRST TRY):
+- NEVER import `PALETTE` for SVG `fill`/`stroke` — always use `COLORS.red`, `COLORS.yellow`, `COLORS.blue`, etc. (all are plain hex strings).
+- For Remotion `Easing`, ONLY use `Easing.in(Easing.quad)`, `Easing.out(Easing.cubic)`, `Easing.inOut(Easing.ease)` — NEVER `Easing.inQuad` or `Easing.outQuad` (those do not exist in Remotion).
+- Every `interpolate(...)` call MUST include `{{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }}`.
+- Allowed imports ONLY:
+  - `"react"`
+  - `"remotion"` (`Easing`, `interpolate`, `spring`, `useCurrentFrame`, `useVideoConfig`)
+  - `"@remotion/paths"` (`evolvePath`)
+  - `"@remotion/noise"` (`noise2D`)
+  - `"./StudioKit"` (`StudioStage`, `BeatLayer`, `CalloutPill`, `TimeSkipBanner`, `CurvedArrow`, `DialGauge`, `StatusStamp`, `CuteEyes`, `COLORS`, `INK`, `FONT`)
+- NEVER use `Math.random()`, external images, or CSS transitions/keyframes.
 
 MANDATORY CRAFT RULES:
 1. Export `export const EpisodeScene: React.FC = () => {{ ... }}` wrapped in `<StudioStage theme="{stage_theme}" headerTag="...">`.
 2. Wrap each beat in `<BeatLayer startFrame={{...}} endFrame={{...}}>` containing a full `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional `<CalloutPill>` / `<TimeSkipBanner>` overlays.
-3. **BESPOKE MECHANISM ANIMATION FOR EVERY BEAT:** Draw detailed, recognizable 2D cel-shaded hero illustrations with:
-   - Rich SVG `<defs>` gradients (`linearGradient`, `radialGradient`), grounded oval contact shadows, highlight bevels, and bold `stroke={{INK}}` (`strokeWidth={{4.5}}` to `6`).
-   - Real articulated physics/motion driven by `localFrame` + `spring()` + `interpolate(..., {{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }})` + `noise2D()` for dramatic shake/vibration.
-   - Show the **PROBLEM** visibly (red alert glow, `<StatusStamp kind="cross" />`, shaking/breaking parts) and the **SOLUTION** visibly (green glow, `<StatusStamp kind="check" />`, `<DialGauge>`, `<CurvedArrow>` pointing right at the mechanism).
-4. Allowed imports ONLY:
-   - `"react"`
-   - `"remotion"` (`Easing`, `interpolate`, `spring`, `useCurrentFrame`, `useVideoConfig`)
-   - `"@remotion/paths"` (`evolvePath`)
-   - `"@remotion/noise"` (`noise2D`)
-   - `"./StudioKit"` (`StudioStage`, `BeatLayer`, `CalloutPill`, `TimeSkipBanner`, `CurvedArrow`, `DialGauge`, `StatusStamp`, `CuteEyes`, `INK`, `FONT`, `PALETTE`)
-   NEVER use `Math.random()`, external images, or CSS transitions/keyframes.
+3. Draw detailed, recognizable 2D cel-shaded hero illustrations in the center stage (`y = 220..1280`) with SVG `<defs>` gradients, grounded oval contact shadows, highlight bevels, bold `stroke={{INK}}` (`strokeWidth={{4.5}}` to `6`), and continuous physics/motion driven by `localFrame` + `spring()` + `interpolate()` + `noise2D()`.
+4. Show the **PROBLEM** visibly (red alert glow, `<StatusStamp kind="cross" />`, shaking/breaking parts) and the **SOLUTION** visibly (green glow, `<StatusStamp kind="check" />`, `<DialGauge>`, `<CurvedArrow>` pointing right at the mechanism).
 5. Return ONLY the complete, valid TSX code inside a single ```tsx code fence.
 """
 
@@ -263,6 +279,7 @@ MANDATORY CRAFT RULES:
         err_msg = (tsc.stdout + "\n" + tsc.stderr).strip()[-2000:]
         print(f"[studio] TypeScript errors on attempt {attempt + 1}:\n{err_msg}", flush=True)
         prompt = f"""Fix ALL TypeScript errors in this Remotion `EpisodeScene.tsx` while keeping all StudioKit usage and animations intact.
+Remember: use `COLORS.*` (flat hex strings) for SVG fill/stroke, and `Easing.in(Easing.quad)` / `Easing.out(Easing.cubic)` for Remotion Easing.
 
 ERRORS:
 {err_msg}
@@ -278,7 +295,8 @@ Return ONLY the fixed TSX inside a single ```tsx code fence.
 
 
 def verify_video_visual_quality(video_path: Path, total_dur: float) -> None:
-    """Visual quality gate: extracts 3 frames (20%, 50%, 80%) and verifies the video is not blank or frozen."""
+    """Center-stage visual QA gate: crops y=200..1300 (excluding subtitles) across 20%/50%/80%
+    and verifies BOTH rich non-blank illustration diversity AND real inter-frame motion."""
     samples = []
     for pct in (0.20, 0.50, 0.80):
         t = max(0.5, min(total_dur - 0.5, total_dur * pct))
@@ -291,7 +309,7 @@ def verify_video_visual_quality(video_path: Path, total_dur: float) -> None:
             "-vframes",
             "1",
             "-vf",
-            "scale=90:160",
+            "crop=900:1100:90:200,scale=90:110",
             "-f",
             "rawvideo",
             "-pix_fmt",
@@ -299,23 +317,36 @@ def verify_video_visual_quality(video_path: Path, total_dur: float) -> None:
             "-",
         ]
         res = subprocess.run(cmd, capture_output=True)
-        if res.returncode == 0 and len(res.stdout) >= 90 * 160 * 3:
+        if res.returncode == 0 and len(res.stdout) >= 90 * 110 * 3:
             samples.append(res.stdout)
 
     if len(samples) < 3:
         print("[studio-qa] Warning: could not extract all 3 QA frames", flush=True)
         return
 
+    diversities = []
+    for buf in samples:
+        vals = buf[::15]
+        mean = sum(vals) / len(vals)
+        mad = sum(abs(v - mean) for v in vals) / len(vals)
+        diversities.append(mad)
+    avg_div = sum(diversities) / len(diversities)
+
     diffs = []
     for a, b in ((samples[0], samples[1]), (samples[1], samples[2])):
-        step = 30
+        step = 15
         d = sum(abs(a[i] - b[i]) for i in range(0, len(a), step)) / (len(a) / step)
         diffs.append(d)
-
     avg_diff = sum(diffs) / len(diffs)
-    print(f"[studio-qa] Frame motion diff across 20%/50%/80%: {avg_diff:.2f}", flush=True)
-    if avg_diff < 1.5:
-        raise RuntimeError(f"Visual QA gate failed: video appears frozen/static (diff={avg_diff:.2f})")
+
+    print(
+        f"[studio-qa] Center-stage richness={avg_div:.2f}, motion diff={avg_diff:.2f} (20%/50%/80%)",
+        flush=True,
+    )
+    if avg_div < 4.0:
+        raise RuntimeError(f"Visual QA gate failed: center stage appears blank (richness={avg_div:.2f})")
+    if avg_diff < 2.0:
+        raise RuntimeError(f"Visual QA gate failed: center stage appears frozen (diff={avg_diff:.2f})")
 
 
 def synthesize_event_sfx(beats: list[dict], total_dur: float, base_audio: Path, out_wav: Path) -> Path:
@@ -429,8 +460,8 @@ def render_studio(project_dir: Path, out_mp4: Path) -> None:
     total_dur = ffprobe_duration(base_audio)
     total_frames = max(60, int(math.ceil(total_dur * FPS)))
     subtitles = build_subtitle_groups(words_data, total_dur)
-    beats = format_narration_timeline(lines_data, words_data, total_dur)
-    print(f"[studio] Loaded {len(beats)} beats and {len(subtitles)} subtitle groups ({total_dur:.2f}s)", flush=True)
+    beats = format_narration_timeline(lines_data, words_data, total_dur, total_frames)
+    print(f"[studio] Loaded {len(beats)} contiguous beats and {len(subtitles)} subtitle groups ({total_dur:.2f}s)", flush=True)
 
     remotion_dir = ROOT / "remotion"
     ok_gen = generate_episode_tsx(title, visual_theme, beats, total_frames, remotion_dir)
