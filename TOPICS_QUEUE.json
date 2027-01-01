@@ -104,7 +104,9 @@
       "slug": "tr-ucaga-yildirim-carparsa",
       "topic": "Uçağa yıldırım çarparsa ne olur?",
       "title": "Uçağa Yıldırım Çarparsa Ne Olur?",
-      "status": "queued"
+      "status": "published",
+      "youtube_url": "https://www.youtube.com/watch?v=ez_WELkLzVY",
+      "published_at": "2027-01-01"
     },
     {
       "slug": "tr-gunes-yok-olursa",

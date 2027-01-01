@@ -17,3 +17,4 @@
 | 2027-01-01 | Uçağın iki motoru da havada durursa ne olur? | Uçağın İki Motoru da Durursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=0VxP9cV5GFg |
 | 2027-01-01 | Dünya 1 saniyeliğine dönmeyi bırakırsa ne olur? | Dünya 1 Saniyeliğine Dursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=woHmEU6X1I4 |
 | 2027-01-01 | Ahtapotların neden 3 kalbi ve 9 beyni var? | Ahtapotların Neden 3 Kalbi ve 9 Beyni Var? | Yayınlandı (private) — https://www.youtube.com/watch?v=lz49856FRk0 |
+| 2027-01-01 | Uçağa yıldırım çarparsa ne olur? | Uçağa Yıldırım Çarparsa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=ez_WELkLzVY |
