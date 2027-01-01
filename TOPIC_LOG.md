@@ -14,3 +14,4 @@
 | 2026-12-31 | What actually happens during brain freeze? | What Actually Happens During Brain Freeze? | Yayınlandı (public) — https://www.youtube.com/watch?v=sWj9or5bK9A |
 | 2026-12-31 | Mermi hızında yumruk atan peygamber devesi karidesi | Mermi Hızında Yumruk Atan Hayvan! | Yayınlandı (private) — https://www.youtube.com/watch?v=ZMhYrdeGEIg |
 | 2027-01-01 | Jüpiter'e düşsen sana ne olur? | Jüpiter'e Düşsen Sana Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=4yZt0RGvY1k |
+| 2027-01-01 | Uçağın iki motoru da havada durursa ne olur? | Uçağın İki Motoru da Durursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=0VxP9cV5GFg |
