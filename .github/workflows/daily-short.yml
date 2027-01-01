@@ -35,21 +35,27 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install system dependencies (ffmpeg, fonts & Chrome)
+      - name: Install system dependencies (ffmpeg, fonts, Manim deps & Chrome)
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core chromium-browser || sudo apt-get install -y -qq ffmpeg fonts-dejavu-core google-chrome-stable
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config chromium-browser || sudo apt-get install -y -qq ffmpeg fonts-dejavu-core build-essential python3-dev libcairo2-dev libpango1.0-dev pkg-config google-chrome-stable
 
-      - name: Cache Remotion dependencies
+      - name: Cache Remotion dependencies & skills
         uses: actions/cache@v4
         with:
-          path: remotion/node_modules
-          key: remotion-v6-${{ runner.os }}-${{ hashFiles('remotion/package.json') }}
+          path: |
+            remotion/node_modules
+            .agents/skills/remotion-skills
+          key: remotion-v7-${{ runner.os }}-${{ hashFiles('remotion/package.json') }}
 
-      - name: Install Remotion dependencies
+      - name: Install Remotion studio libraries & official Remotion skills
         run: |
           cd remotion
           npm install --no-audit --no-fund
+          cd ..
+          if [ ! -d ".agents/skills/remotion-skills" ]; then
+            npx --yes degit remotion-dev/skills .agents/skills/remotion-skills || true
+          fi
 
       - name: Cache faceless-shorts models & venv
         uses: actions/cache@v4
@@ -61,8 +67,10 @@ jobs:
         run: |
           bash .agents/skills/ai-antigravity-video-skill/scripts/setup.sh
 
-      - name: Install YouTube API dependencies
-        run: python3 -m pip install -r requirements.txt
+      - name: Install Python video & animation libraries (YouTube API + Manim)
+        run: |
+          python3 -m pip install -q -r requirements.txt
+          python3 -m pip install -q manim || true
 
       - name: Produce next 2D Short and upload to YouTube
         env:
@@ -93,7 +101,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-short-v6
+          name: rendered-short-v7
           path: rendered_output/
           retention-days: 7
           if-no-files-found: ignore
