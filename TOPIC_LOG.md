@@ -15,3 +15,4 @@
 | 2026-12-31 | Mermi hızında yumruk atan peygamber devesi karidesi | Mermi Hızında Yumruk Atan Hayvan! | Yayınlandı (private) — https://www.youtube.com/watch?v=ZMhYrdeGEIg |
 | 2027-01-01 | Jüpiter'e düşsen sana ne olur? | Jüpiter'e Düşsen Sana Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=4yZt0RGvY1k |
 | 2027-01-01 | Uçağın iki motoru da havada durursa ne olur? | Uçağın İki Motoru da Durursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=0VxP9cV5GFg |
+| 2027-01-01 | Dünya 1 saniyeliğine dönmeyi bırakırsa ne olur? | Dünya 1 Saniyeliğine Dursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=woHmEU6X1I4 |
