@@ -48,46 +48,57 @@ const SubtitleLayer: React.FC<{ subtitles: SubtitleGroup[] }> = ({
     fps,
     config: { damping: 14, stiffness: 250, mass: 0.55 },
   });
-  const scale = interpolate(pop, [0, 1], [0.9, 1]);
+  const scale = interpolate(pop, [0, 1], [0.92, 1]);
 
   return (
     <div
       style={{
         position: "absolute",
-        left: 52,
-        right: 52,
-        bottom: 215,
+        left: 56,
+        right: 112,
+        bottom: 340,
         display: "flex",
-        flexWrap: "wrap",
         justifyContent: "center",
-        alignItems: "center",
-        gap: "10px 16px",
-        transform: `scale(${scale})`,
         pointerEvents: "none",
       }}
     >
-      {activeGroup.words.map((w, idx) => {
-        const isActive = t >= w.start - 0.03 && t <= w.end + 0.06;
-        return (
-          <span
-            key={idx}
-            style={{
-              fontFamily: FONT_STACK,
-              fontSize: 64,
-              fontWeight: 900,
-              color: isActive ? "#FFE14D" : "#FFFFFF",
-              transform: isActive ? "scale(1.08)" : "scale(1)",
-              display: "inline-block",
-              lineHeight: 1.15,
-              WebkitTextStroke: "4px #111111",
-              paintOrder: "stroke fill",
-              textShadow: "0 6px 0 #111111, 0 12px 22px rgba(0,0,0,0.65)",
-            }}
-          >
-            {w.text}
-          </span>
-        );
-      })}
+      <div
+        style={{
+          display: "inline-flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "8px 16px",
+          padding: "14px 28px",
+          borderRadius: 26,
+          backgroundColor: "rgba(15, 23, 42, 0.78)",
+          border: "4px solid #141414",
+          boxShadow: "0 8px 0 #141414, 0 14px 26px rgba(0,0,0,0.45)",
+          transform: `scale(${scale})`,
+        }}
+      >
+        {activeGroup.words.map((w, idx) => {
+          const isActive = t >= w.start - 0.03 && t <= w.end + 0.06;
+          return (
+            <span
+              key={idx}
+              style={{
+                fontFamily: FONT_STACK,
+                fontSize: 58,
+                fontWeight: 900,
+                color: isActive ? "#FFE14D" : "#FFFFFF",
+                transform: isActive ? "scale(1.07)" : "scale(1)",
+                display: "inline-block",
+                lineHeight: 1.15,
+                WebkitTextStroke: "3px #111111",
+                paintOrder: "stroke fill",
+              }}
+            >
+              {w.text}
+            </span>
+          );
+        })}
+      </div>
     </div>
   );
 };
