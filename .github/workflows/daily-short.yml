@@ -81,6 +81,23 @@ jobs:
           YOUTUBE_LANGUAGE: "tr"
         run: python3 scripts/run_daily.py
 
+      - name: Collect rendered MP4 for artifact
+        if: always()
+        run: |
+          mkdir -p rendered_output
+          cp -f ~/faceless-shorts/*/renders/*.mp4 rendered_output/ 2>/dev/null || true
+          cp -f ~/faceless-shorts/*/renders/*.txt rendered_output/ 2>/dev/null || true
+          ls -lh rendered_output/
+
+      - name: Upload rendered Short artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-short-v6
+          path: rendered_output/
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Commit updated TOPIC_LOG.md and TOPICS_QUEUE.json
         run: |
           git config user.name "github-actions[bot]"
