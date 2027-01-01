@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Daily automated 2D/Hybrid Inside Out Short producer & YouTube uploader.
+"""Daily automated 2D Cel-Shaded Turkish Shorts producer & YouTube uploader.
 
 Reads TOPICS_QUEUE.json, auto-refills the queue via scripts/generate_episode.py
-when remaining queued topics drop below AUTO_QUEUE_MIN (default: 3) and a free
-LLM API key is configured, applies snappy global Shorts pacing (1.08x speed,
-0.12s gap), optionally generates hybrid 3D/X-ray scene visuals, renders the
-episode with Chrome startup retry resilience, uploads publicly via
-scripts/upload_youtube.py, and records it in TOPIC_LOG.md.
+when remaining queued topics drop below AUTO_QUEUE_MIN (default: 3), applies
+snappy global Shorts pacing (1.08x speed, 0.12s gap), renders with the clean
+2D StudioKit Remotion engine (`scripts/render_ai_story.py`), and uploads via
+scripts/upload_youtube.py (unless SKIP_UPLOAD=1 is set for dry-run tests).
 """
 from __future__ import annotations
 
@@ -26,6 +25,7 @@ QUEUE_FILE = ROOT / "TOPICS_QUEUE.json"
 LOG_FILE = ROOT / "TOPIC_LOG.md"
 EPISODES_DIR = ROOT / "episodes"
 PRIVACY = os.environ.get("YOUTUBE_PRIVACY", "public")
+SKIP_UPLOAD = os.environ.get("SKIP_UPLOAD", "").strip().lower() in ("1", "true", "yes")
 AUTO_QUEUE_MIN = int(os.environ.get("AUTO_QUEUE_MIN", "3"))
 
 
@@ -145,16 +145,6 @@ def apply_global_pacing(script_path: Path) -> None:
     )
 
 
-def maybe_generate_visuals(proj_dir: Path) -> None:
-    vis_script = ROOT / "scripts" / "generate_visuals.py"
-    if not vis_script.is_file():
-        return
-    try:
-        run([sys.executable, str(vis_script), str(proj_dir)], cwd=ROOT)
-    except Exception as exc:
-        print(f"[run_daily] WARNING: Hybrid visuals skipped ({exc}); using 2D Canvas.", file=sys.stderr, flush=True)
-
-
 def produce_and_upload(item: dict) -> str:
     slug = item["slug"]
     topic = item["topic"]
@@ -177,10 +167,8 @@ def produce_and_upload(item: dict) -> str:
     elif item.get("template") != "inside-out-example":
         raise RuntimeError(f"Episode folder missing for '{slug}': {ep_dir}")
 
-    # Apply snappy Shorts pacing
     apply_global_pacing(proj_dir / "script.json")
 
-    # Voice (Gemini 2.5 TTS / ElevenLabs / Studio-mastered Edge-TTS) + Whisper Turkish word timings
     run([py_wrapper, str(SKILL / "scripts" / "voice.py"), "."], cwd=proj_dir)
     run([py_wrapper, str(SKILL / "scripts" / "words.py"), "."], cwd=proj_dir)
     run_with_retry(["node", "tools/capture.mjs", "cues"], cwd=proj_dir, attempts=3, delay=3.0)
@@ -190,31 +178,14 @@ def produce_and_upload(item: dict) -> str:
     out_txt = proj_dir / "renders" / f"{slug}.txt"
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
 
-    cinematic_rendered = False
+    studio_rendered = False
     ai_story_script = ROOT / "scripts" / "render_ai_story.py"
-    if (
-        os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-        and os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-        and ai_story_script.is_file()
-    ):
-        try:
-            run([sys.executable, str(ai_story_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
-            cinematic_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
-        except Exception as exc:
-            print(f"[run_daily] WARNING: AI Story render failed ({exc}); trying Pixabay fallback.", file=sys.stderr, flush=True)
+    if os.environ.get("GEMINI_API_KEY", "").strip() and ai_story_script.is_file():
+        run([sys.executable, str(ai_story_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
+        studio_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
 
-    cinematic_script = ROOT / "scripts" / "render_cinematic.py"
-    if not cinematic_rendered and os.environ.get("PIXABAY_API_KEY", "").strip() and cinematic_script.is_file():
-        try:
-            run([sys.executable, str(cinematic_script), str(proj_dir), str(out_mp4)], cwd=ROOT)
-            cinematic_rendered = out_mp4.is_file() and out_mp4.stat().st_size > 100_000
-        except Exception as exc:
-            print(f"[run_daily] WARNING: Cinematic Pixabay render failed ({exc}); falling back to 2D Canvas.", file=sys.stderr, flush=True)
-
-    if not cinematic_rendered:
-        maybe_generate_visuals(proj_dir)
-        run_with_retry(["node", "tools/capture.mjs", "check"], cwd=proj_dir, attempts=3, delay=3.0)
-        run_with_retry(["node", "tools/capture.mjs", "video", f"renders/{slug}.mp4"], cwd=proj_dir, attempts=2, delay=4.0)
+    if not studio_rendered:
+        raise RuntimeError("2D StudioKit Remotion render did not produce a valid MP4 (check GEMINI_API_KEY and logs).")
 
     if ep_dir.is_dir() and (ep_dir / "metadata.txt").is_file():
         shutil.copy2(ep_dir / "metadata.txt", out_txt)
@@ -223,8 +194,12 @@ def produce_and_upload(item: dict) -> str:
             out_txt,
             title=title,
             description=item.get("description", topic),
-            hashtags=item.get("hashtags", "#shorts #humanbody #science #whathappensif #biology"),
+            hashtags=item.get("hashtags", "#shorts #bilim #mühendislik #animasyon #merak"),
         )
+
+    if SKIP_UPLOAD:
+        print(f"[run_daily] SKIP_UPLOAD=1 set; skipping YouTube upload. Rendered MP4 ready at {out_mp4}", flush=True)
+        return "skipped_upload"
 
     try:
         proc = run(
@@ -281,6 +256,10 @@ def main() -> int:
         return 0
 
     url = produce_and_upload(target)
+    if url == "skipped_upload":
+        print(f"DRY-RUN DONE: {target['slug']} rendered cleanly (queue status left as queued).", flush=True)
+        return 0
+
     target["status"] = "published"
     target["youtube_url"] = url
     target["published_at"] = dt.date.today().isoformat()
