@@ -1,23 +1,23 @@
-"""v6: Remotion Studio Motion-Graphics + 2D Cel-Shaded Illustrated Engine (1080x1920 @ 30fps).
-Combines bespoke 2D black-outlined cel-shaded cartoon illustrations (Cloudflare Flux, $0)
-with Remotion React/SVG motion graphics (@remotion/transitions slide/wipe/fade, spring-physics
-Turkish callout badges, animated SVG trim-path arrows, dial gauges, check/cross stamps,
->> time-skip pills, live particle FX, synced word-highlight Turkish subtitles, and 3-layer SFX).
+"""v7: Bespoke Per-Episode AI-Coded Remotion Animator (1080x1920 @ 30fps).
+Instead of reusing static templates or generic stickers, Gemini writes a custom,
+mechanism-accurate 2D cel-shaded Remotion TSX composition (remotion/src/EpisodeScene.tsx)
+synced frame-by-frame to the Turkish narration timestamps, using @remotion/paths,
+@remotion/shapes, @remotion/noise, spring(), and interpolate(). Automatically validates
+TypeScript via `npx tsc --noEmit` with self-healing repair rounds before rendering.
 """
 
-import base64
 import http.client
 import json
 import math
 import os
-import shutil
+import re
 import struct
 import subprocess
 import sys
 import wave
 from pathlib import Path
 
-USER_AGENT = "youtube-shorts-bot/6.0"
+USER_AGENT = "youtube-shorts-bot/7.0"
 GEMINI_MODELS = [
     "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
@@ -81,22 +81,65 @@ def build_subtitle_groups(words_data, total_dur: float) -> list[dict]:
     return groups
 
 
-def call_gemini_json(api_key: str, prompt_text: str) -> dict | None:
+def format_narration_timeline(lines_data, words_data, total_dur: float) -> list[dict]:
+    beats = []
+    if isinstance(lines_data, list) and lines_data:
+        n = len(lines_data)
+        for idx, ln in enumerate(lines_data):
+            if isinstance(ln, dict):
+                txt = str(ln.get("text") or ln.get("line") or "").strip()
+                st = float(ln.get("start", idx * (total_dur / n)))
+                en = float(ln.get("end", (idx + 1) * (total_dur / n)))
+            else:
+                txt = str(ln).strip()
+                st = idx * (total_dur / n)
+                en = (idx + 1) * (total_dur / n)
+            if txt:
+                beats.append(
+                    {
+                        "start": round(st, 2),
+                        "end": round(min(total_dur, en), 2),
+                        "startFrame": int(round(st * FPS)),
+                        "endFrame": int(round(min(total_dur, en) * FPS)),
+                        "text": txt,
+                    }
+                )
+    if not beats:
+        groups = build_subtitle_groups(words_data, total_dur)
+        chunk_size = max(1, len(groups) // 6)
+        for i in range(0, len(groups), chunk_size):
+            sl = groups[i : i + chunk_size]
+            st = sl[0]["start"]
+            en = sl[-1]["end"]
+            txt = " ".join(w["text"] for g in sl for w in g["words"])
+            beats.append(
+                {
+                    "start": round(st, 2),
+                    "end": round(en, 2),
+                    "startFrame": int(round(st * FPS)),
+                    "endFrame": int(round(en * FPS)),
+                    "text": txt,
+                }
+            )
+    return beats
+
+
+def call_gemini_text(api_key: str, prompt_text: str, temperature: float = 0.45) -> str | None:
     if not api_key:
         return None
     payload = json.dumps(
         {
             "contents": [{"parts": [{"text": prompt_text}]}],
             "generationConfig": {
-                "temperature": 0.7,
-                "responseMimeType": "application/json",
+                "temperature": temperature,
+                "maxOutputTokens": 12000,
             },
         }
     ).encode("utf-8")
 
     for model in GEMINI_MODELS:
         try:
-            conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=45)
+            conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=90)
             path = f"/v1beta/models/{model}:generateContent?key={api_key}"
             conn.request(
                 "POST",
@@ -111,178 +154,135 @@ def call_gemini_json(api_key: str, prompt_text: str) -> dict | None:
             body = resp.read().decode("utf-8", errors="replace")
             conn.close()
             if resp.status != 200:
-                print(f"[v6] Gemini {model} HTTP {resp.status}", flush=True)
+                print(f"[v7] Gemini {model} HTTP {resp.status}", flush=True)
                 continue
             data = json.loads(body)
             txt = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            if txt.startswith("```"):
-                txt = txt.split("\n", 1)[1].rsplit("```", 1)[0].strip()
-            return json.loads(txt)
+            return txt
         except Exception as exc:
-            print(f"[v6] Gemini {model} failed: {exc}", flush=True)
+            print(f"[v7] Gemini {model} failed: {exc}", flush=True)
     return None
 
 
-def generate_production_plan(script: dict, lines_data, total_dur: float) -> list[dict]:
-    title = str(script.get("title") or "Bilim Hikayesi")
-    narration_parts = []
-    if isinstance(lines_data, list):
-        for ln in lines_data:
-            if isinstance(ln, dict):
-                t = ln.get("text") or ln.get("line") or ""
-                if t:
-                    narration_parts.append(str(t))
-            elif isinstance(ln, str):
-                narration_parts.append(ln)
-    elif isinstance(script.get("lines"), list):
-        for ln in script["lines"]:
-            if isinstance(ln, dict) and ln.get("text"):
-                narration_parts.append(str(ln["text"]))
-            elif isinstance(ln, str):
-                narration_parts.append(ln)
+def extract_tsx_code(raw: str) -> str:
+    m = re.search(r"```(?:tsx|typescript|ts|jsx)?\s*\n(.*?)```", raw, re.DOTALL)
+    if m:
+        return m.group(1).strip()
+    return raw.strip()
 
-    full_script = " ".join(narration_parts)[:2200]
+
+def load_remotion_skill_rules() -> str:
+    skill_dir = ROOT / ".agents" / "skills" / "remotion-skills"
+    if not skill_dir.exists():
+        return ""
+    snippets = []
+    for md in sorted(skill_dir.rglob("*.md"))[:6]:
+        try:
+            txt = md.read_text(encoding="utf-8", errors="ignore")[:1200]
+            if txt:
+                snippets.append(f"### {md.name}\n{txt}")
+        except Exception:
+            pass
+    return "\n\n".join(snippets)[:4500]
+
+
+def generate_bespoke_episode_tsx(
+    title: str,
+    beats: list[dict],
+    total_frames: int,
+    remotion_dir: Path,
+) -> bool:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing GEMINI_API_KEY for v7 bespoke Remotion generation")
 
-    prompt = f"""You are a senior 2D animated explainer director (Kurzgesagt / 2D cel-shaded cartoon style) planning an 8-scene vertical 9:16 YouTube Short in Turkish.
-Title: {title}
-Duration: {total_dur:.1f} seconds
-Narration: {full_script}
+    timeline_str = "\n".join(
+        f"- Beat {i + 1} (frames {b['startFrame']}..{b['endFrame']}, {b['start']}s..{b['end']}s): \"{b['text']}\""
+        for i, b in enumerate(beats)
+    )
+    skill_context = load_remotion_skill_rules()
 
-Return STRICT JSON with key "scenes": a list of exactly 8 objects covering 0 to {total_dur:.1f}s continuously.
-Each scene object MUST have:
-- "prompt": English visual prompt for a 2D cel-shaded cartoon illustration with bold crisp black ink outlines, clean vibrant flat shading, expressive clear focal subject, vertical 9:16 framing, NO text, NO letters, NO watermarks.
-- "camera": one of ["zoom_in", "zoom_out", "pan_left", "pan_right", "dramatic_push"]
-- "transition": one of ["slide_right", "wipe_left", "fade", "slide_up"]
-- "shake": boolean (true only on 1-2 dramatic impact scenes)
-- "fx": one of ["none", "sparks", "smoke", "bubbles", "heat_glow", "cold_frost", "speed_lines"]
-- "badge": short punchy Turkish callout (1-3 words max, e.g. "35°C", "KRİTİK HATA", "ÇÖZÜM", or "" if none; use on 4-5 scenes)
-- "badge_color": one of ["yellow", "red", "green", "blue", "white"]
-- "badge_pos": one of ["top-right", "top-left", "mid-right", "mid-left"]
-- "timeskip": short Turkish time-skip label (e.g. "8 DAKİKA SONRA", "3. GECE") on at most 1-2 scenes, otherwise ""
-- "arrow": boolean (true on 2-3 scenes to highlight a mechanism)
-- "check": boolean (true on 1-2 solution scenes)
-- "cross": boolean (true on 1-2 problem scenes)
-- "gauge_label": short Turkish metric name (e.g. "SICAKLIK", "BASINÇ") on 1-2 scenes, otherwise ""
-- "gauge_value": integer 10 to 95
+    base_prompt = f"""You are an elite 2D motion-graphics engineer (Kurzgesagt / Vox / 2D cel-shaded scientific explainer studio) writing a **BESPOKE, EPISODE-SPECIFIC** Remotion React TSX component.
+
+EPISODE TITLE: {title}
+VIDEO FORMAT: 1080x1920 vertical 9:16, {FPS} fps, total {total_frames} frames.
+SAFE ZONE: Keep all primary illustrations and labels inside y = 110..1520 (bottom 380px is reserved for synced Turkish subtitles).
+
+EXACT NARRATION TIMELINE (SYNC EVERY VISUAL ACTION TO THESE EXACT FRAMES):
+{timeline_str}
+
+MANDATORY ART & ANIMATION RULES:
+1. Export a named React component: `export const EpisodeScene: React.FC = () => {{ ... }}`.
+2. **NO GENERIC TEMPLATES OR REPETITIVE STICKERS!** Every beat MUST visually depict and ANIMATE the exact physical object, animal, machine, or scientific phenomenon the narrator is speaking about in that beat (e.g., if about an elevator cable snapping, draw a detailed cutaway shaft, 4 steel cables snapping with recoil physics, spinning centrifugal governor wheel with flyweights swinging out, wedge safety jaws clamping onto steel guide rails with sparks, and a compressing hydraulic piston at the bottom).
+3. **2D Cel-Shaded Studio Aesthetic:**
+   - Cohesive illustrated world (choose a rich, topic-matched background palette: e.g., warm cream blueprint `#F6F1E7` for engineering/animals or deep midnight `#0B132B` for space/physics).
+   - Bold crisp `#141414` black ink outlines (`stroke="#141414"`, `strokeWidth={4}` to `6`, `strokeLinecap="round"`, `strokeLinejoin="round"`).
+   - Multi-layer cel-shading (base fill + lighter highlight shape + darker shadow shape + soft ground/contact shadow).
+   - Smooth spring physics (`spring({{ frame: localFrame, fps, config: {{ damping: 12, stiffness: 160 }} }})`) and eased `interpolate(..., {{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }})` — NEVER CSS transitions or `Math.random()`.
+4. **Rich Motion & Story-Synced Turkish Callouts:**
+   - Use `<Sequence from={{startF}} durationInFrames={{durF}}>` (with 10-frame smooth opacity/scale crossfades between beats) OR a continuous animated stage where the camera smoothly zooms/pans between parts of the mechanism.
+   - Use `evolvePath` from `@remotion/paths` for animated drawing of force vectors, trajectories, cables, or cutaway leader lines.
+   - Use `noise2D` from `@remotion/noise` for organic vibration, wobble, or fluid motion.
+   - Place crisp, short Turkish technical labels (`fontFamily: "'DejaVu Sans', sans-serif"`, bold, high-contrast pill with `#141414` border) pointing directly at the animated mechanism parts.
+5. **Strict Imports Only:** You may ONLY import from:
+   - `"react"`
+   - `"remotion"` (`AbsoluteFill`, `Easing`, `Sequence`, `interpolate`, `spring`, `useCurrentFrame`, `useVideoConfig`)
+   - `"@remotion/paths"` (`evolvePath`)
+   - `"@remotion/noise"` (`noise2D`)
+   - `"@remotion/shapes"` (`makeCircle`, `makeRect`, `makePolygon`, `makeStar`, `makeTriangle`)
+   Do NOT import any external URLs, images, CSS files, or unlisted packages.
+6. Return ONLY the complete, valid TypeScript/TSX code inside a single ```tsx code fence. No explanation text.
+
+{skill_context}
 """
 
-    plan = call_gemini_json(api_key, prompt)
-    scenes = plan.get("scenes") if isinstance(plan, dict) else None
+    target_file = remotion_dir / "src" / "EpisodeScene.tsx"
+    prompt = base_prompt
 
-    if not isinstance(scenes, list) or len(scenes) < 4:
-        scenes = [
-            {
-                "prompt": f"2D cel-shaded cartoon illustration with bold black ink outlines, vibrant flat shading, dramatic science explainer scene about {title}, vertical 9:16 framing, no text, scene {i + 1}",
-                "camera": ["zoom_in", "pan_left", "dramatic_push", "zoom_out"][i % 4],
-                "transition": ["slide_right", "wipe_left", "fade", "slide_up"][i % 4],
-                "shake": i in (2, 5),
-                "fx": ["none", "sparks", "speed_lines", "heat_glow"][i % 4],
-                "badge": "",
-                "badge_color": "yellow",
-                "badge_pos": "top-right",
-                "timeskip": "",
-                "arrow": i in (1, 4),
-                "check": i == 7,
-                "cross": i == 2,
-                "gauge_label": "",
-                "gauge_value": 75,
-            }
-            for i in range(8)
-        ]
+    for attempt in range(3):
+        print(f"[v7] Generating bespoke EpisodeScene.tsx (attempt {attempt + 1}/3)...", flush=True)
+        raw = call_gemini_text(api_key, prompt, temperature=0.45 if attempt == 0 else 0.2)
+        if not raw:
+            continue
+        code = extract_tsx_code(raw)
+        if "export const EpisodeScene" not in code:
+            print("[v7] Generated code missing EpisodeScene export; retrying...", flush=True)
+            continue
 
-    scenes = scenes[:8]
-    n = len(scenes)
-    slot = total_dur / n
-    normalized = []
-    for idx, sc in enumerate(scenes):
-        if not isinstance(sc, dict):
-            sc = {}
-        start = round(idx * slot, 3)
-        end = round(total_dur if idx == n - 1 else (idx + 1) * slot, 3)
-        raw_prompt = str(sc.get("prompt") or f"2D cel-shaded cartoon illustration about {title}, bold black ink outlines, no text").strip()
-        if "no text" not in raw_prompt.lower():
-            raw_prompt += ", bold black ink outlines, 2D cel-shaded cartoon illustration, vibrant colors, vertical 9:16 composition, no text, no letters"
-        normalized.append(
-            {
-                "id": idx,
-                "prompt": raw_prompt,
-                "start": start,
-                "end": end,
-                "camera": str(sc.get("camera") or "zoom_in"),
-                "transition": str(sc.get("transition") or "slide_right"),
-                "shake": bool(sc.get("shake", False)),
-                "fx": str(sc.get("fx") or "none"),
-                "badge": str(sc.get("badge") or "")[:24],
-                "badge_color": str(sc.get("badge_color") or "yellow"),
-                "badge_pos": str(sc.get("badge_pos") or "top-right"),
-                "timeskip": str(sc.get("timeskip") or "")[:22],
-                "arrow": bool(sc.get("arrow", False)),
-                "check": bool(sc.get("check", False)),
-                "cross": bool(sc.get("cross", False)),
-                "gauge_label": str(sc.get("gauge_label") or "")[:16],
-                "gauge_value": int(sc.get("gauge_value", 70) or 70),
-            }
+        target_file.write_text(code, encoding="utf-8")
+        tsc = subprocess.run(
+            ["npx", "tsc", "--noEmit"],
+            cwd=str(remotion_dir),
+            capture_output=True,
+            text=True,
         )
-    return normalized
+        if tsc.returncode == 0:
+            print(f"[v7] EpisodeScene.tsx compiled cleanly ({len(code)} chars)!", flush=True)
+            return True
 
+        err_msg = (tsc.stdout + "\n" + tsc.stderr).strip()[-2000:]
+        print(f"[v7] TypeScript errors on attempt {attempt + 1}:\n{err_msg}", flush=True)
+        prompt = f"""Fix ALL TypeScript errors in the following Remotion `EpisodeScene.tsx` file while keeping all rich bespoke animations intact.
 
-def call_cloudflare_flux(account_id: str, api_token: str, prompt: str, dest: Path) -> bool:
-    payload = json.dumps({"prompt": prompt, "steps": 4}).encode("utf-8")
-    path = f"/client/v4/accounts/{account_id}/ai/run/@cf/black-forest-labs/flux-1-schnell"
-    for attempt in range(2):
-        try:
-            conn = http.client.HTTPSConnection("api.cloudflare.com", timeout=60)
-            conn.request(
-                "POST",
-                path,
-                body=payload,
-                headers={
-                    "Authorization": f"Bearer {api_token}",
-                    "Content-Type": "application/json",
-                    "User-Agent": USER_AGENT,
-                },
-            )
-            resp = conn.getresponse()
-            raw = resp.read()
-            ctype = (resp.getheader("Content-Type") or "").lower()
-            conn.close()
-            if resp.status != 200:
-                print(f"[v6] Cloudflare Flux HTTP {resp.status} (try {attempt + 1})", flush=True)
-                continue
-            if "application/json" in ctype or raw[:1] == b"{":
-                obj = json.loads(raw.decode("utf-8", errors="replace"))
-                b64 = (obj.get("result") or {}).get("image")
-                if not b64:
-                    continue
-                img_bytes = base64.b64decode(b64)
-            else:
-                img_bytes = raw
-            if len(img_bytes) > 4000:
-                dest.write_bytes(img_bytes)
-                return True
-        except Exception as exc:
-            print(f"[v6] Cloudflare Flux error (try {attempt + 1}): {exc}", flush=True)
+TYPESCRIPT COMPILER ERRORS:
+{err_msg}
+
+CURRENT CODE:
+```tsx
+{code}
+```
+
+Return ONLY the complete fixed TSX file inside a single ```tsx code fence.
+"""
     return False
 
 
-def synthesize_studio_sfx(scenes: list[dict], total_dur: float, base_audio: Path, out_wav: Path) -> Path:
+def synthesize_studio_sfx(beats: list[dict], total_dur: float, base_audio: Path, out_wav: Path) -> Path:
     sr = 48000
     n_samples = int(math.ceil(total_dur * sr))
     buf = [0.0] * n_samples
 
-    def add_pop(t0: float, freq0: float = 340.0, freq1: float = 760.0, dur: float = 0.09, amp: float = 0.16):
-        start_i = int(t0 * sr)
-        length = int(dur * sr)
-        for k in range(length):
-            idx = start_i + k
-            if 0 <= idx < n_samples:
-                p = k / max(1, length)
-                env = math.sin(math.pi * p) * (1.0 - 0.35 * p)
-                freq = freq0 + (freq1 - freq0) * p
-                buf[idx] += amp * env * math.sin(2.0 * math.pi * freq * (k / sr))
-
-    def add_whoosh(t0: float, dur: float = 0.22, amp: float = 0.10):
+    def add_whoosh(t0: float, dur: float = 0.20, amp: float = 0.09):
         start_i = int(t0 * sr)
         length = int(dur * sr)
         phase = 0.0
@@ -291,32 +291,26 @@ def synthesize_studio_sfx(scenes: list[dict], total_dur: float, base_audio: Path
             if 0 <= idx < n_samples:
                 p = k / max(1, length)
                 env = math.sin(math.pi * p) ** 2
-                freq = 160.0 + 420.0 * math.sin(math.pi * p)
+                freq = 170.0 + 380.0 * math.sin(math.pi * p)
                 phase += 2.0 * math.pi * freq / sr
                 buf[idx] += amp * env * math.sin(phase)
 
-    def add_chime(t0: float, dur: float = 0.28, amp: float = 0.14):
+    def add_pop(t0: float, dur: float = 0.08, amp: float = 0.14):
         start_i = int(t0 * sr)
         length = int(dur * sr)
         for k in range(length):
             idx = start_i + k
             if 0 <= idx < n_samples:
                 p = k / max(1, length)
-                env = math.exp(-5.0 * p)
-                t = k / sr
-                val = 0.6 * math.sin(2.0 * math.pi * 880.0 * t) + 0.4 * math.sin(2.0 * math.pi * 1318.5 * t)
-                buf[idx] += amp * env * val
+                env = math.sin(math.pi * p) * (1.0 - 0.35 * p)
+                freq = 360.0 + 420.0 * p
+                buf[idx] += amp * env * math.sin(2.0 * math.pi * freq * (k / sr))
 
-    for idx, sc in enumerate(scenes):
-        t = float(sc["start"])
+    for idx, b in enumerate(beats):
+        t = float(b["start"])
         if idx > 0:
-            add_whoosh(max(0.0, t - 0.08))
-        if sc.get("badge"):
-            add_pop(t + 0.20)
-        if sc.get("check"):
-            add_chime(t + 0.40)
-        if sc.get("cross"):
-            add_pop(t + 0.40, freq0=260.0, freq1=140.0, dur=0.16, amp=0.18)
+            add_whoosh(max(0.0, t - 0.06))
+        add_pop(t + 0.18)
 
     sfx_wav = out_wav.with_name("sfx_layer.wav")
     with wave.open(str(sfx_wav), "wb") as wf:
@@ -337,7 +331,7 @@ def synthesize_studio_sfx(scenes: list[dict], total_dur: float, base_audio: Path
         "-i",
         str(sfx_wav),
         "-filter_complex",
-        "[0:a]volume=1.0[a0];[1:a]volume=0.85[a1];[a0][a1]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+        "[0:a]volume=1.0[a0];[1:a]volume=0.80[a1];[a0][a1]amix=inputs=2:duration=first:dropout_transition=2[aout]",
         "-map",
         "[aout]",
         "-ar",
@@ -352,12 +346,41 @@ def synthesize_studio_sfx(scenes: list[dict], total_dur: float, base_audio: Path
     return base_audio
 
 
-def render_with_remotion(
-    remotion_dir: Path,
-    props: dict,
-    audio_path: Path,
-    out_mp4: Path,
-) -> bool:
+def render_v7(project_dir: Path, out_mp4: Path) -> None:
+    script_path = project_dir / "script.json"
+    lines_path = project_dir / "data" / "lines.json"
+    words_path = project_dir / "data" / "words.json"
+    base_audio = project_dir / "data" / "mix.wav"
+    if not base_audio.exists():
+        base_audio = project_dir / "data" / "narration.wav"
+    if not base_audio.exists():
+        raise FileNotFoundError(f"No narration audio found in {project_dir / 'data'}")
+
+    script = json.loads(script_path.read_text(encoding="utf-8")) if script_path.exists() else {}
+    lines_data = json.loads(lines_path.read_text(encoding="utf-8")) if lines_path.exists() else []
+    words_data = json.loads(words_path.read_text(encoding="utf-8")) if words_path.exists() else []
+
+    title = str(script.get("title") or project_dir.name)
+    total_dur = ffprobe_duration(base_audio)
+    total_frames = max(60, int(math.ceil(total_dur * FPS)))
+    subtitles = build_subtitle_groups(words_data, total_dur)
+    beats = format_narration_timeline(lines_data, words_data, total_dur)
+
+    remotion_dir = ROOT / "remotion"
+    ok_gen = generate_bespoke_episode_tsx(title, beats, total_frames, remotion_dir)
+    if not ok_gen:
+        raise RuntimeError("Failed to generate valid bespoke EpisodeScene.tsx after 3 attempts")
+
+    work_dir = project_dir / "v7_remotion"
+    work_dir.mkdir(parents=True, exist_ok=True)
+    audio_final = synthesize_studio_sfx(beats, total_dur, base_audio, work_dir / "audio_final.wav")
+
+    props = {
+        "title": title,
+        "fps": FPS,
+        "totalFrames": total_frames,
+        "subtitles": subtitles,
+    }
     props_file = remotion_dir / "render_props.json"
     raw_video = remotion_dir / "out_raw.mp4"
     props_file.write_text(json.dumps(props, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -367,7 +390,7 @@ def render_with_remotion(
         "remotion",
         "render",
         "src/index.tsx",
-        "ShortVideo",
+        "EpisodeVideo",
         str(raw_video),
         f"--props={props_file}",
         "--codec=h264",
@@ -377,11 +400,10 @@ def render_with_remotion(
         "--muted",
         "--overwrite",
     ]
-    print(f"[v6] Running Remotion render ({props['totalFrames']} frames @ {FPS}fps)...", flush=True)
+    print(f"[v7] Rendering bespoke EpisodeVideo ({total_frames} frames @ {FPS}fps)...", flush=True)
     proc = subprocess.run(cmd, cwd=str(remotion_dir))
     if proc.returncode != 0 or not raw_video.exists():
-        print(f"[v6] Remotion render failed with exit code {proc.returncode}", flush=True)
-        return False
+        raise RuntimeError(f"Remotion v7 render failed (exit {proc.returncode})")
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     mux_cmd = [
@@ -390,7 +412,7 @@ def render_with_remotion(
         "-i",
         str(raw_video),
         "-i",
-        str(audio_path),
+        str(audio_final),
         "-map",
         "0:v:0",
         "-map",
@@ -409,90 +431,16 @@ def render_with_remotion(
         str(out_mp4),
     ]
     mux = subprocess.run(mux_cmd, capture_output=True, text=True)
-    if mux.returncode != 0:
-        print(f"[v6] FFmpeg mux failed: {mux.stderr[-400:]}", flush=True)
-        return False
-    return out_mp4.exists() and out_mp4.stat().st_size > 100000
-
-
-def render_v6(project_dir: Path, out_mp4: Path) -> None:
-    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
-    api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not api_token:
-        raise RuntimeError("Missing CLOUDFLARE_ACCOUNT_ID or CLOUDFLARE_API_TOKEN")
-
-    script_path = project_dir / "script.json"
-    lines_path = project_dir / "data" / "lines.json"
-    words_path = project_dir / "data" / "words.json"
-    base_audio = project_dir / "data" / "mix.wav"
-    if not base_audio.exists():
-        base_audio = project_dir / "data" / "narration.wav"
-    if not base_audio.exists():
-        raise FileNotFoundError(f"No narration audio found in {project_dir / 'data'}")
-
-    script = json.loads(script_path.read_text(encoding="utf-8")) if script_path.exists() else {}
-    lines_data = json.loads(lines_path.read_text(encoding="utf-8")) if lines_path.exists() else []
-    words_data = json.loads(words_path.read_text(encoding="utf-8")) if words_path.exists() else []
-
-    total_dur = ffprobe_duration(base_audio)
-    total_frames = max(60, int(math.ceil(total_dur * FPS)))
-    subtitles = build_subtitle_groups(words_data, total_dur)
-    scenes = generate_production_plan(script, lines_data, total_dur)
-
-    remotion_dir = ROOT / "remotion"
-    scenes_public_dir = remotion_dir / "public" / "scenes"
-    if scenes_public_dir.exists():
-        shutil.rmtree(scenes_public_dir)
-    scenes_public_dir.mkdir(parents=True, exist_ok=True)
-
-    valid_scenes = []
-    last_good_img = None
-    for sc in scenes:
-        fname = f"illus_{sc['id']:02d}.jpg"
-        dest = scenes_public_dir / fname
-        ok = call_cloudflare_flux(account_id, api_token, sc["prompt"], dest)
-        if ok:
-            last_good_img = dest
-            sc["image"] = f"scenes/{fname}"
-            valid_scenes.append(sc)
-        elif last_good_img is not None:
-            shutil.copy2(last_good_img, dest)
-            sc["image"] = f"scenes/{fname}"
-            valid_scenes.append(sc)
-
-    if len(valid_scenes) < 3:
-        raise RuntimeError(f"Only {len(valid_scenes)} illustrations generated; aborting v6")
-
-    if len(valid_scenes) != len(scenes):
-        slot = total_dur / len(valid_scenes)
-        for idx, sc in enumerate(valid_scenes):
-            sc["id"] = idx
-            sc["start"] = round(idx * slot, 3)
-            sc["end"] = round(total_dur if idx == len(valid_scenes) - 1 else (idx + 1) * slot, 3)
-
-    work_dir = project_dir / "v6_remotion"
-    work_dir.mkdir(parents=True, exist_ok=True)
-    audio_final = synthesize_studio_sfx(valid_scenes, total_dur, base_audio, work_dir / "audio_final.wav")
-
-    props = {
-        "title": str(script.get("title") or ""),
-        "fps": FPS,
-        "totalFrames": total_frames,
-        "scenes": valid_scenes,
-        "subtitles": subtitles,
-    }
-
-    ok = render_with_remotion(remotion_dir, props, audio_final, out_mp4)
-    if not ok:
-        raise RuntimeError("Remotion render_v6 failed")
-    print(f"[v6] Rendered {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
+    if mux.returncode != 0 or not out_mp4.exists():
+        raise RuntimeError(f"FFmpeg mux failed: {mux.stderr[-400:]}")
+    print(f"[v7] Rendered {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
 
 
 def main() -> int:
     if len(sys.argv) != 3:
         print("Usage: render_ai_story.py <project_dir> <out_mp4>", file=sys.stderr)
         return 2
-    render_v6(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    render_v7(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
     return 0
 
 
