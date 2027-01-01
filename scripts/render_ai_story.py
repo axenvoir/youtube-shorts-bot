@@ -1,9 +1,9 @@
-"""Clean Remotion 2D Animated Explainer Engine (1080x1920 @ 30fps).
+"""2D Cel-Shaded Studio Engine (1080x1920 @ 30fps) with StudioKit + Visual Quality Gate.
 Reads exact Whisper timestamps from data/words.json ({w, line, s, e}) and
-data/lines.json ({duration, lines: [{i, text, start, end}]}), generates a
-bespoke episode-specific 2D cel-shaded Remotion TSX scene synced frame-by-frame
-to every narration beat, validates with `npx tsc --noEmit`, renders via Remotion,
-and muxes with studio narration + subtle SFX via FFmpeg.
+data/lines.json ({duration, lines: [{i, text, start, end}]}), generates a bespoke
+2D cel-shaded Remotion scene using the channel's consistent StudioKit design system,
+validates TypeScript (`npx tsc --noEmit`), runs an automated post-render visual
+quality gate (samples frames to verify non-empty motion), and muxes event-driven SFX.
 """
 
 import http.client
@@ -17,7 +17,7 @@ import sys
 import wave
 from pathlib import Path
 
-USER_AGENT = "youtube-shorts-bot/clean-1.0"
+USER_AGENT = "youtube-shorts-bot/studio-2d"
 GEMINI_MODELS = [
     "gemini-3-flash-preview",
     "gemini-3.5-flash-lite",
@@ -165,12 +165,12 @@ def call_gemini_text(api_key: str, prompt_text: str, temperature: float = 0.45) 
             body = resp.read().decode("utf-8", errors="replace")
             conn.close()
             if resp.status != 200:
-                print(f"[clean] Gemini {model} HTTP {resp.status}", flush=True)
+                print(f"[studio] Gemini {model} HTTP {resp.status}", flush=True)
                 continue
             data = json.loads(body)
             return data["candidates"][0]["content"]["parts"][0]["text"].strip()
         except Exception as exc:
-            print(f"[clean] Gemini {model} failed: {exc}", flush=True)
+            print(f"[studio] Gemini {model} failed: {exc}", flush=True)
     return None
 
 
@@ -183,6 +183,7 @@ def extract_tsx_code(raw: str) -> str:
 
 def generate_episode_tsx(
     title: str,
+    visual_theme: str,
     beats: list[dict],
     total_frames: int,
     remotion_dir: Path,
@@ -191,35 +192,47 @@ def generate_episode_tsx(
     if not api_key:
         raise RuntimeError("Missing GEMINI_API_KEY")
 
+    stage_theme = "navy" if visual_theme == "space" else "cream"
     timeline_str = "\n".join(
         f"- Beat {i + 1} (frames {b['startFrame']}..{b['endFrame']}, {b['start']}s..{b['end']}s): \"{b['text']}\""
         for i, b in enumerate(beats)
     )
 
-    base_prompt = f"""You are a senior 2D cel-shaded scientific explainer animator (Kurzgesagt / Vox style) writing a clean, bespoke Remotion React TSX component.
+    base_prompt = f"""You are the Lead 2D Cel-Shaded Animator for a top Turkish science Shorts channel (style: 2D cel-shaded explainer with bold #141414 ink outlines, 2-tone shading, and crystal-clear Problem -> Solution visual storytelling).
 
 EPISODE TITLE: {title}
+STAGE THEME: "{stage_theme}"
 FORMAT: 1080x1920 vertical 9:16, {FPS} fps, total {total_frames} frames.
-VISIBLE STAGE: Draw ALL main animated objects and Turkish diagram labels inside y = 120..1480 (bottom 400px is reserved for synced Turkish subtitles).
+SAFE VISUAL STAGE: Keep all hero illustrations and labels inside y = 140..1460 (bottom 420px is reserved for synced Turkish subtitles).
 
 EXACT NARRATION TIMELINE ({len(beats)} beats — ANIMATE EVERY BEAT IN EXACT SYNC):
 {timeline_str}
 
-STRICT ENGINEERING & VISUAL RULES:
-1. Export `export const EpisodeScene: React.FC = () => {{ ... }}`.
-2. Render a single full-screen `<AbsoluteFill>` containing a crisp `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` (plus optional HTML pills) so EVERY animated element is 100% visible on screen from frame 0 to {total_frames}. NEVER return empty screens or hidden `opacity: 0` layers.
-3. For EVERY beat in the timeline, draw and animate the exact physical mechanism, object, or phenomenon being narrated:
-   - Rich SVG `<defs>` gradients (`linearGradient`, `radialGradient`) and subtle shadows.
-   - Crisp `#111827` cartoon ink outlines (`strokeWidth={{4..6}}`, rounded joins/caps).
-   - Clean studio background (warm cream `#F5EFE6` for engineering/nature OR deep navy `#0B132B` for space/physics) with subtle blueprint grid or stars — NO external images.
-   - Smooth beat visibility: compute each beat's smooth opacity/scale directly from `useCurrentFrame()` (using `interpolate` with 10-frame crossfade overlaps) so beats transition seamlessly with zero blank gaps!
-   - Real mechanical motion: spring physics (`spring`), `evolvePath` animated leader lines/arrows, `noise2D` impact vibration, rotating gears/orbits, snapping cables, moving gauges, and concise bold Turkish labels pointing right at the moving parts.
+USE OUR CHANNEL'S DESIGN SYSTEM (`./StudioKit`) SO EVERY VIDEO LOOKS LIKE ONE PROFESSIONAL STUDIO:
+Available exports from `"./StudioKit"`:
+- `INK` ("#141414"), `FONT`, `PALETTE`
+- `<StudioStage theme="{stage_theme}" headerTag="SHORT TURKISH TAG">...</StudioStage>`
+- `<BeatLayer startFrame={{startF}} endFrame={{endF}}>{{(localFrame, duration) => ( ... )}}</BeatLayer>`
+- `<CalloutPill text="35°C" x={{540}} y={{240}} color="yellow|red|green|blue|orange|white|dark" localFrame={{localFrame}} />`
+- `<TimeSkipBanner label="8 DAKİKA SONRA" localFrame={{localFrame}} />`
+- `<CurvedArrow d="M 320 340 Q 440 280 510 420" localFrame={{localFrame}} />` (use inside `<svg>`)
+- `<DialGauge x={{820}} y={{300}} label="HIZ" valueText="0 km/s" percent={{15}} localFrame={{localFrame}} />` (use inside `<svg>`)
+- `<StatusStamp x={{880}} y={{1260}} kind="check|cross" localFrame={{localFrame}} />` (use inside `<svg>`)
+- `<CuteEyes x={{540}} y={{700}} mood="normal|worried|happy" localFrame={{localFrame}} scale={{1.2}} />` (use inside `<svg>` for animals/characters)
+
+MANDATORY CRAFT RULES:
+1. Export `export const EpisodeScene: React.FC = () => {{ ... }}` wrapped in `<StudioStage theme="{stage_theme}" headerTag="...">`.
+2. Wrap each beat in `<BeatLayer startFrame={{...}} endFrame={{...}}>` containing a full `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional `<CalloutPill>` / `<TimeSkipBanner>` overlays.
+3. **BESPOKE MECHANISM ANIMATION FOR EVERY BEAT:** Draw detailed, recognizable 2D cel-shaded hero illustrations with:
+   - Rich SVG `<defs>` gradients (`linearGradient`, `radialGradient`), grounded oval contact shadows, highlight bevels, and bold `stroke={{INK}}` (`strokeWidth={{4.5}}` to `6`).
+   - Real articulated physics/motion driven by `localFrame` + `spring()` + `interpolate(..., {{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }})` + `noise2D()` for dramatic shake/vibration.
+   - Show the **PROBLEM** visibly (red alert glow, `<StatusStamp kind="cross" />`, shaking/breaking parts) and the **SOLUTION** visibly (green glow, `<StatusStamp kind="check" />`, `<DialGauge>`, `<CurvedArrow>` pointing right at the mechanism).
 4. Allowed imports ONLY:
    - `"react"`
-   - `"remotion"` (`AbsoluteFill`, `Easing`, `Sequence`, `interpolate`, `spring`, `useCurrentFrame`, `useVideoConfig`)
+   - `"remotion"` (`Easing`, `interpolate`, `spring`, `useCurrentFrame`, `useVideoConfig`)
    - `"@remotion/paths"` (`evolvePath`)
    - `"@remotion/noise"` (`noise2D`)
-   - `"@remotion/shapes"` (`makeCircle`, `makeRect`, `makePolygon`, `makeStar`, `makeTriangle`)
+   - `"./StudioKit"` (`StudioStage`, `BeatLayer`, `CalloutPill`, `TimeSkipBanner`, `CurvedArrow`, `DialGauge`, `StatusStamp`, `CuteEyes`, `INK`, `FONT`, `PALETTE`)
    NEVER use `Math.random()`, external images, or CSS transitions/keyframes.
 5. Return ONLY the complete, valid TSX code inside a single ```tsx code fence.
 """
@@ -228,7 +241,7 @@ STRICT ENGINEERING & VISUAL RULES:
     prompt = base_prompt
 
     for attempt in range(3):
-        print(f"[clean] Generating EpisodeScene.tsx ({len(beats)} beats, attempt {attempt + 1}/3)...", flush=True)
+        print(f"[studio] Generating StudioKit EpisodeScene.tsx ({len(beats)} beats, attempt {attempt + 1}/3)...", flush=True)
         raw = call_gemini_text(api_key, prompt, temperature=0.45 if attempt == 0 else 0.2)
         if not raw:
             continue
@@ -244,12 +257,12 @@ STRICT ENGINEERING & VISUAL RULES:
             text=True,
         )
         if tsc.returncode == 0:
-            print(f"[clean] EpisodeScene.tsx compiled cleanly ({len(code)} chars)!", flush=True)
+            print(f"[studio] EpisodeScene.tsx compiled cleanly ({len(code)} chars)!", flush=True)
             return True
 
         err_msg = (tsc.stdout + "\n" + tsc.stderr).strip()[-2000:]
-        print(f"[clean] TypeScript errors on attempt {attempt + 1}:\n{err_msg}", flush=True)
-        prompt = f"""Fix ALL TypeScript errors in this Remotion `EpisodeScene.tsx` while keeping all animations intact.
+        print(f"[studio] TypeScript errors on attempt {attempt + 1}:\n{err_msg}", flush=True)
+        prompt = f"""Fix ALL TypeScript errors in this Remotion `EpisodeScene.tsx` while keeping all StudioKit usage and animations intact.
 
 ERRORS:
 {err_msg}
@@ -264,12 +277,53 @@ Return ONLY the fixed TSX inside a single ```tsx code fence.
     return False
 
 
-def synthesize_studio_sfx(beats: list[dict], total_dur: float, base_audio: Path, out_wav: Path) -> Path:
+def verify_video_visual_quality(video_path: Path, total_dur: float) -> None:
+    """Visual quality gate: extracts 3 frames (20%, 50%, 80%) and verifies the video is not blank or frozen."""
+    samples = []
+    for pct in (0.20, 0.50, 0.80):
+        t = max(0.5, min(total_dur - 0.5, total_dur * pct))
+        cmd = [
+            "ffmpeg",
+            "-ss",
+            f"{t:.2f}",
+            "-i",
+            str(video_path),
+            "-vframes",
+            "1",
+            "-vf",
+            "scale=90:160",
+            "-f",
+            "rawvideo",
+            "-pix_fmt",
+            "rgb24",
+            "-",
+        ]
+        res = subprocess.run(cmd, capture_output=True)
+        if res.returncode == 0 and len(res.stdout) >= 90 * 160 * 3:
+            samples.append(res.stdout)
+
+    if len(samples) < 3:
+        print("[studio-qa] Warning: could not extract all 3 QA frames", flush=True)
+        return
+
+    diffs = []
+    for a, b in ((samples[0], samples[1]), (samples[1], samples[2])):
+        step = 30
+        d = sum(abs(a[i] - b[i]) for i in range(0, len(a), step)) / (len(a) / step)
+        diffs.append(d)
+
+    avg_diff = sum(diffs) / len(diffs)
+    print(f"[studio-qa] Frame motion diff across 20%/50%/80%: {avg_diff:.2f}", flush=True)
+    if avg_diff < 1.5:
+        raise RuntimeError(f"Visual QA gate failed: video appears frozen/static (diff={avg_diff:.2f})")
+
+
+def synthesize_event_sfx(beats: list[dict], total_dur: float, base_audio: Path, out_wav: Path) -> Path:
     sr = 48000
     n_samples = int(math.ceil(total_dur * sr))
     buf = [0.0] * n_samples
 
-    def add_whoosh(t0: float, dur: float = 0.20, amp: float = 0.08):
+    def add_whoosh(t0: float, dur: float = 0.20, amp: float = 0.09):
         start_i = int(t0 * sr)
         length = int(dur * sr)
         phase = 0.0
@@ -278,13 +332,49 @@ def synthesize_studio_sfx(beats: list[dict], total_dur: float, base_audio: Path,
             if 0 <= idx < n_samples:
                 p = k / max(1, length)
                 env = math.sin(math.pi * p) ** 2
-                freq = 160.0 + 360.0 * math.sin(math.pi * p)
+                freq = 160.0 + 380.0 * math.sin(math.pi * p)
                 phase += 2.0 * math.pi * freq / sr
                 buf[idx] += amp * env * math.sin(phase)
 
+    def add_pop(t0: float, f0: float = 380.0, f1: float = 820.0, dur: float = 0.08, amp: float = 0.14):
+        start_i = int(t0 * sr)
+        length = int(dur * sr)
+        for k in range(length):
+            idx = start_i + k
+            if 0 <= idx < n_samples:
+                p = k / max(1, length)
+                env = math.sin(math.pi * p) * (1.0 - 0.35 * p)
+                freq = f0 + (f1 - f0) * p
+                buf[idx] += amp * env * math.sin(2.0 * math.pi * freq * (k / sr))
+
+    def add_chime(t0: float, dur: float = 0.26, amp: float = 0.12):
+        start_i = int(t0 * sr)
+        length = int(dur * sr)
+        for k in range(length):
+            idx = start_i + k
+            if 0 <= idx < n_samples:
+                p = k / max(1, length)
+                env = math.exp(-5.0 * p)
+                t = k / sr
+                buf[idx] += amp * env * (
+                    0.6 * math.sin(2.0 * math.pi * 880.0 * t)
+                    + 0.4 * math.sin(2.0 * math.pi * 1318.5 * t)
+                )
+
+    problem_kw = ("ama", "ancak", "sorun", "kop", "tehlike", "çök", "yok", "bozul", "hata")
+    solution_kw = ("çözüm", "kilit", "koru", "kurtar", "güven", "durdur", "denge")
+
     for idx, b in enumerate(beats):
+        t = float(b["start"])
+        low = b["text"].lower()
         if idx > 0:
-            add_whoosh(max(0.0, float(b["start"]) - 0.06))
+            add_whoosh(max(0.0, t - 0.06))
+        if any(k in low for k in problem_kw):
+            add_pop(t + 0.16, f0=280.0, f1=150.0, dur=0.14, amp=0.15)
+        elif any(k in low for k in solution_kw):
+            add_chime(t + 0.22)
+        else:
+            add_pop(t + 0.16)
 
     sfx_wav = out_wav.with_name("sfx_layer.wav")
     with wave.open(str(sfx_wav), "wb") as wf:
@@ -320,7 +410,7 @@ def synthesize_studio_sfx(beats: list[dict], total_dur: float, base_audio: Path,
     return base_audio
 
 
-def render_clean(project_dir: Path, out_mp4: Path) -> None:
+def render_studio(project_dir: Path, out_mp4: Path) -> None:
     script_path = project_dir / "script.json"
     lines_path = project_dir / "data" / "lines.json"
     words_path = project_dir / "data" / "words.json"
@@ -335,20 +425,21 @@ def render_clean(project_dir: Path, out_mp4: Path) -> None:
     words_data = json.loads(words_path.read_text(encoding="utf-8")) if words_path.exists() else []
 
     title = str(script.get("title") or project_dir.name)
+    visual_theme = str(script.get("visual_theme") or "engineering").strip().lower()
     total_dur = ffprobe_duration(base_audio)
     total_frames = max(60, int(math.ceil(total_dur * FPS)))
     subtitles = build_subtitle_groups(words_data, total_dur)
     beats = format_narration_timeline(lines_data, words_data, total_dur)
-    print(f"[clean] Loaded {len(beats)} beats and {len(subtitles)} subtitle groups ({total_dur:.2f}s)", flush=True)
+    print(f"[studio] Loaded {len(beats)} beats and {len(subtitles)} subtitle groups ({total_dur:.2f}s)", flush=True)
 
     remotion_dir = ROOT / "remotion"
-    ok_gen = generate_episode_tsx(title, beats, total_frames, remotion_dir)
+    ok_gen = generate_episode_tsx(title, visual_theme, beats, total_frames, remotion_dir)
     if not ok_gen:
-        raise RuntimeError("Failed to generate valid EpisodeScene.tsx")
+        raise RuntimeError("Failed to generate valid StudioKit EpisodeScene.tsx")
 
-    work_dir = project_dir / "remotion_build"
+    work_dir = project_dir / "studio_2d"
     work_dir.mkdir(parents=True, exist_ok=True)
-    audio_final = synthesize_studio_sfx(beats, total_dur, base_audio, work_dir / "audio_final.wav")
+    audio_final = synthesize_event_sfx(beats, total_dur, base_audio, work_dir / "audio_final.wav")
 
     props = {
         "title": title,
@@ -375,10 +466,12 @@ def render_clean(project_dir: Path, out_mp4: Path) -> None:
         "--muted",
         "--overwrite",
     ]
-    print(f"[clean] Rendering EpisodeVideo ({total_frames} frames @ {FPS}fps)...", flush=True)
+    print(f"[studio] Rendering StudioKit EpisodeVideo ({total_frames} frames @ {FPS}fps)...", flush=True)
     proc = subprocess.run(cmd, cwd=str(remotion_dir))
     if proc.returncode != 0 or not raw_video.exists():
         raise RuntimeError(f"Remotion render failed (exit {proc.returncode})")
+
+    verify_video_visual_quality(raw_video, total_dur)
 
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     mux_cmd = [
@@ -408,14 +501,14 @@ def render_clean(project_dir: Path, out_mp4: Path) -> None:
     mux = subprocess.run(mux_cmd, capture_output=True, text=True)
     if mux.returncode != 0 or not out_mp4.exists():
         raise RuntimeError(f"FFmpeg mux failed: {mux.stderr[-400:]}")
-    print(f"[clean] Rendered {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
+    print(f"[studio] Rendered {out_mp4} ({out_mp4.stat().st_size / (1024 * 1024):.1f} MB)", flush=True)
 
 
 def main() -> int:
     if len(sys.argv) != 3:
         print("Usage: render_ai_story.py <project_dir> <out_mp4>", file=sys.stderr)
         return 2
-    render_clean(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    render_studio(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
     return 0
 
 
