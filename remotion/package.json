@@ -1,10 +1,17 @@
 {
   "name": "youtube-shorts-remotion",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.242",
+    "@remotion/lottie": "4.0.242",
+    "@remotion/motion-blur": "4.0.242",
+    "@remotion/noise": "4.0.242",
+    "@remotion/paths": "4.0.242",
+    "@remotion/shapes": "4.0.242",
     "@remotion/transitions": "4.0.242",
+    "lottie-web": "5.12.2",
+    "lucide-react": "0.460.0",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "remotion": "4.0.242"
