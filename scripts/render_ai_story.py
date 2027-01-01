@@ -1,301 +1,200 @@
 #!/usr/bin/env python3
-"""2D Cel-Shaded Studio Simulation Engine (v4) — 1080x1920 @ 30fps.
-Upgrades over v3.1:
-- 3-tone cel-shading helpers (base + shadow clip + specular rim + #1E1B18 ink)
-- Contact ground shadows, squash-and-stretch physics, idle breathing, blinking expressive eyes
-- Animated dial gauges, thought bubbles, bubbles/particles, liquid waves, camera impact shake
-- Multi-layer procedural SFX (bubble-pop + zoom-whoosh + finale chime)
+"""v5: 2D Cel-Shaded Illustrated Animation + Live Motion-Graphics Engine (1080x1920 @ 30fps).
+Combines real 2D black-outlined cel-shaded cartoon illustrations (Cloudflare Flux, $0)
+with live 30fps Canvas2D motion graphics (particles, smoke, sparks, heat/cold zones,
+animated dial gauges, yellow arrows, popping Turkish badges, green checkmarks, >> time-skip,
+eased camera zoom/shake, 8-Civciv clean white outlined subtitles, and 3-layer studio SFX).
 """
 from __future__ import annotations
-import base64, http.client, json, os, re, socket, struct, subprocess, sys, tempfile, time
+import base64, http.client, json, os, re, socket, struct, subprocess, sys, time
 from pathlib import Path
 from urllib.parse import urlparse
 
-USER_AGENT = "youtube-shorts-bot/4.0"
+USER_AGENT = "youtube-shorts-bot/5.0"
 GEMINI_MODELS = ["gemini-3-flash-preview", "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-2.5-flash-lite"]
 
-SIM_KIT_JS = r"""
-const KIT = {
-  _ctx: null,
-  _isCtx(x) { return !!(x && typeof x.save === 'function' && typeof x.beginPath === 'function'); },
+STYLE_ANCHOR = (
+    "clean 2D cel-shaded editorial cartoon illustration, crisp bold dark ink outlines, "
+    "cozy vibrant flat pastel colors, soft cel shadows, clean uncluttered composition, "
+    "main subject centered cleanly in the middle vertical third for 9:16 vertical framing, "
+    "no text, no letters, no numbers, no words, no watermark, no logos"
+)
+
+COMPOSITOR_JS = r"""
+const K = {
   clamp(v, a, b) { return Math.max(a, Math.min(b, v)); },
   lerp(a, b, t) { return a + (b - a) * this.clamp(t, 0, 1); },
   easeOutCubic(t) { t = this.clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); },
   easeInOutCubic(t) { t = this.clamp(t, 0, 1); return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; },
-  easeOutBack(t) { t = this.clamp(t, 0, 1); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(t-1,3) + c1*Math.pow(t-1,2); },
   springPop(t) {
     t = this.clamp(t, 0, 1);
     if (t === 0 || t === 1) return t;
     return 1 - Math.pow(2, -10 * t) * Math.cos((t * 10 - 0.75) * (2 * Math.PI) / 3);
   },
   squashPop(t) {
-    const p = this.springPop(t);
-    const d = (p - 1) * 0.35;
+    const p = this.springPop(t), d = (p - 1) * 0.35;
     return { sx: Math.max(0.01, p + d), sy: Math.max(0.01, p - d) };
   },
-  breathe(t, speed = 2.6, amp = 0.03) {
-    const s = Math.sin(t * speed) * amp;
-    return { sx: 1 + s, sy: 1 - s };
-  },
-  blink(t, offset = 0) {
-    const c = (t + offset) % 3.6;
-    return (c > 3.44 && c < 3.56) ? 0.12 : 1.0;
-  },
-  shake(t, impactT, amp = 10, dur = 0.45) {
-    const dt = t - impactT;
-    if (dt < 0 || dt > dur) return { x: 0, y: 0 };
-    const k = (1 - dt / dur) * amp;
-    return { x: Math.sin(dt * 65) * k, y: Math.cos(dt * 53) * k * 0.7 };
-  },
-  phase(t, start, dur) { return this.clamp((t - start) / Math.max(0.001, dur), 0, 1); },
-  ink(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [lw = 4.5, color = '#1E1B18'] = args;
+  ink(ctx, lw = 4.5, color = '#1E1B18') {
     ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   },
-  groundShadow(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, rx = 60, ry = 16, alpha = 0.22] = args;
-    ctx.save(); ctx.fillStyle = `rgba(20,18,16,${alpha})`;
-    ctx.beginPath(); ctx.ellipse(x, y, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2); ctx.fill();
+  roundRect(ctx, x, y, w, h, r, fill, lw = 4.5, stroke = '#1E1B18') {
+    r = Math.max(0, Math.min(r, Math.abs(w)/2, Math.abs(h)/2));
+    ctx.beginPath(); ctx.moveTo(x+r, y); ctx.arcTo(x+w, y, x+w, y+h, r);
+    ctx.arcTo(x+w, y+h, x, y+h, r); ctx.arcTo(x, y+h, x, y, r); ctx.arcTo(x, y, x+w, y, r); ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
+  },
+  circle(ctx, x, y, r, fill, lw = 4.5, stroke = '#1E1B18') {
+    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI*2);
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
+  },
+  drawBadge(ctx, x, y, text, bg = '#FF8C42', pop = 1) {
+    if (!text || pop <= 0.01) return;
+    const sp = this.squashPop(pop);
+    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
+    ctx.font = '900 46px "DejaVu Sans", Arial, sans-serif';
+    const s = String(text), bw = ctx.measureText(s).width + 60, bh = 78;
+    this.roundRect(ctx, -bw/2+5, -bh/2+7, bw, bh, bh/2, 'rgba(0,0,0,0.28)', 0);
+    this.roundRect(ctx, -bw/2, -bh/2, bw, bh, bh/2, bg, 5, '#1E1B18');
+    ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 6; ctx.strokeStyle = '#1E1B18'; ctx.strokeText(s, 0, 2); ctx.fillText(s, 0, 2);
     ctx.restore();
   },
-  roundRect(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    let [x, y, w, h, r = 12, fill = null, lw = 4.5, stroke = '#1E1B18'] = args;
-    r = Math.max(0, Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2));
+  drawCheck(ctx, x, y, pop = 1, isCross = false) {
+    if (pop <= 0.01) return;
+    const sp = this.squashPop(pop), r = 44;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
+    this.circle(ctx, 4, 6, r, 'rgba(0,0,0,0.26)', 0);
+    this.circle(ctx, 0, 0, r, isCross ? '#E63946' : '#43C655', 5, '#1E1B18');
     ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
-  },
-  celBox(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, w, h, r = 16, fill = '#E2E8F0', lw = 4.5] = args;
-    ctx.save();
-    this.roundRect(ctx, x, y, w, h, r, fill, 0);
-    ctx.clip();
-    // Bottom-right cel shadow band
-    ctx.fillStyle = 'rgba(15,15,20,0.14)';
-    ctx.fillRect(x, y + h * 0.76, w, h * 0.26);
-    ctx.fillRect(x + w * 0.84, y, w * 0.18, h);
-    // Top-left specular highlight band
-    ctx.fillStyle = 'rgba(255,255,255,0.28)';
-    ctx.fillRect(x + 6, y + 6, w - 12, Math.max(8, h * 0.14));
-    ctx.restore();
-    this.roundRect(ctx, x, y, w, h, r, null, lw, '#1E1B18');
-  },
-  circle(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, r, fill = null, lw = 4.5, stroke = '#1E1B18'] = args;
-    ctx.beginPath(); ctx.arc(x, y, Math.max(0.5, r), 0, Math.PI * 2);
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (lw > 0) { this.ink(ctx, lw, stroke); ctx.stroke(); }
-  },
-  celCircle(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, r, fill = '#FFD166', lw = 4.5] = args;
-    if (r <= 0.5) return;
-    ctx.save();
-    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fillStyle = fill; ctx.fill(); ctx.clip();
-    ctx.beginPath(); ctx.arc(x + r*0.24, y + r*0.24, r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(15,15,20,0.16)'; ctx.fill();
-    ctx.beginPath(); ctx.ellipse(x - r*0.32, y - r*0.34, r*0.28, r*0.16, -0.6, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,0.38)'; ctx.fill();
-    ctx.restore();
-    this.circle(ctx, x, y, r, null, lw, '#1E1B18');
-  },
-  drawCuteEyes(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, spacing = 22, r = 7, t = 0, mood = 'normal', offset = 0] = args;
-    const b = this.blink(t, offset);
-    for (const s of [-1, 1]) {
-      const ex = x + s * spacing * 0.5;
-      ctx.save(); ctx.translate(ex, y); ctx.scale(1, b);
-      if (mood === 'happy') {
-        ctx.beginPath(); ctx.arc(0, 2, r, Math.PI, 0); this.ink(ctx, 4, '#1E1B18'); ctx.stroke();
-      } else {
-        this.circle(ctx, 0, 0, mood === 'shocked' ? r * 1.25 : r, '#1E1B18', 0);
-        this.circle(ctx, -r*0.28, -r*0.28, r*0.34, '#FFFFFF', 0);
-      }
-      ctx.restore();
-      if (mood === 'worried') {
-        ctx.beginPath(); ctx.moveTo(ex - r, y - r*1.7 + (s < 0 ? 4 : -2));
-        ctx.lineTo(ex + r, y - r*1.7 + (s < 0 ? -2 : 4)); this.ink(ctx, 3.5, '#1E1B18'); ctx.stroke();
-      }
+    if (isCross) {
+      ctx.moveTo(-16, -16); ctx.lineTo(16, 16); ctx.moveTo(16, -16); ctx.lineTo(-16, 16);
+    } else {
+      ctx.moveTo(-18, 1); ctx.lineTo(-4, 15); ctx.lineTo(20, -14);
     }
+    this.ink(ctx, 9, '#FFFFFF'); ctx.stroke(); ctx.restore();
   },
-  drawThoughtBubble(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, r = 95, pop = 1, drawInside = null] = args;
-    if (pop <= 0.01) return;
-    ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
-    this.circle(ctx, -r*0.45, r*1.12, 12, '#FFFFFF', 4);
-    this.circle(ctx, -r*0.22, r*0.86, 20, '#FFFFFF', 4);
-    this.circle(ctx, 4, 6, r, 'rgba(0,0,0,0.18)', 0);
-    this.circle(ctx, 0, 0, r, '#FFFDF7', 5);
-    if (typeof drawInside === 'function') drawInside(ctx);
+  drawArrow(ctx, dir, color = '#FFD54F', pop = 1) {
+    if (!dir || pop <= 0.01) return;
+    const p = this.easeOutCubic(pop);
+    let x1=540, y1=560, x2=540, y2=700;
+    if (dir === 'up') { x1=540; y1=1140; x2=540; y2=980; }
+    else if (dir === 'left') { x1=860; y1=880; x2=700; y2=880; }
+    else if (dir === 'right') { x1=220; y1=880; x2=380; y2=880; }
+    const cx = this.lerp(x1, x2, p), cy = this.lerp(y1, y2, p);
+    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 30;
+    ctx.save();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(cx, cy); this.ink(ctx, 18, '#1E1B18'); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(cx, cy); this.ink(ctx, 11, color); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx - hl*Math.cos(ang - 0.55), cy - hl*Math.sin(ang - 0.55));
+    ctx.lineTo(cx - hl*Math.cos(ang + 0.55), cy - hl*Math.sin(ang + 0.55)); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill(); this.ink(ctx, 4.5, '#1E1B18'); ctx.stroke();
     ctx.restore();
   },
-  drawGauge(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, r = 68, val = 0.5, label = '', pop = 1] = args;
+  drawGauge(ctx, x, y, val, label, pop = 1) {
     if (pop <= 0.01) return;
-    ctx.save(); ctx.translate(x, y); ctx.scale(pop, pop);
-    this.circle(ctx, 4, 6, r, 'rgba(0,0,0,0.2)', 0);
-    this.circle(ctx, 0, 0, r, '#FFFDF7', 5);
-    // Colored arcs
-    const arcs = [['#38BDF8', Math.PI, Math.PI*1.35], ['#43C655', Math.PI*1.35, Math.PI*1.68], ['#EF4444', Math.PI*1.68, Math.PI*2]];
+    const sp = this.squashPop(pop), r = 74;
+    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
+    this.circle(ctx, 4, 6, r, 'rgba(0,0,0,0.25)', 0);
+    this.circle(ctx, 0, 0, r, '#FFFDF7', 5, '#1E1B18');
+    const arcs = [['#38BDF8', Math.PI, Math.PI*1.34], ['#43C655', Math.PI*1.34, Math.PI*1.67], ['#EF4444', Math.PI*1.67, Math.PI*2]];
     for (const [col, a0, a1] of arcs) {
-      ctx.beginPath(); ctx.arc(0, 0, r*0.74, a0, a1); this.ink(ctx, 14, col); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r*0.73, a0, a1); this.ink(ctx, 14, col); ctx.stroke();
     }
     const ang = Math.PI + this.clamp(val, 0, 1) * Math.PI;
-    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang)*r*0.65, Math.sin(ang)*r*0.65);
-    this.ink(ctx, 6, '#1E1B18'); ctx.stroke();
-    this.circle(ctx, 0, 0, 9, '#1E1B18', 0);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang)*r*0.64, Math.sin(ang)*r*0.64);
+    this.ink(ctx, 6.5, '#1E1B18'); ctx.stroke();
+    this.circle(ctx, 0, 0, 10, '#1E1B18', 0);
     if (label) {
-      ctx.font = '900 24px "DejaVu Sans", Arial, sans-serif'; ctx.fillStyle = '#1E1B18';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(label), 0, r*0.42);
+      ctx.font = '900 22px "DejaVu Sans", Arial, sans-serif'; ctx.fillStyle = '#1E1B18';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(String(label).slice(0,10), 0, r*0.42);
     }
     ctx.restore();
   },
-  drawBubbles(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, w = 200, h = 400, t = 0, count = 10, color = 'rgba(255,255,255,0.45)'] = args;
-    ctx.save();
-    for (let i = 0; i < count; i++) {
-      const p = (t * (0.28 + (i % 3) * 0.09) + i / count) % 1;
-      const bx = x + ((i * 73) % Math.max(1, w)) + Math.sin(t * 3 + i) * 14;
-      const by = y + h - p * h;
-      const br = 8 + (i % 4) * 5;
-      this.circle(ctx, bx, by, br, color, 2.5, 'rgba(30,27,24,0.35)');
-    }
-    ctx.restore();
-  },
-  drawBadge(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, text, bg = '#FF8C42', textColor = '#FFFFFF', pop = 1, fontSize = 42] = args;
-    if (pop <= 0.01) return;
-    const sp = this.squashPop(pop);
-    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
-    ctx.font = `900 ${fontSize}px "DejaVu Sans", Arial, sans-serif`;
-    const s = String(text ?? '');
-    const bw = ctx.measureText(s).width + 56, bh = fontSize + 28;
-    this.roundRect(ctx, -bw/2 + 4, -bh/2 + 6, bw, bh, bh/2, 'rgba(0,0,0,0.22)', 0);
-    this.roundRect(ctx, -bw/2, -bh/2, bw, bh, bh/2, bg, 4.5, '#1E1B18');
-    ctx.fillStyle = textColor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = 5; ctx.strokeStyle = '#1E1B18'; ctx.strokeText(s, 0, 2); ctx.fillText(s, 0, 2);
-    ctx.restore();
-  },
-  drawConceptTitle(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, text, color = '#4AD66D', pop = 1] = args;
-    if (pop <= 0.01) return;
-    const sp = this.squashPop(pop);
-    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
-    ctx.font = '900 58px "DejaVu Sans", Arial, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.lineWidth = 11; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1B18';
-    const s = String(text ?? '');
-    ctx.strokeText(s, 0, 0); ctx.fillStyle = color; ctx.fillText(s, 0, 0);
-    ctx.restore();
-  },
-  drawCheck(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, pop = 1, r = 34] = args;
-    if (pop <= 0.01) return;
-    const sp = this.squashPop(pop);
-    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
-    this.circle(ctx, 3, 5, r, 'rgba(0,0,0,0.22)', 0);
-    this.celCircle(ctx, 0, 0, r, '#43C655', 4.5);
-    ctx.beginPath(); ctx.moveTo(-r*0.42, 0); ctx.lineTo(-r*0.1, r*0.34); ctx.lineTo(r*0.45, -r*0.34);
-    this.ink(ctx, 8, '#FFFFFF'); ctx.stroke(); ctx.restore();
-  },
-  drawCross(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, pop = 1, r = 34] = args;
-    if (pop <= 0.01) return;
-    const sp = this.squashPop(pop);
-    ctx.save(); ctx.translate(x, y); ctx.scale(sp.sx, sp.sy);
-    this.celCircle(ctx, 0, 0, r, '#E63946', 4.5);
-    ctx.beginPath(); ctx.moveTo(-r*0.35, -r*0.35); ctx.lineTo(r*0.35, r*0.35);
-    ctx.moveTo(r*0.35, -r*0.35); ctx.lineTo(-r*0.35, r*0.35);
-    this.ink(ctx, 8, '#FFFFFF'); ctx.stroke(); ctx.restore();
-  },
-  drawArrow(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x1, y1, x2, y2, color = '#FFD54F', doubleHead = false, lw = 10] = args;
-    const ang = Math.atan2(y2 - y1, x2 - x1), hl = 26;
-    ctx.save();
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); this.ink(ctx, lw + 7, '#1E1B18'); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); this.ink(ctx, lw, color); ctx.stroke();
-    const head = (px, py, a) => {
-      ctx.beginPath(); ctx.moveTo(px, py);
-      ctx.lineTo(px - hl*Math.cos(a - 0.55), py - hl*Math.sin(a - 0.55));
-      ctx.lineTo(px - hl*Math.cos(a + 0.55), py - hl*Math.sin(a + 0.55)); ctx.closePath();
-      ctx.fillStyle = color; ctx.fill(); this.ink(ctx, 4, '#1E1B18'); ctx.stroke();
-    };
-    head(x2, y2, ang); if (doubleHead) head(x1, y1, ang + Math.PI);
-    ctx.restore();
-  },
-  drawTimeSkip(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [label = '', alpha = 1] = args;
-    if (alpha <= 0.01) return;
-    ctx.save(); ctx.globalAlpha = this.clamp(Number(alpha) || 1, 0, 1);
-    const x = 68, y = 175;
+  drawTimeSkip(ctx, label, alpha = 1) {
+    if (!label || alpha <= 0.01) return;
+    ctx.save(); ctx.globalAlpha = this.clamp(alpha, 0, 1);
+    const x = 64, y = 165;
     for (let i = 0; i < 2; i++) {
       const tx = x + i * 26;
       ctx.beginPath(); ctx.moveTo(tx, y - 16); ctx.lineTo(tx + 24, y); ctx.lineTo(tx, y + 16); ctx.closePath();
       ctx.fillStyle = '#FFD54F'; ctx.fill(); this.ink(ctx, 3.5, '#1E1B18'); ctx.stroke();
     }
-    ctx.font = '800 40px "DejaVu Sans", Arial, sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.lineWidth = 8; ctx.lineJoin = 'round';
-    const s = String(label ?? '');
-    ctx.strokeStyle = '#1E1B18'; ctx.strokeText(s, x + 62, y + 1);
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText(s, x + 62, y + 1);
+    ctx.font = '800 40px "DejaVu Sans", Arial, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1E1B18';
+    ctx.strokeText(label, x + 62, y + 1); ctx.fillStyle = '#FFFFFF'; ctx.fillText(label, x + 62, y + 1);
     ctx.restore();
   },
-  drawSmoke(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, t = 0, count = 5] = args;
+  drawFX(ctx, fx, lt, t) {
+    if (!fx || fx === 'none') return;
     ctx.save();
-    for (let i = 0; i < count; i++) {
-      const p = (t * 0.7 + i / count) % 1;
-      ctx.globalAlpha = (1 - p) * 0.55;
-      this.circle(ctx, x + Math.sin(p*6+i)*22, y - p*160, 16 + p*34, '#B0B8C1', 0);
+    if (fx === 'smoke') {
+      for (let i = 0; i < 10; i++) {
+        const p = (t * 0.45 + i * 0.1) % 1;
+        ctx.globalAlpha = (1 - p) * 0.42;
+        this.circle(ctx, 300 + (i*59)%480 + Math.sin(p*5+i)*26, 1180 - p*520, 26 + p*54, '#CBD5E1', 0);
+      }
+    } else if (fx === 'sparks') {
+      for (let i = 0; i < 16; i++) {
+        const p = (t * 1.4 + i * 0.17) % 1;
+        const sx = 200 + (i * 83) % 680 + Math.sin(t*12+i)*30;
+        const sy = 480 + (i * 97) % 650 + p * 180;
+        ctx.globalAlpha = 1 - p;
+        this.circle(ctx, sx, sy, 6 + (i%3)*3, i%2 ? '#FFE066' : '#FF7A2F', 2, '#1E1B18');
+      }
+    } else if (fx === 'bubbles') {
+      for (let i = 0; i < 14; i++) {
+        const p = (t * 0.35 + i * 0.08) % 1;
+        const bx = 120 + (i * 77) % 840 + Math.sin(t*3+i)*18;
+        const by = 1400 - p * 1100;
+        ctx.globalAlpha = 0.55;
+        this.circle(ctx, bx, by, 10 + (i%4)*6, 'rgba(224,242,254,0.5)', 2.5, 'rgba(30,27,24,0.4)');
+      }
+    } else if (fx === 'heat_glow') {
+      const a = 0.18 + Math.sin(t * 5) * 0.06;
+      const g = ctx.createRadialGradient(540, 960, 80, 540, 960, 760);
+      g.addColorStop(0, `rgba(255,120,40,${a})`); g.addColorStop(1, 'rgba(255,80,20,0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    } else if (fx === 'cold_frost') {
+      const g = ctx.createRadialGradient(540, 960, 320, 540, 960, 980);
+      g.addColorStop(0, 'rgba(56,189,248,0)'); g.addColorStop(1, 'rgba(56,189,248,0.34)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+    } else if (fx === 'speed_lines') {
+      ctx.globalAlpha = 0.28; this.ink(ctx, 5, '#FFFFFF');
+      for (let i = 0; i < 18; i++) {
+        const ang = (i / 18) * Math.PI * 2 + Math.floor(t * 8) * 0.12;
+        ctx.beginPath();
+        ctx.moveTo(540 + Math.cos(ang)*360, 960 + Math.sin(ang)*520);
+        ctx.lineTo(540 + Math.cos(ang)*760, 960 + Math.sin(ang)*1120); ctx.stroke();
+      }
     }
     ctx.restore();
   },
-  drawShiver(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, r = 30, t = 0] = args;
-    ctx.save(); const wob = Math.sin(t * 42) * 4; this.ink(ctx, 4, '#1E1B18');
-    for (const s of [-1, 1]) {
-      ctx.beginPath(); ctx.arc(x + s*(r+12) + wob, y, 16, s < 0 ? 2.2 : -0.9, s < 0 ? 4.1 : 0.9); ctx.stroke();
+  drawImageMotion(ctx, img, cam, lt, dur, alpha = 1) {
+    if (!img || alpha <= 0.01) return;
+    const p = this.clamp(lt / Math.max(0.1, dur), 0, 1);
+    const e = this.easeInOutCubic(p);
+    let zoom = 1.04, dx = 0, dy = 0;
+    if (cam === 'zoom_in') zoom = this.lerp(1.02, 1.18, e);
+    else if (cam === 'zoom_out') zoom = this.lerp(1.18, 1.02, e);
+    else if (cam === 'pan_left') { zoom = 1.16; dx = this.lerp(45, -45, e); }
+    else if (cam === 'pan_right') { zoom = 1.16; dx = this.lerp(-45, 45, e); }
+    else if (cam === 'shake_zoom') {
+      zoom = this.lerp(1.04, 1.16, e);
+      if (lt < 0.45) { const s = (1 - lt/0.45) * 14; dx = Math.sin(lt*70)*s; dy = Math.cos(lt*55)*s*0.7; }
+    } else {
+      zoom = this.lerp(1.02, 1.12, e);
     }
+    ctx.save(); ctx.globalAlpha = alpha;
+    ctx.translate(540 + dx, 960 + dy); ctx.scale(zoom, zoom);
+    // Cover-fit square 1024x1024 illustration cleanly into 1080x1920
+    const scale = Math.max(1080 / img.width, 1920 / img.height);
+    const dw = img.width * scale, dh = img.height * scale;
+    ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
     ctx.restore();
-  },
-  drawZone(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [x, y, w, h, color = '#FF8C42', alpha = 0.28] = args;
-    ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fillRect(x, y, w, h); ctx.restore();
-  },
-  drawVignette(ctx) {
-    ctx.save();
-    const g = ctx.createRadialGradient(540, 960, 420, 540, 960, 1180);
-    g.addColorStop(0, 'rgba(0,0,0,0)');
-    g.addColorStop(1, 'rgba(15,12,10,0.22)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
-    ctx.restore();
-  },
-  withCamera(...args) {
-    const ctx = this._isCtx(args[0]) ? args.shift() : this._ctx;
-    const [zoom = 1, cx = 540, cy = 960, drawFn] = args;
-    if (typeof drawFn !== 'function') return;
-    ctx.save(); ctx.translate(540, 960); ctx.scale(zoom, zoom); ctx.translate(-cx, -cy); drawFn(); ctx.restore();
   },
   drawSubtitles(ctx, groups, t) {
     let active = null;
@@ -305,7 +204,7 @@ const KIT = {
     ctx.font = '900 58px "DejaVu Sans", Arial, sans-serif';
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     ctx.lineWidth = 12; ctx.strokeStyle = '#0D0D0D';
-    ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
+    ctx.shadowColor = 'rgba(0,0,0,0.48)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4;
     ctx.strokeText(active.text, 540, 1480); ctx.shadowBlur = 0;
     ctx.fillStyle = '#FFFFFF'; ctx.fillText(active.text, 540, 1480);
     ctx.restore();
@@ -383,77 +282,89 @@ def build_subtitle_groups(words_data: list[dict], dur: float) -> list[dict]:
         groups.append({"start": cur[0]["start"], "end": min(dur, cur[-1]["end"] + 0.15), "text": " ".join(x["word"] for x in cur)})
     return groups
 
-def generate_scene_js_via_gemini(script: dict, lines_data: dict) -> str | None:
+def generate_production_plan(script: dict, lines_data: dict) -> list[dict]:
+    """Ask Gemini to produce 10-12 2D cel-shaded illustration prompts + synced motion-graphics overlays."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key: return None
     lines_meta = lines_data.get("lines", [])
     title = str(script.get("title", "")).strip()
-    numbered = "\n".join(f"Line {i} ({lm['start']:.2f}s-{lm['end']:.2f}s): {script['lines'][i].get('text', '')}" for i, lm in enumerate(lines_meta) if i < len(script.get("lines", [])))
-    prompt = (
-        f"You are a Lead 2D Cel-Shaded Animation Director (studio-quality cozy black-outlined 2D explainer Shorts like Kurzgesagt / viral 2D simulation channels).\n"
-        f"Write ONLY a richly detailed JavaScript function `function renderScene(ctx, t, dur, lines, kit) {{ ... }}` for a 1080x1920 vertical 30fps canvas.\n\n"
-        f"Episode Title: {title}\nDuration: {lines_data['duration']:.2f}s\nTurkish Narration Beats:\n{numbered}\n\n"
-        f"STUDIO `kit` HELPERS (all auto-bind ctx, smooth & anti-aliased):\n"
-        f"- Motion: kit.clamp, kit.lerp, kit.easeOutCubic, kit.easeInOutCubic, kit.easeOutBack, kit.springPop, kit.squashPop(t)->{{sx,sy}}, kit.breathe(t, speed, amp)->{{sx,sy}}, kit.blink(t, offset), kit.shake(t, impactT, amp, dur)->{{x,y}}, kit.phase(t, start, dur)\n"
-        f"- Cel-shaded shapes: kit.celBox(ctx, x, y, w, h, r, fill, lw), kit.celCircle(ctx, x, y, r, fill, lw), kit.roundRect, kit.circle, kit.groundShadow(ctx, x, y, rx, ry, alpha), kit.ink(ctx, lw, color)\n"
-        f"- Expressive & UI: kit.drawCuteEyes(ctx, x, y, spacing, r, t, mood, offset) [mood:'normal'|'happy'|'shocked'|'worried'], kit.drawThoughtBubble(ctx, x, y, r, pop, (ctx)=>{{...}}), kit.drawGauge(ctx, x, y, r, val0to1, label, pop), kit.drawBubbles(ctx, x, y, w, h, t, count, color)\n"
-        f"- Explainer graphics: kit.drawBadge(ctx, x, y, text, bg, textColor, pop, fontSize), kit.drawConceptTitle(ctx, x, y, text, color, pop), kit.drawCheck(ctx, x, y, pop, r), kit.drawCross(ctx, x, y, pop, r), kit.drawArrow(ctx, x1, y1, x2, y2, color, doubleHead, lw), kit.drawTimeSkip(ctx, label, alpha), kit.drawSmoke(ctx, x, y, t, count), kit.drawShiver(ctx, x, y, r, t), kit.drawZone(ctx, x, y, w, h, color, alpha)\n"
-        f"- Camera: kit.withCamera(ctx, zoom, cx, cy, () => {{ ... }})\n\n"
-        f"MANDATORY STUDIO ANIMATION STANDARDS (MAKE THIS LOOK HAND-ANIMATED!):\n"
-        f"1. **3-Tone Cel Shading & Depth:** Use `kit.celBox`, `kit.celCircle`, custom curved Bezier paths with inner shadow + top highlight + crisp 4.5px `#1E1B18` outlines, and `kit.groundShadow` under every grounded object so nothing floats.\n"
-        f"2. **Rich 4-Layer Vertical Composition:** Fill ALL of 1080x1920 cleanly: Layer 1 (y=0..600) atmospheric sky/environment/clouds/light-shafts/stars with slow parallax drift; Layer 2 (y=500..1350) articulated multi-part hero subject/creature/machine with moving limbs/gears/organs/particles; Layer 3 (y=1250..1920) detailed ground/water/cross-section cutaway; keep y=1420..1550 clean for white subtitles.\n"
-        f"3. **Constant Living Secondary Motion (ZERO Static Frames!):** Every character/subject must have `kit.breathe(t)` idle motion, blinking `kit.drawCuteEyes` (if living) or spinning/pulsing mechanical parts (if machine/space), floating ambient particles/bubbles/sparks, and smooth `kit.squashPop` entrances!\n"
-        f"4. **Beat-by-Beat Visual Storytelling + Camera Choreography:** Sync EVERY Turkish line `lines[i].start`..`lines[i].end` with a dramatic camera zoom/pan (`kit.withCamera` + `kit.shake` on shocking beats), cutaway X-ray reveal, animated dial `kit.drawGauge` or `kit.drawThoughtBubble`, crisp Turkish `kit.drawBadge` / `kit.drawConceptTitle`, yellow `kit.drawArrow`, and green `kit.drawCheck`!\n"
-        f"5. NEVER draw subtitles yourself. Pure vanilla Canvas2D JS, NO external files, NO async, NO syntax errors. Aim for rich, detailed craft (8000-13000 chars). Return ONLY code inside ```javascript ... ```."
-    )
-    body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.55}}).encode("utf-8")
-    models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), *GEMINI_MODELS] if m]
-    for model in dict.fromkeys(models):
+    hint = str(script.get("visual_hint", title)).strip()
+    n_lines = len(lines_meta)
+
+    if api_key and n_lines:
+        numbered = "\n".join(f"{i+1}. ({lm['start']:.1f}s-{lm['end']:.1f}s) {script['lines'][i].get('text', '')}" for i, lm in enumerate(lines_meta) if i < len(script.get("lines", [])))
+        prompt = (
+            f"You are an elite 2D Cel-Shaded Science Shorts Art Director (clean black-outlined 2D cartoon explainer style).\n"
+            f"Episode: {title} (context: {hint})\n"
+            f"Turkish narration lines:\n{numbered}\n\n"
+            f"Create EXACTLY {n_lines} rich sequential scene objects (1 per narration line) as JSON:\n"
+            f"{{\"scenes\": [{{\"prompt\": \"25-40 word English 2D cartoon illustration prompt literally showing that exact line, consistent hero character/world across all scenes, centered in middle vertical third, NO text/numbers\", "
+            f"\"camera\": \"zoom_in|zoom_out|pan_left|pan_right|shake_zoom\", "
+            f"\"fx\": \"none|smoke|sparks|bubbles|heat_glow|cold_frost|speed_lines\", "
+            f"\"badge_text\": \"short 1-3 word Turkish metric/concept pill or empty string\", "
+            f"\"badge_color\": \"#FF8C42|#38BDF8|#43C655|#EF4444|#FFD54F\", "
+            f"\"arrow\": \"none|down|up|left|right\", "
+            f"\"status\": \"none|check|cross\", "
+            f"\"time_skip\": \"short Turkish time-skip like gece / 3 gün sonra or empty string\", "
+            f"\"gauge_label\": \"optional 1-word Turkish gauge label or empty string\", "
+            f"\"gauge_val\": 0.75}}]}}\n\n"
+            f"RULES: Include at least 4 crisp Turkish badges (e.g. '35°C', '1000 km/s', 'kalkan aktif'), 2 arrows, 2 checkmarks/crosses, 1 gauge, and matching live FX. Return ONLY valid JSON."
+        )
+        body = json.dumps({"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0.55, "responseMimeType": "application/json"}}).encode("utf-8")
+        models = [m for m in [os.environ.get("GEMINI_MODEL", "").strip(), *GEMINI_MODELS] if m]
+        for model in dict.fromkeys(models):
+            try:
+                conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=60)
+                conn.request("POST", f"/v1beta/models/{model}:generateContent?key={api_key}", body=body, headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+                resp = conn.getresponse()
+                data = resp.read().decode("utf-8", errors="replace")
+                conn.close()
+                if resp.status != 200: continue
+                raw = "".join(p.get("text", "") for p in json.loads(data).get("candidates", [{}])[0].get("content", {}).get("parts", [])).strip()
+                if raw.startswith("```"):
+                    raw = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", raw); raw = re.sub(r"\s*```$", "", raw)
+                scenes = json.loads(raw).get("scenes", [])
+                if isinstance(scenes, list) and len(scenes) == n_lines:
+                    print(f"[render_v5] Gemini ({model}) built {len(scenes)} illustrated 2D scenes + motion-graphics plan.", flush=True)
+                    return scenes
+            except Exception as exc:
+                print(f"[render_v5] Gemini {model} failed ({exc}), trying next...", file=sys.stderr, flush=True)
+
+    cams = ["zoom_in", "pan_left", "shake_zoom", "zoom_out", "pan_right"]
+    return [{"prompt": f"{hint}, dramatic 2D cartoon scene {i+1}", "camera": cams[i % len(cams)], "fx": "none", "badge_text": "", "badge_color": "#FF8C42", "arrow": "none", "status": "check" if i == n_lines - 1 else "none", "time_skip": "", "gauge_label": "", "gauge_val": 0.5} for i in range(n_lines)]
+
+def call_cloudflare_flux(account_id: str, api_token: str, prompt: str, dest: Path) -> bool:
+    path = f"/client/v4/accounts/{account_id.strip()}/ai/run/@cf/black-forest-labs/flux-1-schnell"
+    body = json.dumps({"prompt": f"{prompt}, {STYLE_ANCHOR}"[:1800], "steps": 4}).encode("utf-8")
+    headers = {"Authorization": f"Bearer {api_token.strip()}", "Content-Type": "application/json", "User-Agent": USER_AGENT}
+    for attempt in range(1, 4):
         try:
-            conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=90)
-            conn.request("POST", f"/v1beta/models/{model}:generateContent?key={api_key}", body=body, headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+            conn = http.client.HTTPSConnection("api.cloudflare.com", timeout=90)
+            conn.request("POST", path, body=body, headers=headers)
             resp = conn.getresponse()
             data = resp.read().decode("utf-8", errors="replace")
             conn.close()
             if resp.status != 200:
-                print(f"[render_2d_sim] Gemini {model} HTTP {resp.status}, trying next...", file=sys.stderr, flush=True)
-                continue
+                print(f"[render_v5] Cloudflare HTTP {resp.status} (attempt {attempt})", file=sys.stderr, flush=True)
+                time.sleep(2.0 * attempt); continue
             res = json.loads(data)
-            raw = "".join(p.get("text", "") for p in res.get("candidates", [{}])[0].get("content", {}).get("parts", [])).strip()
-            m = re.search(r"```(?:javascript|js)?\s*(.*?)```", raw, re.S)
-            code = m.group(1).strip() if m else raw
-            if "function renderScene" in code:
-                print(f"[render_2d_sim] Gemini ({model}) generated v4 studio 2D animation ({len(code)} chars).", flush=True)
-                return code
+            b64 = (res.get("result") or {}).get("image") or res.get("image") or ""
+            img = base64.b64decode(b64) if b64 else b""
+            if len(img) < 5000: raise RuntimeError("Image too small")
+            dest.write_bytes(img)
+            return True
         except Exception as exc:
-            print(f"[render_2d_sim] Gemini {model} failed ({exc}), trying next...", file=sys.stderr, flush=True)
-    return None
-
-def validate_js_syntax(js_code: str) -> bool:
-    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
-        tf.write(SIM_KIT_JS + "\n" + js_code + "\n")
-        p = tf.name
-    try:
-        res = subprocess.run(["node", "--check", p], capture_output=True, text=True)
-        if res.returncode != 0:
-            print(f"[render_2d_sim] JS syntax error: {res.stderr[:250]}", file=sys.stderr, flush=True)
-            return False
-        return True
-    finally:
-        Path(p).unlink(missing_ok=True)
+            print(f"[render_v5] Cloudflare error (attempt {attempt}): {exc}", file=sys.stderr, flush=True)
+            time.sleep(2.0 * attempt)
+    return False
 
 def synthesize_studio_sfx(base_audio: Path, lines_meta: list[dict], total_dur: float, out_audio: Path) -> Path:
-    """Layer 3 distinct procedural explainer SFX: bubble-pop, subtle zoom-whoosh, and finale chime."""
     beats = [float(lm["start"]) for lm in lines_meta[1:] if 0.5 < float(lm["start"]) < total_dur - 0.5][:10]
     if not beats: return base_audio
     wd = out_audio.parent
-    pop = wd / "_pop.wav"
-    whoosh = wd / "_whoosh.wav"
-    chime = wd / "_chime.wav"
+    pop, whoosh, chime = wd / "_pop.wav", wd / "_whoosh.wav", wd / "_chime.wav"
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=580:duration=0.08", "-af", "asetrate=48000*1.15,aresample=48000,afade=t=in:st=0:d=0.01,afade=t=out:st=0.025:d=0.045,volume=0.15", "-ar", "48000", "-ac", "2", str(pop)], check=True)
-    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.22:amplitude=0.12", "-af", "bandpass=f=700:w=450,afade=t=in:st=0:d=0.06,afade=t=out:st=0.10:d=0.12,volume=0.25", "-ar", "48000", "-ac", "2", str(whoosh)], check=True)
+    subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "anoisesrc=color=pink:duration=0.22:amplitude=0.12", "-af", "bandpass=f=700:w=450,afade=t=in:st=0:d=0.06,afade=t=out:st=0.10:d=0.12,volume=0.26", "-ar", "48000", "-ac", "2", str(whoosh)], check=True)
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=784:duration=0.22", "-af", "afade=t=in:st=0:d=0.01,afade=t=out:st=0.05:d=0.17,volume=0.14", "-ar", "48000", "-ac", "2", str(chime)], check=True)
-
     inputs = ["-i", str(base_audio)]
     f_parts, labels = ["[0:a]aformat=sample_rates=48000:channel_layouts=stereo[base]"], ["[base]"]
     for i, bt in enumerate(beats):
@@ -465,7 +376,12 @@ def synthesize_studio_sfx(base_audio: Path, lines_meta: list[dict], total_dur: f
     subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *inputs, "-filter_complex", ";".join(f_parts), "-map", "[aout]", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", str(out_audio)], check=True)
     return out_audio
 
-def render_2d_sim(project_dir: Path, out_mp4: Path) -> None:
+def render_v5(project_dir: Path, out_mp4: Path) -> None:
+    account_id = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "").strip()
+    api_token = os.environ.get("CLOUDFLARE_API_TOKEN", "").strip()
+    if not account_id or not api_token:
+        raise RuntimeError("CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN required")
+
     script = json.loads((project_dir / "script.json").read_text(encoding="utf-8"))
     lines_data = json.loads((project_dir / "data" / "lines.json").read_text(encoding="utf-8"))
     words_data = json.loads((project_dir / "data" / "words.json").read_text(encoding="utf-8"))
@@ -475,38 +391,92 @@ def render_2d_sim(project_dir: Path, out_mp4: Path) -> None:
     lines_meta = lines_data["lines"]
     sub_groups = build_subtitle_groups(words_data, total_dur)
 
-    sim_js_file = project_dir / "sim_scene.js"
-    scene_js = sim_js_file.read_text(encoding="utf-8") if sim_js_file.is_file() else None
-    if not scene_js:
-        for _ in range(2):
-            cand = generate_scene_js_via_gemini(script, lines_data)
-            if cand and validate_js_syntax(cand):
-                scene_js = cand; break
-    if not scene_js:
-        raise RuntimeError("Gemini did not produce valid 2D simulation JS")
-
-    work_dir = project_dir / "sim_2d_build"
+    plan = generate_production_plan(script, lines_data)
+    work_dir = project_dir / "v5_illustrated"
     work_dir.mkdir(parents=True, exist_ok=True)
-    html_path = work_dir / "stage.html"
-    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0;overflow:hidden;background:#000;}}canvas{{display:block;width:1080px;height:1920px;}}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
-const LINES = {json.dumps(lines_meta)};
+
+    # Generate bespoke 2D cel-shaded illustrations via Cloudflare Flux
+    img_b64_list: list[str] = []
+    for idx, sc in enumerate(plan):
+        dest = work_dir / f"illus_{idx:02d}.jpg"
+        if not (dest.exists() and dest.stat().st_size > 5000):
+            ok = call_cloudflare_flux(account_id, api_token, str(sc.get("prompt", "")), dest)
+            if ok:
+                print(f"[render_v5] Generated 2D illustration {idx+1}/{len(plan)}: {dest.name} ({dest.stat().st_size//1024} KB)", flush=True)
+        img_b64_list.append(base64.b64encode(dest.read_bytes()).decode("ascii") if dest.exists() else "")
+
+    valid_b64 = [b for b in img_b64_list if b]
+    if len(valid_b64) < 3:
+        raise RuntimeError("Too few 2D illustrations generated")
+    for i, b in enumerate(img_b64_list):
+        if not b: img_b64_list[i] = valid_b64[i % len(valid_b64)]
+
+    # Build timeline segments aligned to narration
+    timeline = []
+    for i, lm in enumerate(lines_meta):
+        s0 = float(lm["start"]) if i > 0 else 0.0
+        s1 = float(lines_meta[i + 1]["start"]) if i + 1 < len(lines_meta) else total_dur + 0.15
+        sc = plan[i] if i < len(plan) else {}
+        timeline.append({
+            "start": s0, "end": max(s0 + 0.5, s1), "idx": i,
+            "camera": sc.get("camera", "zoom_in"),
+            "fx": sc.get("fx", "none"),
+            "badge_text": sc.get("badge_text", ""),
+            "badge_color": sc.get("badge_color", "#FF8C42"),
+            "arrow": sc.get("arrow", "none"),
+            "status": sc.get("status", "none"),
+            "time_skip": sc.get("time_skip", ""),
+            "gauge_label": sc.get("gauge_label", ""),
+            "gauge_val": float(sc.get("gauge_val", 0.6) or 0.6),
+        })
+
+    html_path = work_dir / "stage_v5.html"
+    html = f"""<!doctype html><html><head><meta charset="utf-8"><style>html,body{{margin:0;padding:0;overflow:hidden;background:#111;}}canvas{{display:block;width:1080px;height:1920px;}}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><script>
+const TIMELINE = {json.dumps(timeline, ensure_ascii=False)};
 const SUBS = {json.dumps(sub_groups, ensure_ascii=False)};
 const DUR = {total_dur:.4f};
-{SIM_KIT_JS}
-{scene_js}
+const IMGS_B64 = {json.dumps(img_b64_list)};
+{COMPOSITOR_JS}
+const IMGS = IMGS_B64.map(b => {{ const im = new Image(); im.src = 'data:image/jpeg;base64,' + b; return im; }});
 const ctx = document.getElementById('c').getContext('2d');
-ctx.imageSmoothingEnabled = true;
-ctx.imageSmoothingQuality = 'high';
-KIT._ctx = ctx;
+ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+window.imagesReady = () => IMGS.every(im => im.complete && im.naturalWidth > 0);
 window.renderAt = function(t) {{
-  KIT._ctx = ctx;
-  ctx.clearRect(0, 0, 1080, 1920);
-  renderScene(ctx, t, DUR, LINES, KIT);
-  KIT.drawVignette(ctx);
-  KIT.drawSubtitles(ctx, SUBS, t);
+  ctx.fillStyle = '#111'; ctx.fillRect(0, 0, 1080, 1920);
+  let curIdx = TIMELINE.length - 1;
+  for (let i = 0; i < TIMELINE.length; i++) {{ if (t < TIMELINE[i].end) {{ curIdx = i; break; }} }}
+  const seg = TIMELINE[curIdx];
+  const lt = Math.max(0, t - seg.start);
+  const segDur = Math.max(0.5, seg.end - seg.start);
+  const xfade = 0.28;
+  // Crossfade from previous illustration cleanly
+  if (curIdx > 0 && lt < xfade) {{
+    const prev = TIMELINE[curIdx - 1];
+    K.drawImageMotion(ctx, IMGS[prev.idx], prev.camera, prev.end - prev.start, prev.end - prev.start, 1);
+    K.drawImageMotion(ctx, IMGS[seg.idx], seg.camera, lt, segDur, K.easeOutCubic(lt / xfade));
+  }} else {{
+    K.drawImageMotion(ctx, IMGS[seg.idx], seg.camera, lt, segDur, 1);
+  }}
+  // Live 30fps FX layer
+  K.drawFX(ctx, seg.fx, lt, t);
+  // Subtle warm studio vignette
+  const vg = ctx.createRadialGradient(540, 960, 400, 540, 960, 1180);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(12,10,8,0.28)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, 1080, 1920);
+  // Live 8-Civciv motion-graphics overlays
+  const pop = K.clamp((lt - 0.18) / 0.42, 0, 1);
+  if (seg.time_skip) K.drawTimeSkip(ctx, seg.time_skip, K.easeOutCubic(K.clamp(lt / 0.3, 0, 1)));
+  if (seg.badge_text) K.drawBadge(ctx, 540, 320, seg.badge_text, seg.badge_color || '#FF8C42', pop);
+  if (seg.arrow && seg.arrow !== 'none') K.drawArrow(ctx, seg.arrow, '#FFD54F', pop);
+  if (seg.status === 'check') K.drawCheck(ctx, 920, 320, pop, false);
+  else if (seg.status === 'cross') K.drawCheck(ctx, 920, 320, pop, true);
+  if (seg.gauge_label) K.drawGauge(ctx, 165, 360, seg.gauge_val * K.easeOutCubic(pop), seg.gauge_label, pop);
+  // Clean yellow top progress bar
+  ctx.fillStyle = 'rgba(255,213,79,0.92)'; ctx.fillRect(0, 0, 1080 * K.clamp(t / Math.max(0.1, DUR), 0, 1), 10);
+  // Exact 8-Civciv clean white bold black-outlined Turkish subtitles
+  K.drawSubtitles(ctx, SUBS, t);
   return true;
 }};
-window.renderAt(0);
 </script></body></html>"""
     html_path.write_text(html, encoding="utf-8")
 
@@ -535,10 +505,10 @@ window.renderAt(0);
         if not ws_url: raise RuntimeError("Could not connect to Chrome CDP")
         cdp = SimpleCDP(ws_url)
         cdp.call("Emulation.setDeviceMetricsOverride", {"width": 1080, "height": 1920, "deviceScaleFactor": 1, "mobile": False})
-        time.sleep(0.3)
-        for test_t in (0.0, total_dur * 0.5, max(0.0, total_dur - 0.2)):
-            chk = cdp.call("Runtime.evaluate", {"expression": f"window.renderAt({test_t:.3f})", "returnByValue": True})
-            if chk.get("exceptionDetails"): raise RuntimeError(f"Canvas runtime error at t={test_t}: {chk['exceptionDetails']}")
+        for _ in range(30):
+            r = cdp.call("Runtime.evaluate", {"expression": "window.imagesReady()", "returnByValue": True})
+            if r.get("result", {}).get("value") is True: break
+            time.sleep(0.15)
 
         fps = 30
         total_frames = max(30, int(round((total_dur + 0.15) * fps)))
@@ -547,11 +517,11 @@ window.renderAt(0);
         for f_idx in range(total_frames):
             t_sec = f_idx / fps
             cdp.call("Runtime.evaluate", {"expression": f"window.renderAt({t_sec:.4f})"})
-            shot = cdp.call("Page.captureScreenshot", {"format": "jpeg", "quality": 94})
+            shot = cdp.call("Page.captureScreenshot", {"format": "jpeg", "quality": 93})
             ff.stdin.write(base64.b64decode(shot["data"]))
         ff.stdin.close()
         if ff.wait() != 0: raise RuntimeError("FFmpeg encode failed")
-        print(f"RENDER_OK {out_mp4} ({out_mp4.stat().st_size//1024} KB, {total_frames} frames @ 30fps, 2D Cel-Shaded Studio v4)", flush=True)
+        print(f"RENDER_OK {out_mp4} ({out_mp4.stat().st_size//1024} KB, {total_frames} frames @ 30fps, v5 Illustrated 2D + Live Motion-Graphics)", flush=True)
     finally:
         if cdp: cdp.close()
         proc.terminate()
@@ -560,7 +530,7 @@ window.renderAt(0);
 
 def main() -> int:
     if len(sys.argv) != 3: return 2
-    render_2d_sim(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
+    render_v5(Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve())
     return 0
 
 if __name__ == "__main__":
