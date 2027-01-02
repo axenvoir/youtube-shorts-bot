@@ -19,6 +19,10 @@ on:
         required: false
         default: false
         type: boolean
+      slug:
+        description: "Produce this queued episode instead of the next one"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -87,6 +91,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          EPISODE_SLUG: ${{ inputs.slug }}
           AUTO_QUEUE_MIN: "3"
         run: python scripts/run_daily.py
 

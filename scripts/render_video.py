@@ -72,6 +72,10 @@ CRAFT RULES:
    - Show cause and effect with several library items together (e.g. a planet, a satellite and signal rings), plus arrows.
    - Draw your own shapes only for what is missing. Build them from `<Solid>` shapes with the real silhouette and all key parts, defined once as a component and reused.
    - Keep the same subject looking the same in every beat.
+   - Library animals and people already have faces: never put `<CuteEyes>` on them.
+   - Every beat has a setting, close-ups and comparisons too; never a plain or black background.
+   - The whole hero stays inside the art zone, so a scale above 1.3 is rarely right.
+   - `<CurvedArrow>` only points from one thing to another; it is never a hook, a wound or decoration.
 4. Change composition between beats (wide shot, close-up, cutaway, side-by-side comparison, scale chart). Never repeat one layout with new text.
 5. Use an overlay or arrow only where it explains the sentence; most beats need one pill or none, because subtitles already show the words. Correct Turkish only.
 6. Show only numbers that the narration states.

@@ -79,8 +79,10 @@ def main() -> int:
         if item["status"] == "queued" and normalize(item["topic"]) in done:
             item["status"] = "uploaded"
     candidates = [item for item in data["queue"] if item["status"] == "queued"][:MAX_CANDIDATES]
+    if slug := env("EPISODE_SLUG"):
+        candidates = [item for item in data["queue"] if item["slug"] == slug and item["status"] == "queued"]
     if not candidates:
-        print("[run] The queue is empty: set GEMINI_API_KEY or add episodes.", file=sys.stderr)
+        print("[run] No episode to produce: the queue is empty or EPISODE_SLUG is not in it.", file=sys.stderr)
         return 1
 
     for item in candidates:
