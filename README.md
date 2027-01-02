@@ -1,6 +1,6 @@
 # youtube-shorts-bot
 
-Her gün bir Türkçe 2D animasyon bilim Short'u üretip YouTube'a yükleyen GitHub Actions botu.
+Her gün bir Türkçe 2D animasyon bilim Short'u üretip YouTube'a **gizli** yükleyen GitHub Actions botu. Yayın kararını sen verirsin.
 Konular: Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji.
 
 ## Nasıl çalışır?
@@ -12,9 +12,13 @@ Konular: Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji.
 3. **Zamanlama** (`words.py`) – Yerel Whisper her kelimenin saniyesini bulur.
 4. **Ses miksi** (`mix.py`) – Anlatım, bölüme göre değişen müzik ve efektler; −14 LUFS.
 5. **Görüntü** (`render_video.py`) – Gemini, `remotion/src/StudioKit.tsx` ile sahneyi kodlar. Kod derlenir, render edilir, boş sahneler ölçülür, kareler Gemini'ye inceletilir. Sorun varsa düzeltilir (en fazla 5 deneme).
-6. **Yükleme** (`upload_youtube.py`) – Kaynaklar ve etiketlerle yüklenir, `TOPIC_LOG.md` ve `TOPICS_QUEUE.json` güncellenir.
+6. **Yükleme** (`upload_youtube.py`) – Kaynaklar ve etiketlerle gizli yüklenir, `TOPIC_LOG.md` ve `TOPICS_QUEUE.json` güncellenir.
 
 Bir bölüm üretilemezse aynı çalışmada sıradaki denenir.
+
+## Onay
+
+Video her zaman gizli yüklenir. Günlük çalışmanın **Summary** sayfasında Studio bağlantısı, kontrol listesi ve metin bulunur. Videoyu izle; iyiyse Studio'da görünürlüğü **Herkese açık** yap, değilse sil. Reddedilen konu yeniden üretilmez.
 
 ## Dosyalar
 
@@ -22,7 +26,7 @@ Bir bölüm üretilemezse aynı çalışmada sıradaki denenir.
 |---|---|
 | `TOPICS_QUEUE.json` | Yayın sırası ve durumlar |
 | `episodes/<slug>.json` | Bölümün metni, açıklaması, kaynakları, etiketleri |
-| `TOPIC_LOG.md` | Yayınlananlar; buradaki konu tekrar üretilmez |
+| `TOPIC_LOG.md` | Yüklenenler; buradaki konu tekrar üretilmez |
 
 ## Kurulum
 

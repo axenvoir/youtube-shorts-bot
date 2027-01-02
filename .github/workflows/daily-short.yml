@@ -5,9 +5,10 @@ on:
   workflow_dispatch:
     inputs:
       privacy:
-        description: "YouTube privacy status"
+        # Accepted so that existing cron-job.org calls stay valid; uploads are always private.
+        description: "Not used: videos are always uploaded as private for approval"
         required: false
-        default: "public"
+        default: "private"
         type: choice
         options:
           - public
@@ -77,12 +78,11 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests
 
-      - name: Produce and publish the next Short
+      - name: Produce the next Short and upload it for approval
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-          YOUTUBE_PRIVACY: ${{ inputs.privacy || 'public' }}
           SKIP_UPLOAD: ${{ inputs.skip_upload || 'false' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

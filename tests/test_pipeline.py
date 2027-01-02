@@ -1,14 +1,18 @@
+import os
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 import generate_episode
 import render_video
+import run_daily
 import upload_youtube
 import words
-from common import EPISODES_DIR, QUEUE_FILE, normalize, read_json
+from common import EPISODES_DIR, QUEUE_FILE, normalize, read_json, write_json
 
 
 class EpisodeFiles(unittest.TestCase):
@@ -49,6 +53,34 @@ class Timing(unittest.TestCase):
     def test_beats_are_contiguous(self):
         beats = render_video.build_beats([{"text": "a", "start": 0.2}, {"text": "b", "start": 2}, {"text": "c", "start": 2.1}], 120)
         self.assertEqual([(b["start"], b["end"]) for b in beats], [(0, 60), (60, 75), (75, 120)])
+
+
+class Approval(unittest.TestCase):
+    def test_upload_is_private_even_when_public_is_requested(self):
+        service, media = mock.MagicMock(), mock.MagicMock()
+        insert = service.videos.return_value.insert
+        insert.return_value.next_chunk.return_value = (None, {"id": "abc", "status": {"privacyStatus": "private"}})
+        episode = read_json(next(EPISODES_DIR.glob("*.json")))
+        with mock.patch.object(upload_youtube, "_service", return_value=service), \
+                mock.patch("googleapiclient.http.MediaFileUpload", media), \
+                mock.patch.dict(os.environ, {"YOUTUBE_PRIVACY": "public"}):
+            self.assertEqual(upload_youtube.upload(Path("x.mp4"), episode), "abc")
+        self.assertEqual(insert.call_args.kwargs["body"]["status"]["privacyStatus"], "private")
+
+    def test_run_records_the_upload_and_writes_the_checklist(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            queue, log, summary = (Path(tmp) / n for n in ("queue.json", "log.md", "summary.md"))
+            write_json(queue, {"queue": [{"slug": "s", "topic": "Konu", "title": "Başlık", "status": "queued"}]})
+            log.write_text("", encoding="utf-8")
+            episode = {"title": "Başlık", "lines": ["Bir cümle."], "sources": ["NASA"]}
+            with mock.patch.multiple(run_daily, QUEUE_FILE=queue, LOG_FILE=log, refill_queue=mock.Mock(),
+                                     produce=mock.Mock(return_value=(Path("x.mp4"), episode))), \
+                    mock.patch.object(upload_youtube, "upload", return_value="abc"), \
+                    mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary), "SKIP_UPLOAD": "false"}):
+                self.assertEqual(run_daily.main(), 0)
+                self.assertEqual(run_daily.uploaded_topics(), {"konu"})
+            self.assertEqual(read_json(queue)["queue"][0]["status"], "uploaded")
+            self.assertIn("studio.youtube.com/video/abc/edit", summary.read_text(encoding="utf-8"))
 
 
 class Guards(unittest.TestCase):

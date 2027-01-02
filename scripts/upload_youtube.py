@@ -1,4 +1,4 @@
-"""Upload a Short via the YouTube Data API v3."""
+"""Upload a Short via the YouTube Data API v3, always as private: a person publishes it in YouTube Studio."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -44,21 +44,20 @@ def _service():
     return build("youtube", "v3", credentials=credentials, cache_discovery=False)
 
 
-def upload(video: Path, episode: dict, privacy: str) -> str:
-    """Upload and return the watch URL."""
+def upload(video: Path, episode: dict) -> str:
+    """Upload as private and return the video id."""
     from googleapiclient.http import MediaFileUpload
 
     request = _service().videos().insert(
         part="snippet,status",
         body={
             "snippet": build_snippet(episode),
-            "status": {"privacyStatus": privacy, "selfDeclaredMadeForKids": False},
+            "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False},
         },
         media_body=MediaFileUpload(str(video), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True),
     )
     response = None
     while response is None:
         _, response = request.next_chunk(num_retries=5)
-    url = f"https://www.youtube.com/watch?v={response['id']}"
-    print(f"[upload] {url} ({response['status']['privacyStatus']})", flush=True)
-    return url
+    print(f"[upload] {response['id']} ({response['status']['privacyStatus']})", flush=True)
+    return response["id"]

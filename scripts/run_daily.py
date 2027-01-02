@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Produce the next queued Turkish science Short and publish it to YouTube."""
+"""Produce the next queued Turkish science Short and upload it to YouTube for approval."""
 from __future__ import annotations
 
 import datetime as dt
@@ -19,7 +19,7 @@ from generate_episode import refill_queue
 MAX_CANDIDATES = 2  # episodes to try in one run when production fails
 
 
-def published_topics() -> set[str]:
+def uploaded_topics() -> set[str]:
     rows = (line.split("|") for line in LOG_FILE.read_text(encoding="utf-8").splitlines() if "youtube.com/watch" in line)
     return {normalize(row[2]) for row in rows if len(row) > 2}
 
@@ -40,17 +40,37 @@ def produce(slug: str) -> tuple[Path, dict]:
     return final, episode
 
 
+def approval_note(video_id: str, episode: dict) -> str:
+    """Checklist for the person who publishes the video."""
+    lines = "\n".join(f"{i}. {line}" for i, line in enumerate(episode["lines"], 1))
+    return f"""## Onay bekliyor: {episode["title"]}
+
+**[YouTube Studio'da aç](https://studio.youtube.com/video/{video_id}/edit)** → izle → Görünürlük: **Herkese açık** → Kaydet
+
+- [ ] Bilgiler ve sayılar doğru
+- [ ] Altyazılar sesle uyumlu, yazım hatası yok
+- [ ] Her sahne anlatılan şeyi gösteriyor
+- [ ] Başlık videonun gerçekten anlattığı şey
+
+Beğenmediysen Studio'dan sil; konu yeniden üretilmez.
+
+### Metin
+{lines}
+
+Kaynaklar: {", ".join(episode["sources"])}
+"""
+
+
 def main() -> int:
-    privacy = env("YOUTUBE_PRIVACY", "public")
     skip_upload = env("SKIP_UPLOAD").lower() in ("1", "true", "yes")
 
     refill_queue(int(env("AUTO_QUEUE_MIN", "3")))
 
     data = read_json(QUEUE_FILE)
-    done = published_topics()
+    done = uploaded_topics()
     for item in data["queue"]:
         if item["status"] == "queued" and normalize(item["topic"]) in done:
-            item["status"] = "published"
+            item["status"] = "uploaded"
     candidates = [item for item in data["queue"] if item["status"] == "queued"][:MAX_CANDIDATES]
     if not candidates:
         print("[run] The queue is empty: set GEMINI_API_KEY or add episodes.", file=sys.stderr)
@@ -70,12 +90,19 @@ def main() -> int:
         print(f"[run] Dry run, not uploaded: {video}")
         return 0
 
-    url = upload_youtube.upload(video, episode, privacy)
+    video_id = upload_youtube.upload(video, episode)
+    url = f"https://www.youtube.com/watch?v={video_id}"
     today = dt.date.today().isoformat()
     with LOG_FILE.open("a", encoding="utf-8") as log:
-        log.write(f"| {today} | {item['topic']} | {item['title']} | Yayınlandı ({privacy}) — {url} |\n")
-    item.update(status="published", youtube_url=url, published_at=today)
+        log.write(f"| {today} | {item['topic']} | {item['title']} | Yüklendi (onay bekliyor) — {url} |\n")
+    item.update(status="uploaded", youtube_url=url, uploaded_at=today)
     write_json(QUEUE_FILE, data)
+
+    note = approval_note(video_id, episode)
+    print(note, flush=True)
+    if summary := env("GITHUB_STEP_SUMMARY"):
+        with open(summary, "a", encoding="utf-8") as file:
+            file.write(note)
     return 0
 
 
