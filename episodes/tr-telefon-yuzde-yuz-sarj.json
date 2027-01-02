@@ -1,0 +1,28 @@
+{
+  "title": "Telefonu Gece Boyu Şarjda Bırakmak Zararlı mı?",
+  "topic": "Telefonu gece boyu şarjda bırakmak bataryayı bozar mı?",
+  "description": "Telefonun yüzde 100 olunca elektriği keser ama batarya yine de neden zamanla yıpranır? Lityum iyon pillerin gerçek ömrü.",
+  "hashtags": [
+    "#shorts",
+    "#teknoloji",
+    "#telefon",
+    "#bilim",
+    "#mühendislik"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Technical cutaway of a smartphone lithium-ion battery at 100 percent charge with amber heat waves and ion particles",
+  "sources": [
+    "Battery University",
+    "Apple & Android Battery Engineering"
+  ],
+  "lines": [
+    "Telefonunu gece boyu şarjda bırakınca patlamaz ama bataryası gizlice yaşlanır.",
+    "Modern telefonlar yüzde yüze ulaşınca elektrik akımını otomatik olarak keser.",
+    "Fakat şarj yüzde doksan dokuza düştüğü an yeniden doldurmaya başlar.",
+    "Bu küçük döngüler gece boyunca pili yüksek voltaj altında tutar.",
+    "Asıl büyük düşman ise elektrik değil, şarj sırasındaki sıcaklıktır.",
+    "Telefonu yastık altında şarj etmek ısıyı hapseder ve yıpranmayı hızlandırır.",
+    "Pilini mümkün olduğunca yüzde yirmi ile seksen arasında tutmak en iyisidir.",
+    "Böylece bataryan yıllar sonra bile çok daha sağlıklı kalır."
+  ]
+}

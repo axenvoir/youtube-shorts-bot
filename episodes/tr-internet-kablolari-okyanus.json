@@ -1,0 +1,28 @@
+{
+  "title": "Kıtalar Arası İnternet Neden Okyanus Dibinde?",
+  "topic": "İnternetin yüzde 99'u neden okyanus dibindeki kablolardan geçiyor?",
+  "description": "İnternetin uydulardan geldiğini sanıyorsan yanılıyorsun. Kıtalar arası verinin neredeyse tamamı okyanus dibindeki fiber kablolardan akıyor.",
+  "hashtags": [
+    "#shorts",
+    "#teknoloji",
+    "#internet",
+    "#mühendislik",
+    "#bilim"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Underwater visualization of cyan fiber optic internet cables crossing the dark ocean floor with light pulses",
+  "sources": [
+    "TeleGeography Submarine Cable Map",
+    "NOAA"
+  ],
+  "lines": [
+    "Yurt dışındaki bir siteye girdiğinde veri sana uydudan değil, okyanusun dibinden gelir.",
+    "Kıtalar arası internet trafiğinin yüzde doksan dokuzu deniz altı kablolarından geçer.",
+    "Okyanus tabanında bir buçuk milyon kilometreden uzun fiber kablo ağı vardır.",
+    "Çünkü kablolar uydulara göre hem çok daha hızlı hem de çok daha ucuzdur.",
+    "İşin şaşırtıcı yanı: bu dev veri yolları sadece bir bahçe hortumu kalınlığındadır.",
+    "İçindeki saç teli inceliğindeki cam liflerden ışık darbeleri geçer.",
+    "En büyük tehlike köpekbalıkları değil, yanlışlıkla kabloya takılan gemi çapalarıdır.",
+    "Her yıl yaklaşık iki yüz kez arızalanan bu kabloları özel gemiler sessizce onarır."
+  ]
+}

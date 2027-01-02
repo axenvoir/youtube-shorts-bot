@@ -1,66 +1,6 @@
 {
   "queue": [
     {
-      "slug": "hold-breath-3-min",
-      "topic": "What happens if you hold your breath for 3 minutes?",
-      "title": "Hold Your Breath for 3 Minutes: What Happens Inside?",
-      "status": "published",
-      "note": "Episode files live in episodes/hold-breath-3-min/ (also backed up on Google Drive).",
-      "youtube_url": "https://www.youtube.com/watch?v=Xnvt402E2w8",
-      "published_at": "2026-12-27"
-    },
-    {
-      "slug": "swallow-gum",
-      "topic": "What happens if you swallow your gum?",
-      "title": "What Actually Happens If You Swallow Your Gum?",
-      "status": "published",
-      "template": "inside-out-example",
-      "description": "Swallowing chewing gum does not leave it in your stomach for seven years.\n\nHere is what actually happens inside your digestive system—from stomach acid to why swallowing huge amounts at once can cause a real blockage.",
-      "hashtags": "#shorts #humanbody #science #whathappensif #biology",
-      "youtube_url": "https://www.youtube.com/watch?v=ih6v93QpIFg",
-      "published_at": "2026-12-28"
-    },
-    {
-      "slug": "no-sleep-3-days",
-      "topic": "What happens if you don't sleep for 3 days?",
-      "title": "What Happens If You Don't Sleep for 3 Days?",
-      "status": "published",
-      "youtube_url": "https://www.youtube.com/watch?v=4hbm696KDvs",
-      "published_at": "2026-12-28"
-    },
-    {
-      "slug": "crack-knuckles",
-      "topic": "What actually happens when you crack your knuckles?",
-      "title": "What Actually Happens When You Crack Your Knuckles?",
-      "status": "published",
-      "youtube_url": "https://www.youtube.com/watch?v=0Cw5p8nWHlQ",
-      "published_at": "2026-12-29"
-    },
-    {
-      "slug": "drink-seawater",
-      "topic": "What happens if you drink only seawater?",
-      "title": "What Happens If You Drink Only Seawater?",
-      "status": "published",
-      "youtube_url": "https://www.youtube.com/watch?v=QlxzCaQiL40",
-      "published_at": "2026-12-30"
-    },
-    {
-      "slug": "eat-spicy-food",
-      "topic": "What happens if you eat super spicy food?",
-      "title": "What Happens If You Eat Super Spicy Food?",
-      "status": "published",
-      "youtube_url": "https://www.youtube.com/watch?v=piKWiQoQSTc",
-      "published_at": "2026-12-30"
-    },
-    {
-      "slug": "brain-freeze",
-      "topic": "What actually happens during brain freeze?",
-      "title": "What Actually Happens During Brain Freeze?",
-      "status": "published",
-      "youtube_url": "https://www.youtube.com/watch?v=sWj9or5bK9A",
-      "published_at": "2026-12-31"
-    },
-    {
       "slug": "tr-jupitere-dusmek",
       "topic": "Jüpiter'e düşsen sana ne olur?",
       "title": "Jüpiter'e Düşsen Sana Ne Olur?",
@@ -199,7 +139,7 @@
     {
       "slug": "tr-internet-kablolari-okyanus",
       "topic": "İnternetin yüzde 99'u neden okyanus dibindeki kablolardan geçiyor?",
-      "title": "İnternetin %99'u Neden Okyanus Dibinde?",
+      "title": "Kıtalar Arası İnternet Neden Okyanus Dibinde?",
       "status": "queued"
     },
     {
@@ -291,102 +231,6 @@
       "topic": "Raylara hiç değmeden saatte 600 km giden maglev treni nasıl çalışır?",
       "title": "Raylara Hiç Değmeden 600 km Giden Tren!",
       "status": "queued"
-    },
-    {
-      "slug": "fall-into-jupiter",
-      "topic": "What happens if you fall into Jupiter?",
-      "title": "What Happens If You Fall Into Jupiter?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "earth-stops-spinning",
-      "topic": "What if Earth stopped spinning for 1 second?",
-      "title": "What If Earth Stopped Spinning for 1 Second?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "sun-vanishes-8-minutes",
-      "topic": "What happens if the Sun suddenly disappeared?",
-      "title": "What If the Sun Disappeared Right Now?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "jump-on-the-moon",
-      "topic": "Why can you jump 6 times higher on the Moon?",
-      "title": "How High Could You Really Jump on the Moon?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "black-hole-spaghettification",
-      "topic": "What happens if you fall into a black hole?",
-      "title": "What Happens If You Fall Into a Black Hole?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "space-without-spacesuit",
-      "topic": "What happens to your body in space without a suit?",
-      "title": "In Space Without a Suit: What Really Happens?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "mantis-shrimp-punch",
-      "topic": "What happens if a mantis shrimp punches you?",
-      "title": "What If a Mantis Shrimp Punched Your Hand?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "why-sharks-never-stop",
-      "topic": "What happens if a great white shark stops swimming?",
-      "title": "Why Some Sharks Die If They Stop Swimming",
-      "status": "archived_en"
-    },
-    {
-      "slug": "octopus-three-hearts",
-      "topic": "Why does an octopus have 3 hearts and blue blood?",
-      "title": "Why an Octopus Has 3 Hearts and Blue Blood",
-      "status": "archived_en"
-    },
-    {
-      "slug": "why-bees-die-stinging",
-      "topic": "Why does a honeybee die after stinging you?",
-      "title": "Why a Honeybee Dies After Stinging You",
-      "status": "archived_en"
-    },
-    {
-      "slug": "deepest-ocean-pressure",
-      "topic": "What happens at the bottom of the Mariana Trench?",
-      "title": "What Happens at the Bottom of the Ocean?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "plane-loses-both-engines",
-      "topic": "What happens if an airplane loses both engines?",
-      "title": "What If a Plane Loses Both Engines Mid-Flight?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "how-microwave-heats-food",
-      "topic": "How does a microwave heat food so fast without fire?",
-      "title": "How a Microwave Actually Heats Your Food",
-      "status": "archived_en"
-    },
-    {
-      "slug": "lightning-hits-airplane",
-      "topic": "What happens when lightning strikes an airplane?",
-      "title": "What Happens When Lightning Hits an Airplane?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "elevator-cable-snaps",
-      "topic": "What happens if an elevator cable actually snaps?",
-      "title": "What If an Elevator Cable Actually Snapped?",
-      "status": "archived_en"
-    },
-    {
-      "slug": "phone-battery-100-percent",
-      "topic": "Why does charging your phone to 100% wear out the battery?",
-      "title": "Why Charging to 100% Ages Your Phone Battery",
-      "status": "archived_en"
     }
   ]
 }

@@ -1,0 +1,28 @@
+{
+  "title": "Denizaltı Okyanus Dibinde Neden Ezilmez?",
+  "topic": "Denizaltı okyanus dibinde neden ezilmez ve nasıl tekrar yükselir?",
+  "description": "Yüzlerce metre derinlikteki devasa su basıncına rağmen bir denizaltı nasıl tek parça kalır ve motoru olmadan bile yüzeye nasıl çıkar?",
+  "hashtags": [
+    "#shorts",
+    "#denizaltı",
+    "#mühendislik",
+    "#bilim",
+    "#teknoloji"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Technical cutaway of a sleek deep sea submarine hull showing pressurized ballast water tanks and titanium sphere ribs",
+  "sources": [
+    "US Naval Institute",
+    "MIT Ocean Engineering"
+  ],
+  "lines": [
+    "Bir denizaltı yüzlerce metre derinlikte devasa su basıncına nasıl dayanır?",
+    "İlk sır şeklidir: köşeli değil, kusursuz bir silindir ve küre formunda yapılır.",
+    "Çünkü yuvarlak yüzeyler dışarıdaki basıncı tüm gövdeye eşit olarak dağıtır.",
+    "Üstelik birçoğu tek değil, iç içe geçmiş iki çelik kabuktan oluşur.",
+    "Peki binlerce tonluk bu dev metal kütle nasıl dalıp tekrar yüzeye çıkar?",
+    "Balast tanklarına deniz suyu alınca ağırlaşıp aşağı iner.",
+    "Yükselmek istediğinde ise tanklara basınçlı hava pompalayıp suyu dışarı iter.",
+    "Yani denizaltı, Arşimet yasasını ustaca kullanan dev bir yüzer kaledir."
+  ]
+}

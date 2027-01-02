@@ -9,28 +9,27 @@ import {
   useVideoConfig,
 } from "remotion";
 import { EpisodeScene } from "./EpisodeScene";
+import { FONT, INK } from "./StudioKit";
 
-export type SubtitleWord = {
+type SubtitleWord = {
   text: string;
   start: number;
   end: number;
 };
 
-export type SubtitleGroup = {
+type SubtitleGroup = {
   start: number;
   end: number;
   words: SubtitleWord[];
 };
 
-export type EpisodeVideoProps = {
-  title: string;
+type EpisodeVideoProps = {
   fps: number;
   totalFrames: number;
   subtitles: SubtitleGroup[];
 };
 
-const FONT_STACK =
-  "'DejaVu Sans', 'Liberation Sans', 'Noto Sans', Arial, sans-serif";
+const SUBSCRIBE_SECONDS = 2.2;
 
 const SubtitleLayer: React.FC<{ subtitles: SubtitleGroup[] }> = ({
   subtitles,
@@ -68,12 +67,12 @@ const SubtitleLayer: React.FC<{ subtitles: SubtitleGroup[] }> = ({
           flexWrap: "wrap",
           justifyContent: "center",
           alignItems: "center",
-          gap: "8px 16px",
+          gap: "8px 26px",
           padding: "14px 28px",
           borderRadius: 26,
           backgroundColor: "rgba(15, 23, 42, 0.78)",
-          border: "4px solid #141414",
-          boxShadow: "0 8px 0 #141414, 0 14px 26px rgba(0,0,0,0.45)",
+          border: `4px solid ${INK}`,
+          boxShadow: `0 8px 0 ${INK}, 0 14px 26px rgba(0,0,0,0.45)`,
           transform: `scale(${scale})`,
         }}
       >
@@ -83,7 +82,7 @@ const SubtitleLayer: React.FC<{ subtitles: SubtitleGroup[] }> = ({
             <span
               key={idx}
               style={{
-                fontFamily: FONT_STACK,
+                fontFamily: FONT,
                 fontSize: 58,
                 fontWeight: 900,
                 color: isActive ? "#FFE14D" : "#FFFFFF",
@@ -103,7 +102,42 @@ const SubtitleLayer: React.FC<{ subtitles: SubtitleGroup[] }> = ({
   );
 };
 
-export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
+const SubscribePill: React.FC<{ totalFrames: number }> = ({ totalFrames }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const localFrame = frame - (totalFrames - Math.round(SUBSCRIBE_SECONDS * fps));
+  if (localFrame < 0) return null;
+
+  const pop = spring({
+    frame: localFrame,
+    fps,
+    config: { damping: 12, stiffness: 190 },
+  });
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: "50%",
+        top: 1415,
+        transform: `translate(-50%, -50%) scale(${pop})`,
+        backgroundColor: "#FF0033",
+        color: "#FFFFFF",
+        border: `4px solid ${INK}`,
+        borderRadius: 999,
+        padding: "10px 34px",
+        fontFamily: FONT,
+        fontSize: 34,
+        fontWeight: 900,
+        boxShadow: `0 6px 0 ${INK}`,
+        whiteSpace: "nowrap",
+      }}
+    >
+      Daha fazlası için abone ol
+    </div>
+  );
+};
+
+const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
   subtitles,
   totalFrames,
 }) => {
@@ -114,6 +148,7 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
     <AbsoluteFill style={{ backgroundColor: "#0F172A", overflow: "hidden" }}>
       <EpisodeScene />
       <SubtitleLayer subtitles={subtitles} />
+      <SubscribePill totalFrames={totalFrames} />
       <div
         style={{
           position: "absolute",
@@ -138,13 +173,12 @@ export const EpisodeVideo: React.FC<EpisodeVideoProps> = ({
 };
 
 const DEFAULT_PROPS: EpisodeVideoProps = {
-  title: "Preview",
   fps: 30,
   totalFrames: 900,
   subtitles: [],
 };
 
-export const RemotionRoot: React.FC = () => {
+const RemotionRoot: React.FC = () => {
   return (
     <Composition
       id="EpisodeVideo"

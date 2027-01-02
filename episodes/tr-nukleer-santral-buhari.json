@@ -1,0 +1,28 @@
+{
+  "title": "Nükleer Santral Bacasından Çıkan Duman mı?",
+  "topic": "Nükleer santral bacalarından çıkan şey duman mı?",
+  "description": "Nükleer santrallerin dev bacalarından yükselen beyaz bulutların zehirli duman olduğu sanılır. Gerçekte o bacadan ne çıkıyor?",
+  "hashtags": [
+    "#shorts",
+    "#enerji",
+    "#mühendislik",
+    "#bilim",
+    "#ilginçbilgiler"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Technical cutaway of a hyperbolic nuclear cooling tower showing clean white water vapor steam rising from blue cooling water coils",
+  "sources": [
+    "IAEA",
+    "US Department of Energy"
+  ],
+  "lines": [
+    "Nükleer santrallerin dev bacalarından çıkan o beyaz şey zehirli duman değildir.",
+    "Gördüğün o devasa yapılar aslında baca değil, birer soğutma kulesidir.",
+    "Gökyüzüne yükselen beyaz bulut ise sadece ve sadece saf su buharıdır.",
+    "Nükleer santraller aslında suyu kaynatıp türbin döndüren dev birer çaydanlık gibidir.",
+    "Peki bu su buharı radyoaktif maddelerle hiç temas ediyor mu?",
+    "Hayır, reaktördeki su tamamen kapalı ayrı bir boru hattında dolaşır.",
+    "Dışarıya buhar olarak çıkan su sadece bu kapalı boruları soğutur.",
+    "Yani gökyüzüne karışan şey, evindeki çaydanlıktan çıkan buharla birebir aynıdır."
+  ]
+}

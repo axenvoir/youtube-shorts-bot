@@ -1,0 +1,28 @@
+{
+  "title": "Uçağa Yıldırım Çarparsa Ne Olur?",
+  "topic": "Uçağa yıldırım çarparsa ne olur?",
+  "description": "Her yolcu uçağına yılda ortalama bir kez yıldırım çarpar. Peki 30.000 derecelik bu elektrik akımı yolculara neden zarar vermez?",
+  "hashtags": [
+    "#shorts",
+    "#havacılık",
+    "#bilim",
+    "#mühendislik",
+    "#ilginçbilgiler"
+  ],
+  "theme": "engineering",
+  "visual_hint": "A lightning bolt striking an airplane nose and flowing safely around the metallic fuselage skin like a Faraday cage",
+  "sources": [
+    "FAA",
+    "National Weather Service"
+  ],
+  "lines": [
+    "Her yolcu uçağına yılda ortalama bir kez yıldırım çarpar.",
+    "Yıldırım Güneş yüzeyinden bile sıcak, dev bir elektrik boşalmasıdır.",
+    "Çoğu kişi uçağın hemen düşeceğini sanır ama kabindekiler güvendedir.",
+    "Çünkü uçağın dış gövdesi dev bir Faraday kafesi gibi çalışır.",
+    "Yani elektrik içeri girmez, sadece metal dış kaplamadan akıp geçer.",
+    "Genellikle burundan veya kanat ucundan girer, kuyruktan gökyüzüne çıkar.",
+    "Yakıt tankları da kıvılcım oluşmaması için özel olarak yalıtılmıştır.",
+    "Kısacası yolcular sadece parlak bir ışık ve tok bir ses duyar."
+  ]
+}

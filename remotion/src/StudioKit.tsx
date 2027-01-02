@@ -26,12 +26,13 @@ export const COLORS = {
   ink: "#141414",
 } as const;
 
-export const PALETTE = {
+const PALETTE = {
   yellow: { bg: "#FFE14D", fg: "#141414" },
   red: { bg: "#FF4D4F", fg: "#FFFFFF" },
   green: { bg: "#2ECC71", fg: "#141414" },
   blue: { bg: "#38BDF8", fg: "#141414" },
   orange: { bg: "#FB923C", fg: "#141414" },
+  purple: { bg: "#A855F7", fg: "#FFFFFF" },
   white: { bg: "#FFFFFF", fg: "#141414" },
   dark: { bg: "#1E293B", fg: "#FFFFFF" },
 } as const;

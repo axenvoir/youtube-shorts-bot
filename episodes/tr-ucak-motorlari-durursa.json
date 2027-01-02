@@ -1,0 +1,28 @@
+{
+  "title": "Uçağın İki Motoru da Durursa Ne Olur?",
+  "topic": "Uçağın iki motoru da havada durursa ne olur?",
+  "description": "Bir yolcu uçağının tüm motorları havada durduğunda taş gibi düşmez. Kanatların fiziği uçağı kilometrelerce süzebilir.",
+  "hashtags": [
+    "#shorts",
+    "#havacılık",
+    "#mühendislik",
+    "#bilim",
+    "#ilginçbilgiler"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Cutaway engineering visualization of a modern commercial airplane gliding smoothly through clouds with blue airflow streamlines over wings",
+  "sources": [
+    "FAA Aviation Handbook",
+    "NASA Aeronautics"
+  ],
+  "lines": [
+    "Uçağın iki motoru birden durursa taş gibi aşağı düşmez.",
+    "Modern yolcu uçakları aslında dev birer planör gibi tasarlanır.",
+    "On kilometre yükseklikteki bir uçak motorsuz yüz elli kilometre süzülebilir.",
+    "Bu da pilotlara en yakın havalimanını seçmek için yirmi dakika kazandırır.",
+    "Peki elektrik ve hidrolik sistemler motor olmadan nasıl çalışır?",
+    "Uçağın karnından küçük bir rüzgar türbini otomatik olarak dışarı açılır.",
+    "Hava akımı bu pervaneyi döndürerek kokpite ve kanatlara güç verir.",
+    "Yani motorlar sussa bile fizik uçağı havada tutmaya devam eder."
+  ]
+}

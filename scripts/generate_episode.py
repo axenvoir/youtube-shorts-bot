@@ -1,338 +1,196 @@
 #!/usr/bin/env python3
-"""Automatic Turkish YouTube Shorts episode generator for axenvoir/youtube-shorts-bot.
-
-Generates Problem -> Solution -> New Problem -> Solution Turkish 2D science Shorts
-strictly across 3 pillars: (1) Uzay & Fizik, (2) Hayvanlar & Doğa, (3) Mühendislik & Teknoloji.
-"""
+"""Write new Turkish Shorts episodes with an LLM, fact-check them and add them to the queue."""
 from __future__ import annotations
 
 import argparse
-import http.client
 import json
-import os
 import re
-import shutil
-import subprocess
 import sys
-from pathlib import Path
+from collections import Counter
+from difflib import SequenceMatcher
 
-ROOT = Path(__file__).resolve().parent.parent
-QUEUE_FILE = ROOT / "TOPICS_QUEUE.json"
-LOG_FILE = ROOT / "TOPIC_LOG.md"
-EPISODES_DIR = ROOT / "episodes"
+from common import (
+    EPISODES_DIR, LOG_FILE, QUEUE_FILE, env, gemini_text, normalize, post_json, read_json, strip_code_fence, write_json,
+)
 
-GEMINI_MODELS = [
-    "gemini-3-flash-preview",
-    "gemini-3.5-flash-lite",
-    "gemini-3.6-flash",
-    "gemini-2.5-flash-lite",
-]
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile").strip()
-USER_AGENT = "youtube-shorts-bot/studio-2d"
+MAX_ATTEMPTS = 4
+THEMES = {"space": "Uzay & Fizik", "animals": "Hayvanlar & Doğa", "engineering": "Mühendislik & Teknoloji"}
 
-SYSTEM_PROMPT = """Sen Türkiye'nin en yüksek izlenme ve elde tutma oranına sahip 2D animasyon bilim/mühendislik YouTube Shorts kanalının baş senaristisin.
-Kanal SADECE 3 ana kategoride dönüşümlü içerik üretir: (1) Uzay & Fizik, (2) Hayvanlar & Doğa, (3) Mühendislik & Teknoloji. ASLA insan vücudu, organ, hastalık veya sağlık konusu üretme.
+# Rotated so that episodes differ in structure, not only in topic.
+STORY_FORMATS = (
+    "SORUN ZİNCİRİ: bir sorun -> akıllı çözüm -> çözümün doğurduğu yeni sorun -> kesin çözüm.",
+    "EFSANE AVCISI: herkesin inandığı yanlışla başla, neden mantıklı göründüğünü söyle, kanıtla çürüt, gerçeği göster.",
+    "SANİYE SANİYE: tek bir olayı zaman damgalarıyla (ilk saniye, onuncu saniye, bir saat sonra) adım adım anlat.",
+    "ÖLÇEK YOLCULUĞU: tanıdık bir nesneden başla, her satırda ölçeği büyüt veya küçült, şaşırtıcı bir uçta bitir.",
+    "DEDEKTİF: çözülmesi gereken tuhaf bir gözlemle başla, iki yanlış ipucunu ele, gerçek nedeni sona sakla.",
+    "GERÇEK OLAY: yaşanmış, belgelenmiş tek bir olayı (yer ve yıl vererek) anlat ve arkasındaki bilimi açıkla.",
+    "DÜELLO: iki canlıyı, makineyi veya gezegeni aynı görevde karşılaştır; kazananı ve nedenini en sonda açıkla.",
+)
 
-HİKÂYE YAPISI (ZORUNLU — SORUN -> ÇÖZÜM -> YENİ SORUN -> ÇÖZÜM ZİNCİRİ):
-Düz ansiklopedi bilgisi yazma! İzleyiciyi 8 satır boyunca merakla kilitleyen bir gerilim-çözüm zinciri kur:
-- Satır 0 (Kanca / Kurulum): Somut, görsel bir sahneyle başla (örn: "Sekiz civciv, bir kutu; yuva hazır sanırsın." veya "Dev bir baraj kurmak kolay görünür."). ASLA "Merhaba", "Biliyor muydunuz" deme.
-- Satır 1 (1. Sorun): İlk beklenmedik kriz patlar ("Ama ilk gece...").
-- Satır 2 (1. Çözüm): Akıllı, görsel olarak çizilebilir mühendislik/doğa çözümü devreye girer.
-- Satır 3 (2. Sorun / Kırılma): Bu çözüm yeni ve daha şaşırtıcı bir sorun doğurur ("Fakat bu sefer...").
-- Satır 4 (2. Çözüm): İkinci somut mekanizma veya uyum devreye girer (somut metrik sayı ver: °C, km/s, cm, bar).
-- Satır 5 (3. Sorun veya Zirve): En kritik test/uç nokta yaşanır.
-- Satır 6 (Nihai Çözüm): Kesin çözüm sistemi tamamlar.
-- Satır 7 (Kapanış / Döngü): Güçlü, tatmin edici 1 cümlelik sonuç.
+SYSTEM_PROMPT = """Sen Türkçe bir 2D animasyon bilim Shorts kanalının baş senaristisin. İnsan vücudu, hastalık ve sağlık konuları yasak.
 
-SADECE tek bir geçerli JSON nesnesi döndür (markdown kod bloğu veya açıklama ekleme):
+YAZIM:
+- İlk cümle en çarpıcı iddia veya görüntüdür. Selamlama, "Biliyor muydunuz" ve giriş cümlesi yok.
+- Her cümle yeni bir bilgi verir ve bir sonrakini merak ettirir; hepsi çizilebilir, somut sahnelerdir.
+- Son cümle tatmin edici bir sonuçtur ve mümkünse ilk cümleye bağlanır. "Yani..." kalıbıyla başlama.
+- Sıradan bilgi tekrarı değil, izleyicinin başka yerde duymadığı bir açı veya karşılaştırma bul.
+
+DOĞRULUK:
+- Yalnızca emin olduğun, yaygın kabul gören bilgileri yaz. Emin olmadığın sayıyı yazma.
+- Tartışmalı konularda "büyük ihtimalle", "bir teoriye göre" de. "En", "asla", "tamamen" gibi sözleri ancak kesinse kullan.
+- "sources" konuyu gerçekten kapsayan kurum veya yayın adlarıdır; URL, makale adı veya DOI uydurma.
+
+Yalnızca şu JSON'u döndür:
 {
-  "slug": "tr-kebab-case-ascii-slug",
+  "slug": "tr-kisa-ascii-slug",
   "topic": "Kısa konu başlığı",
-  "title": "25-60 karakter arası merak uyandıran Türkçe başlık",
-  "description": "2 kısa sürükleyici Türkçe paragraf (toplam 350 karakter altı).",
-  "hashtags": "#shorts #bilim #mühendislik #animasyon #merak",
-  "visual_theme": "space | animals | engineering",
-  "visual_hint": "Short English 2D cel-shaded visual description",
-  "sources": ["Güvenilir kaynak 1", "Güvenilir kaynak 2"],
-  "lines": [
-    { "text": "Konuşulan Türkçe cümle...", "caps": "Kısa *kanca | iki *kelime" }
-  ],
-  "shots_js": "// full ES module code for src/shots.js"
+  "title": "25-60 karakter, merak uyandıran ama videonun gerçekten yanıtladığı Türkçe başlık",
+  "description": "2 kısa Türkçe cümle; kancayı farklı kelimelerle anlatır (en çok 350 karakter)",
+  "hashtags": ["#shorts", "#bilim", "konuya özel 2-3 etiket"],
+  "theme": "space | animals | engineering",
+  "visual_hint": "One English sentence describing the 2D hero illustration",
+  "sources": ["Kaynak 1", "Kaynak 2"],
+  "lines": ["Seslendirilecek cümle", "..."]
 }
+"lines" 6-10 cümle, toplam 65-105 kelime. Sayıları yazıyla yaz ("yüz elli derece")."""
 
-KESİN KURALLAR:
-1. "lines" içinde TAM OLARAK 8 nesne olsun; toplam kelime sayısı 65-105 kelime arası (~34-40 saniye).
-2. Her "caps" dizesinde `|` ile ayrılmış 1-3 kelimelik parçalar ve vurgulu kelimenin başında `*` olsun.
-3. "slug" sadece küçük ASCII harf, rakam ve tire içersin (`tr-` ile başlasın, 5-34 karakter).
-4. shots_js geçerli ES modülü olsun (`export function buildShots()` içersin).
-"""
+FACT_CHECK_PROMPT = """Sen titiz bir bilim editörüsün. Aşağıdaki Shorts metnindeki her iddiayı ve sayıyı tek tek denetle.
+Yalnızca yanlış, yanıltıcı, kanıtsız veya aşırı abartılı olanları bildir; üslup yorumu yapma.
+Yalnızca JSON döndür: {{"errors": ["Cümle 3: ... yanlış, doğrusu ..."]}} (hata yoksa boş liste).
 
-
-def load_existing_topics_and_slugs() -> tuple[set[str], set[str]]:
-    slugs: set[str] = set()
-    topics: set[str] = set()
-    if QUEUE_FILE.exists():
-        data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
-        for item in data.get("queue", []):
-            if item.get("slug"):
-                slugs.add(item["slug"].strip().lower())
-            if item.get("topic"):
-                topics.add(item["topic"].strip().lower())
-    if EPISODES_DIR.is_dir():
-        for child in EPISODES_DIR.iterdir():
-            if child.is_dir():
-                slugs.add(child.name.strip().lower())
-    if LOG_FILE.exists():
-        for line in LOG_FILE.read_text(encoding="utf-8").splitlines():
-            if line.startswith("|"):
-                parts = [p.strip().lower() for p in line.split("|")]
-                if len(parts) >= 3 and parts[2] and parts[2] not in ("konu", "---"):
-                    topics.add(parts[2])
-    return slugs, topics
+{episode}"""
 
 
-def build_user_prompt(existing_slugs: set[str], existing_topics: set[str]) -> str:
-    slug_list = ", ".join(sorted(existing_slugs)) or "(yok)"
-    topic_list = "\n".join(f"- {t}" for t in sorted(existing_topics)) or "- (yok)"
-    return (
-        "SADECE 3 ana kategoriden (Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji — insan vücudu/sağlık KESİNLİKLE YASAK) "
-        "Sorun -> Çözüm -> Yeni Sorun -> Çözüm zinciriyle YEPYENİ bir Türkçe 2D animasyon Shorts bölümü üret.\n\n"
-        f"Mevcut slug'ları tekrar etme:\n{slug_list}\n\n"
-        f"Mevcut konuları tekrar etme:\n{topic_list}\n\n"
-        "Sadece ham JSON döndür."
-    )
+def known_topics() -> tuple[set[str], list[str]]:
+    slugs = {path.stem for path in EPISODES_DIR.glob("*.json")}
+    topics = [item["topic"] for item in read_json(QUEUE_FILE)["queue"]]
+    for line in LOG_FILE.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.split("|")]
+        if len(cells) > 3 and cells[1][:2] == "20":
+            topics.append(cells[2])
+    return slugs, sorted(set(topics))
 
 
-def call_gemini(user_prompt: str, api_key: str) -> str:
-    payload = json.dumps(
-        {
-            "systemInstruction": {"parts": [{"text": SYSTEM_PROMPT}]},
-            "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-            "generationConfig": {
-                "temperature": 0.85,
-                "responseMimeType": "application/json",
+def ask_llm(prompt: str, system: str = "", temperature: float = 0.85) -> dict:
+    """Gemini first, Groq as the free backup."""
+    try:
+        text = gemini_text([{"text": prompt}], system=system, temperature=temperature, as_json=True)
+    except RuntimeError as exc:
+        if not env("GROQ_API_KEY"):
+            raise
+        print(f"[generate] {exc}; trying Groq", flush=True)
+        body = post_json(
+            "https://api.groq.com/openai/v1/chat/completions",
+            {
+                "model": env("GROQ_MODEL", "llama-3.3-70b-versatile"),
+                "temperature": temperature,
+                "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": system or "Return JSON."}, {"role": "user", "content": prompt}],
             },
-        }
-    ).encode("utf-8")
-    last_err = ""
-    for model in GEMINI_MODELS:
-        try:
-            conn = http.client.HTTPSConnection("generativelanguage.googleapis.com", timeout=90)
-            path = f"/v1beta/models/{model}:generateContent?key={api_key.strip()}"
-            conn.request(
-                "POST",
-                path,
-                body=payload,
-                headers={"Content-Type": "application/json", "User-Agent": USER_AGENT},
-            )
-            resp = conn.getresponse()
-            body = resp.read().decode("utf-8", errors="replace")
-            conn.close()
-            if resp.status != 200:
-                last_err = f"{model} HTTP {resp.status}"
-                continue
-            res = json.loads(body)
-            parts = res["candidates"][0]["content"]["parts"]
-            return "".join(p.get("text", "") for p in parts)
-        except Exception as exc:
-            last_err = f"{model}: {exc}"
-    raise RuntimeError(f"All Gemini models failed: {last_err}")
+            {"Authorization": f"Bearer {env('GROQ_API_KEY')}"},
+        )
+        text = json.loads(body)["choices"][0]["message"]["content"]
+    answer = json.loads(strip_code_fence(text))
+    if not isinstance(answer, dict):
+        raise ValueError("expected a JSON object")
+    return answer
 
 
-def call_groq(user_prompt: str, api_key: str) -> str:
-    payload = json.dumps(
-        {
-            "model": GROQ_MODEL,
-            "temperature": 0.85,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": user_prompt},
-            ],
-        }
-    ).encode("utf-8")
-    conn = http.client.HTTPSConnection("api.groq.com", timeout=90)
-    conn.request(
-        "POST",
-        "/openai/v1/chat/completions",
-        body=payload,
-        headers={
-            "Authorization": f"Bearer {api_key.strip()}",
-            "Content-Type": "application/json",
-            "User-Agent": USER_AGENT,
-        },
-    )
-    resp = conn.getresponse()
-    body = resp.read().decode("utf-8", errors="replace")
-    conn.close()
-    if resp.status != 200:
-        raise RuntimeError(f"Groq HTTP {resp.status}: {body[:300]}")
-    return json.loads(body)["choices"][0]["message"]["content"]
-
-
-def call_any_provider(user_prompt: str) -> tuple[str, str]:
-    providers = []
-    gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if gemini_key:
-        providers.append(("gemini", lambda: call_gemini(user_prompt, gemini_key)))
-    groq_key = os.environ.get("GROQ_API_KEY", "").strip()
-    if groq_key:
-        providers.append((f"groq:{GROQ_MODEL}", lambda: call_groq(user_prompt, groq_key)))
-    if not providers:
-        raise RuntimeError("No LLM API key configured.")
+def validate(episode: dict) -> list[str]:
+    """Check the shape of an episode file."""
     errors = []
-    for name, fn in providers:
-        try:
-            print(f"[generate_episode] Requesting Problem->Solution episode from {name}...", flush=True)
-            return name, fn()
-        except Exception as exc:
-            errors.append(f"{name}: {exc}")
-    raise RuntimeError("All LLM providers failed: " + " | ".join(errors))
+    for key in ("title", "topic", "description", "visual_hint"):
+        if not isinstance(episode.get(key), str) or not episode[key].strip():
+            errors.append(f"{key}: missing")
+    for key in ("hashtags", "sources", "lines"):
+        value = episode.get(key)
+        if not isinstance(value, list) or not value or not all(isinstance(v, str) and v.strip() for v in value):
+            errors.append(f"{key}: must be a non-empty list of strings")
+    if episode.get("theme") not in THEMES:
+        errors.append(f"theme: must be one of {', '.join(THEMES)}")
+    if errors:
+        return errors
+    if not 18 <= len(episode["title"]) <= 68:
+        errors.append(f"title: {len(episode['title'])} characters, expected 25-60")
+    if not 6 <= len(episode["lines"]) <= 10:
+        errors.append(f"lines: {len(episode['lines'])} sentences, expected 6-10")
+    word_count = sum(len(line.split()) for line in episode["lines"])
+    if not 55 <= word_count <= 120:
+        errors.append(f"lines: {word_count} words, expected 65-105")
+    return errors
 
 
-def strip_code_fences(raw: str) -> str:
-    text = raw.strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```[a-zA-Z0-9_-]*\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    return text.strip()
+def duplicate_errors(slug: str, topic: str, slugs: set[str], topics: list[str]) -> list[str]:
+    errors = []
+    if not re.fullmatch(r"tr(-[a-z0-9]+){1,7}", slug):
+        errors.append(f"slug: invalid ({slug!r})")
+    if slug in slugs:
+        errors.append(f"slug: already used ({slug})")
+    for known in topics:
+        if SequenceMatcher(None, normalize(topic), normalize(known)).ratio() > 0.8:
+            errors.append(f"topic: too similar to {known!r}")
+            break
+    return errors
 
 
-def validate_episode(ep: dict, existing_slugs: set[str], existing_topics: set[str]) -> list[str]:
-    errs: list[str] = []
-    for key in ("slug", "topic", "title", "description", "hashtags", "sources", "lines", "shots_js"):
-        if key not in ep or not ep[key]:
-            errs.append(f"Missing or empty field: {key}")
-    if errs:
-        return errs
-    slug = str(ep["slug"]).strip().lower()
-    if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+){1,6}", slug):
-        errs.append(f"Invalid slug format: {slug!r}")
-    if slug in existing_slugs:
-        errs.append(f"Duplicate slug: {slug}")
-    topic = str(ep["topic"]).strip()
-    if topic.lower() in existing_topics:
-        errs.append(f"Duplicate topic: {topic}")
-    title = str(ep["title"]).strip()
-    if not (18 <= len(title) <= 68):
-        errs.append(f"Title length out of range ({len(title)}): {title!r}")
-    lines = ep["lines"]
-    if not isinstance(lines, list) or not (6 <= len(lines) <= 10):
-        errs.append(f"Expected 6-10 lines, got {len(lines) if isinstance(lines, list) else 0}")
-    else:
-        total_words = 0
-        for idx, line in enumerate(lines):
-            if not isinstance(line, dict) or not line.get("text") or not line.get("caps"):
-                errs.append(f"Line {idx} missing text or caps")
-                continue
-            total_words += len(str(line["text"]).split())
-            if "*" not in str(line["caps"]):
-                errs.append(f"Line {idx} caps missing * highlight")
-        if not (50 <= total_words <= 135):
-            errs.append(f"Word count out of range: {total_words}")
-    shots_js = str(ep["shots_js"])
-    if "export function buildShots()" not in shots_js:
-        errs.append("shots_js missing export function buildShots()")
-    node_bin = shutil.which("node")
-    if node_bin:
-        res = subprocess.run([node_bin, "--input-type=module", "--check"], input=shots_js, text=True, capture_output=True)
-        if res.returncode != 0:
-            errs.append(f"shots_js Node syntax error: {res.stderr.strip()[:300]}")
-    return errs
-
-
-def save_episode(ep: dict) -> Path:
-    slug = str(ep["slug"]).strip().lower()
-    ep_dir = EPISODES_DIR / slug
-    ep_dir.mkdir(parents=True, exist_ok=True)
-    sources = [str(s).strip() for s in ep["sources"] if str(s).strip()]
-    hashtags = str(ep["hashtags"]).strip()
-    if "#shorts" not in hashtags.lower():
-        hashtags = "#shorts " + hashtags
-    metadata_txt = (
-        f"Title:\n{ep['title'].strip()}\n\n"
-        f"Description:\n{ep['description'].strip()}\n\n"
-        f"Sources:\n" + "\n".join(f"- {s}" for s in sources) + "\n\n"
-        f"Hashtags:\n{hashtags}\n"
+def generate() -> dict:
+    slugs, topics = known_topics()
+    used = Counter(read_json(path)["theme"] for path in EPISODES_DIR.glob("*.json"))
+    theme = min(THEMES, key=lambda t: used[t])
+    story_format = STORY_FORMATS[len(slugs) % len(STORY_FORMATS)]
+    brief = (
+        f'Yeni bir bölüm yaz.\nKategori: {THEMES[theme]} (theme: "{theme}")\nAnlatı biçimi: {story_format}\n\n'
+        "Bu konuları ve benzerlerini tekrar etme:\n" + "\n".join(f"- {t}" for t in topics)
     )
-    (ep_dir / "metadata.txt").write_text(metadata_txt, encoding="utf-8")
-    script_json = {
-        "title": ep["title"].strip(),
-        "lang": "tr",
-        "voice": "tr-TR-AhmetNeural",
-        "speed": 1.08,
-        "lead": 0.20,
-        "outro": 0.65,
-        "gap": 0.12,
-        "music": "bed",
-        "visual_theme": str(ep.get("visual_theme", "engineering")).strip().lower(),
-        "visual_hint": str(ep.get("visual_hint", ep["title"])).strip(),
-        "sources": sources,
-        "lines": [{"text": str(l["text"]).strip(), "caps": str(l["caps"]).strip()} for l in ep["lines"]],
-    }
-    (ep_dir / "script.json").write_text(json.dumps(script_json, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (ep_dir / "shots.js").write_text(str(ep["shots_js"]).strip() + "\n", encoding="utf-8")
-    queue_data = json.loads(QUEUE_FILE.read_text(encoding="utf-8")) if QUEUE_FILE.exists() else {"queue": []}
-    queue_data.setdefault("queue", []).append({
-        "slug": slug,
-        "topic": ep["topic"].strip(),
-        "title": ep["title"].strip(),
-        "status": "queued",
-    })
-    QUEUE_FILE.write_text(json.dumps(queue_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return ep_dir
-
-
-def generate_one(existing_slugs: set[str], existing_topics: set[str], dry_run: bool = False) -> dict:
-    last_errors: list[str] = []
-    for attempt in range(1, 4):
-        prompt = build_user_prompt(existing_slugs, existing_topics)
-        if last_errors:
-            prompt += "\n\nÖnceki denemedeki hataları düzelt:\n- " + "\n- ".join(last_errors)
-        provider, raw = call_any_provider(prompt)
+    errors: list[str] = []
+    draft: dict = {}
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        prompt = brief
+        if errors:
+            prompt += f"\n\nÖnceki taslak:\n{json.dumps(draft, ensure_ascii=False)}\n\nDüzeltilecek hatalar:\n- " + "\n- ".join(errors)
         try:
-            ep = json.loads(strip_code_fences(raw))
-        except json.JSONDecodeError as exc:
-            last_errors = [f"Invalid JSON from {provider}: {exc}"]
-            continue
-        errs = validate_episode(ep, existing_slugs, existing_topics)
-        if errs:
-            last_errors = errs
-            continue
-        slug = ep["slug"].strip().lower()
-        existing_slugs.add(slug)
-        existing_topics.add(ep["topic"].strip().lower())
-        if not dry_run:
-            ep_dir = save_episode(ep)
-            print(f"[generate_episode] Saved {slug} -> {ep_dir} (via {provider})", flush=True)
-        return ep
-    raise RuntimeError(f"Failed to generate valid Turkish episode after 3 attempts: {last_errors}")
+            draft = ask_llm(prompt, SYSTEM_PROMPT)
+            slug = str(draft.pop("slug", "")).strip()
+            errors = validate(draft) or duplicate_errors(slug, draft["topic"], slugs, topics)
+            if not errors:
+                check = FACT_CHECK_PROMPT.format(episode=json.dumps(draft, ensure_ascii=False))
+                errors = [str(e) for e in ask_llm(check, temperature=0.1).get("errors", [])]
+        except (ValueError, AttributeError) as exc:
+            errors = [f"Invalid JSON: {exc}"]
+        if not errors:
+            return {"slug": slug, **draft}
+        print(f"[generate] Attempt {attempt}/{MAX_ATTEMPTS} rejected: {errors}", flush=True)
+    raise RuntimeError("No valid episode: " + "; ".join(errors))
 
 
-def count_queued() -> int:
-    if not QUEUE_FILE.exists():
-        return 0
-    data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
-    return sum(1 for item in data.get("queue", []) if item.get("status") == "queued")
+def save(episode: dict) -> None:
+    slug = episode["slug"]
+    write_json(EPISODES_DIR / f"{slug}.json", {k: v for k, v in episode.items() if k != "slug"})
+    data = read_json(QUEUE_FILE)
+    data["queue"].append({"slug": slug, "topic": episode["topic"], "title": episode["title"], "status": "queued"})
+    write_json(QUEUE_FILE, data)
+    print(f"[generate] Queued {slug}: {episode['title']}", flush=True)
+
+
+def refill_queue(minimum: int, max_new: int = 2) -> None:
+    """Top up the queue. Failure is only logged: the remaining episodes can still be published."""
+    queued = sum(item["status"] == "queued" for item in read_json(QUEUE_FILE)["queue"])
+    for _ in range(min(max_new, minimum - queued)):
+        try:
+            save(generate())
+        except Exception as exc:
+            print(f"[generate] Refill failed: {exc}", file=sys.stderr, flush=True)
+            return
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Auto-generate Turkish 2D YouTube Shorts episodes")
-    parser.add_argument("--count", type=int, default=0)
-    parser.add_argument("--ensure-min", type=int, default=0)
-    parser.add_argument("--max-new", type=int, default=2)
-    parser.add_argument("--dry-run", action="store_true")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--count", type=int, default=1)
+    parser.add_argument("--dry-run", action="store_true", help="print the episode instead of saving it")
     args = parser.parse_args()
-    to_generate = args.count
-    if args.ensure_min > 0:
-        queued = count_queued()
-        needed = max(0, args.ensure_min - queued)
-        to_generate = min(needed, max(1, args.max_new)) if needed > 0 else 0
-    if to_generate <= 0:
-        return 0
-    existing_slugs, existing_topics = load_existing_topics_and_slugs()
-    for _ in range(to_generate):
-        generate_one(existing_slugs, existing_topics, dry_run=args.dry_run)
+    for _ in range(args.count):
+        episode = generate()
+        print(json.dumps(episode, indent=2, ensure_ascii=False)) if args.dry_run else save(episode)
     return 0
 
 

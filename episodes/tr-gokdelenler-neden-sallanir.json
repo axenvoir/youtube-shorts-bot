@@ -1,0 +1,28 @@
+{
+  "title": "Dev Gökdelenler Rüzgarda Neden Sallanır?",
+  "topic": "Dev gökdelenler rüzgarda neden bilerek sallanacak şekilde yapılır?",
+  "description": "Burj Khalifa'nın tepesi fırtınada neredeyse 2 metre sağa sola sallanır. Eğer hiç esnemeseydi ne olurdu?",
+  "hashtags": [
+    "#shorts",
+    "#mühendislik",
+    "#mimari",
+    "#bilim",
+    "#ilginçbilgiler"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Architectural cutaway of a tall skyscraper swaying gently in wind with a massive golden tuned mass damper pendulum sphere inside",
+  "sources": [
+    "ASCE Structural Engineering",
+    "Taipei 101 Engineering"
+  ],
+  "lines": [
+    "Dünyanın en yüksek gökdelenleri rüzgarda neredeyse iki metre sallanır.",
+    "İlk duyduğunda korkutucu gelir ama hiç sallanmasaydı bina kırılırdı.",
+    "Mühendisler dev kuleleri sert bir kaya gibi değil, esnek bir ağaç gibi tasarlar.",
+    "Peki üst kattaki insanlar bu sallantıdan neden baş dönmesi yaşamıyor?",
+    "Çünkü pek çok gökdelenin tepesinde yüzlerce tonluk dev bir çelik küre asılıdır.",
+    "Rüzgar binayı sağa ittiğinde bu dev sarkaç otomatik olarak sola kayar.",
+    "Taipei yüz birdeki altı yüz altmış tonluk küre sarsıntıyı yüzde kırk azaltır.",
+    "Yani gökdelenlerin ayakta kalma sırrı sertlik değil, kontrollü esnekliktir."
+  ]
+}

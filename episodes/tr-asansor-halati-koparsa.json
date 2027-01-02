@@ -1,0 +1,28 @@
+{
+  "title": "Asansörün Halatı Koparsa Ne Olur?",
+  "topic": "Asansörün halatı koparsa ne olur?",
+  "description": "Filmlerdeki gibi halatı kopan bir asansör serbest düşüşe geçer mi? Modern asansörlerde seni koruyan gizli mekanik fren sistemi.",
+  "hashtags": [
+    "#shorts",
+    "#mühendislik",
+    "#bilim",
+    "#asansör",
+    "#ilginçbilgiler"
+  ],
+  "theme": "engineering",
+  "visual_hint": "Technical cutaway of a modern elevator shaft showing multiple thick steel cables and mechanical safety brakes gripping steel rails",
+  "sources": [
+    "ASME Safety Code for Elevators",
+    "MIT Engineering"
+  ],
+  "lines": [
+    "Filmlerdeki gibi bir asansörün halatı kopunca kabin aşağı çakılmaz.",
+    "Öncelikle modern asansörler tek değil, sekiz kadar çelik halatla taşınır.",
+    "Üstelik bu halatlardan tek biri bile dolu kabini rahatça taşıyabilir.",
+    "Diyelim ki hepsi birden koptu, yine de serbest düşüş yaşanmaz.",
+    "Çünkü kabin normalden hızlı indiğinde mekanik hız regülatörü devreye girer.",
+    "Bu parça elektrik kesik olsa bile raylara çelik kıskaçları kilitler.",
+    "Kuyunun en dibinde de darbeyi emen dev hidrolik tamponlar vardır.",
+    "Yani asansörler, sanılanın aksine dünyanın en güvenli ulaşım araçlarından biridir."
+  ]
+}

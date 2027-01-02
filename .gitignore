@@ -1,6 +1,9 @@
 __pycache__/
 *.py[cod]
-*.venv/
+.venv/
 venv/
-renders/
+node_modules/
+build/
+client_secret*.json
+.env
 .DS_Store
