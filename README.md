@@ -20,6 +20,19 @@ Bir bölüm üretilemezse aynı çalışmada sıradaki denenir.
 
 Video her zaman gizli yüklenir. Günlük çalışmanın **Summary** sayfasında Studio bağlantısı, otomatik incelemenin gideremediği kusurlar, kontrol listesi ve metin bulunur. Videoyu izle; iyiyse Studio'da görünürlüğü **Herkese açık** yap, değilse sil. Reddedilen konu yeniden üretilmez.
 
+## Haftalık rapor
+
+`weekly-report.yml` her pazartesi 09:23'te çalışır. Sonuç çalışmanın **Summary** sayfasındadır: gelir hedefine ilerleme, video ve konu sonuçları, onay bekleyen videolar. Depo herkese açık olduğu için bu sayfayı başkaları da görebilir.
+
+### YouTube iznini yenileme
+
+Rapor, yüklemeden daha geniş (yalnızca okuma) izin ister. Bir kez, kendi bilgisayarında:
+
+1. [Google Cloud Console](https://console.cloud.google.com/)'da botun projesini seç ve **YouTube Analytics API**'yi etkinleştir.
+2. **Google Auth Platform → Audience** bölümünde durum *Testing* ise **Publish app** ile *In production* yap. *Testing* durumunda izinlerin süresi 7 günde dolar.
+3. Depoyu indir, klasöründe çalıştır: `pip install google-auth-oauthlib` ve `python scripts/get_youtube_token.py client_secret.json`. `client_secret.json`, aynı projenin **Clients** sayfasındaki Desktop istemcisinin dosyasıdır; elinde yoksa orada yeni bir *client secret* oluşturup indir. Tarayıcıda kanalın hesabını seç ve **tüm** izinleri işaretle.
+4. Yazdırılan üç `YOUTUBE_...` değerini depodaki aynı adlı secret'ların yerine kaydet. Değerleri kimseyle paylaşma.
+
 ## Dosyalar
 
 | Yol | İçerik |

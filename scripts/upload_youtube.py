@@ -3,10 +3,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from common import env
+from youtube_auth import service
 
-TOKEN_URI = "https://oauth2.googleapis.com/token"
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CATEGORY_EDUCATION = "27"
 
 
@@ -29,26 +27,11 @@ def build_snippet(episode: dict) -> dict:
     }
 
 
-def _service():
-    from google.oauth2.credentials import Credentials
-    from googleapiclient.discovery import build
-
-    names = ("YOUTUBE_CLIENT_ID", "YOUTUBE_CLIENT_SECRET", "YOUTUBE_REFRESH_TOKEN")
-    if missing := [n for n in names if not env(n)]:
-        raise RuntimeError(f"Missing environment variables: {', '.join(missing)}")
-    client_id, client_secret, refresh_token = map(env, names)
-    credentials = Credentials(
-        token=None, refresh_token=refresh_token, token_uri=TOKEN_URI,
-        client_id=client_id, client_secret=client_secret, scopes=SCOPES,
-    )
-    return build("youtube", "v3", credentials=credentials, cache_discovery=False)
-
-
 def upload(video: Path, episode: dict) -> str:
     """Upload as private and return the video id."""
     from googleapiclient.http import MediaFileUpload
 
-    request = _service().videos().insert(
+    request = service("youtube", "v3").videos().insert(
         part="snippet,status",
         body={
             "snippet": build_snippet(episode),

@@ -2,7 +2,7 @@
 """One-time helper to obtain a YouTube OAuth2 refresh token locally.
 
 Usage:
-  1. In Google Cloud Console, enable "YouTube Data API v3".
+  1. In Google Cloud Console, enable "YouTube Data API v3" and "YouTube Analytics API".
   2. Create OAuth 2.0 Client ID (Desktop app) and download client_secret.json.
   3. Run: python3 scripts/get_youtube_token.py client_secret.json
   4. Save the printed values as GitHub Actions Secrets:
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from google_auth_oauthlib.flow import InstalledAppFlow
 
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+from youtube_auth import SCOPES
 
 
 def main() -> int:
