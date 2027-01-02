@@ -11,7 +11,7 @@ Konular: Uzay & Fizik, Hayvanlar & Doğa, Mühendislik & Teknoloji.
 2. **Ses** (`voice.py`) – ElevenLabs (anahtar varsa) → Gemini TTS → Edge TTS.
 3. **Zamanlama** (`words.py`) – Yerel Whisper her kelimenin saniyesini bulur.
 4. **Ses miksi** (`mix.py`) – Anlatım, bölüme göre değişen müzik ve efektler; −14 LUFS.
-5. **Görüntü** (`render_video.py`) – Gemini, `remotion/src/StudioKit.tsx` ile sahneyi kodlar. Kod derlenir, render edilir, boş veya donuk sahneler ölçülür, kareler Gemini'ye inceletilir. Sorun varsa düzeltilir (en fazla 5 deneme).
+5. **Görüntü** (`render_video.py`) – Gemini, `remotion/src/StudioKit.tsx` ile sahneyi kodlar. Kod derlenir, render edilir, boş sahneler ölçülür, kareler Gemini'ye inceletilir. Sorun varsa düzeltilir (en fazla 5 deneme).
 6. **Yükleme** (`upload_youtube.py`) – Kaynaklar ve etiketlerle yüklenir, `TOPIC_LOG.md` ve `TOPICS_QUEUE.json` güncellenir.
 
 Bir bölüm üretilemezse aynı çalışmada sıradaki denenir.

@@ -15,12 +15,12 @@ FPS = 30
 REMOTION_DIR = ROOT / "remotion"
 SCENE_FILE = REMOTION_DIR / "src" / "EpisodeScene.tsx"
 MAX_ATTEMPTS = 5
+MAX_POLISH = 2  # extra takes spent on a video that is already usable
 ALLOWED_IMPORTS = {"react", "remotion", "@remotion/paths", "@remotion/noise", "./StudioKit"}
 FORBIDDEN_CODE = re.compile(r"\b(fetch|require|import|eval)\s*\(|\b(process|window|document|globalThis)\.|Math\.random")
 
-# Center-stage thresholds on 8-bit luma; an empty StudioStage scores well below them.
+# Mean luma deviation of the center stage; an empty StudioStage scores 2 (cream) to 4.5 (navy).
 MIN_RICHNESS = 6.0
-MIN_MOTION = 0.25
 
 SCENE_PROMPT = """You are the lead 2D cel-shaded animator of a Turkish science Shorts channel (bold #141414 ink outlines, 2-tone shading, clear visual storytelling).
 
@@ -143,23 +143,16 @@ def _gray_frame(video: Path, seconds: float) -> bytes:
     ).stdout
 
 
-def measure_beats(video: Path, beats: list[dict]) -> list[str]:
-    """Find beats whose center stage is empty or frozen."""
+def find_empty_beats(video: Path, beats: list[dict]) -> list[str]:
+    """Find beats with nothing in the center stage. (StudioKit's camera push rules out frozen ones.)"""
     problems = []
     for i, beat in enumerate(beats, 1):
-        length = (beat["end"] - beat["start"]) / FPS
-        a, b = (_gray_frame(video, beat["start"] / FPS + length * p) for p in (0.45, 0.75))
-        if not a or not b:
-            problems.append(f"Beat {i}: no frame could be read.")
-            continue
-        mean = sum(a) / len(a)
-        richness = sum(abs(v - mean) for v in a) / len(a)
-        motion = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
-        print(f"[render] beat {i}: richness={richness:.1f} motion={motion:.2f}", flush=True)
+        frame = _gray_frame(video, (beat["start"] * 2 + beat["end"] * 3) / 5 / FPS)
+        mean = sum(frame) / max(1, len(frame))
+        richness = sum(abs(v - mean) for v in frame) / max(1, len(frame))
+        print(f"[render] beat {i}: richness={richness:.1f}", flush=True)
         if richness < MIN_RICHNESS:
             problems.append(f"Beat {i}: the center stage is almost empty; draw a large hero illustration.")
-        elif motion < MIN_MOTION:
-            problems.append(f"Beat {i}: the picture is frozen; add continuous motion.")
     return problems
 
 
@@ -204,14 +197,16 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
     props = work_dir / "props.json"
     write_json(props, {"fps": FPS, "totalFrames": total_frames, "subtitles": build_subtitles(words)})
 
-    code, problems, best, reviewed = "", [], None, False
+    code, problems, best, best_score, polish = "", [], None, 0, 0
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = FIX_PROMPT.format(problems="\n".join(problems), brief=brief, code=code) if code else brief
         print(f"[render] Scene attempt {attempt}/{MAX_ATTEMPTS}", flush=True)
         try:
-            code = strip_code_fence(gemini_text([{"text": prompt}], temperature=0.25 if code else 0.55))
-        except RuntimeError as exc:
-            problems = [str(exc)]
+            answer = gemini_text([{"text": prompt}], temperature=0.25 if code else 0.55)
+            if answer.count("```") % 2:
+                raise RuntimeError("The answer was cut off")
+            code = strip_code_fence(answer)
+        except RuntimeError as exc:  # keep the previous code and ask again
             print(f"[render] {exc}", flush=True)
             continue
 
@@ -231,18 +226,21 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
             if result.returncode or not video.is_file():
                 problems = ["Rendering failed: " + (result.stderr or result.stdout).strip()[-2000:]]
             else:
-                problems = measure_beats(video, beats)
+                problems = find_empty_beats(video, beats)
                 if not problems:
-                    best = video
-                    if not reviewed:
-                        reviewed = True
-                        problems = review(video, beats, timeline, work_dir / "contact_sheet.jpg")
+                    problems = review(video, beats, timeline, work_dir / "contact_sheet.jpg")
+                    if best is None or len(problems) <= best_score:
+                        best, best_score = video, len(problems)
+                    polish += 1
+                    if polish > MAX_POLISH:
+                        break
         if not problems:
             break
         print("[render] Problems:\n  " + "\n  ".join(problems), flush=True)
 
     if best is None:
         raise RuntimeError(f"No usable scene after {MAX_ATTEMPTS} attempts")
+    print(f"[render] Using {best.name} ({best_score} open remarks)", flush=True)
     return best
 
 

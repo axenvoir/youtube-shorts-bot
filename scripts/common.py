@@ -67,7 +67,7 @@ def gemini_text(parts: list[dict], *, system: str = "", temperature: float = 0.4
     """Ask Gemini for text, falling through the model list when one is unavailable."""
     if not env("GEMINI_API_KEY"):
         raise RuntimeError("GEMINI_API_KEY is not set")
-    config: dict = {"temperature": temperature, "maxOutputTokens": 32000}
+    config: dict = {"temperature": temperature, "maxOutputTokens": 60000}
     if as_json:
         config["responseMimeType"] = "application/json"
     payload: dict = {"contents": [{"role": "user", "parts": parts}], "generationConfig": config}

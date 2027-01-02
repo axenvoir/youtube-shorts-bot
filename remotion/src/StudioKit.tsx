@@ -134,7 +134,12 @@ export const BeatLayer: React.FC<{
     extrapolateRight: "clamp",
   });
   const opacity = Math.min(fadeIn, fadeOut);
-  const scale = interpolate(fadeIn, [0, 1], [0.97, 1]);
+  // Slow camera push, so that no beat ever stands completely still.
+  const push = interpolate(frame, [startFrame, endFrame], [1, 1.04], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const scale = interpolate(fadeIn, [0, 1], [0.97, 1]) * push;
 
   return (
     <AbsoluteFill

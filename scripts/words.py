@@ -1,8 +1,11 @@
 """Word and line timings: local Whisper hears the narration, the script supplies the spelling."""
 from __future__ import annotations
 
+import subprocess
 from difflib import SequenceMatcher
 from pathlib import Path
+
+import numpy as np
 
 from common import normalize
 from voice import LEAD_SECONDS, OUTRO_SECONDS
@@ -13,8 +16,13 @@ WHISPER_MODEL = "small"
 def transcribe(wav: Path) -> list[tuple[str, float, float]]:
     from faster_whisper import WhisperModel
 
+    # Decode with ffmpeg: faster-whisper's own file reader breaks with some PyAV versions.
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(wav), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"],
+        check=True, capture_output=True,
+    ).stdout
     model = WhisperModel(WHISPER_MODEL, device="cpu", compute_type="int8")
-    segments, _ = model.transcribe(str(wav), language="tr", word_timestamps=True)
+    segments, _ = model.transcribe(np.frombuffer(raw, dtype=np.float32), language="tr", word_timestamps=True)
     return [(w.word, w.start, w.end) for s in segments for w in s.words]
 
 
