@@ -1,5 +1,5 @@
 {
-  "title": "Mikrodalga Yemeği İçten Dışa mı Isıtır?",
+  "title": "Çorban Neden Kenarda Kaynar, Ortada Buz Gibi?",
   "topic": "Mikrodalga yemeği gerçekten içten dışa mı ısıtır?",
   "description": "Mikrodalganın yemeği içten dışa ısıttığı büyük bir efsanedir. Peki tabağın kenarı kaynarken ortası neden buz gibi kalır?",
   "hashtags": [
@@ -10,19 +10,18 @@
     "#ilginçbilgiler"
   ],
   "theme": "engineering",
-  "visual_hint": "Technical cutaway of a microwave oven emitting blue electromagnetic waves vibrating water molecules inside food",
+  "visual_hint": "Cutaway of a microwave oven with a soup bowl boiling at the rim and frozen blue in the middle",
   "sources": [
     "FDA Microwave Oven Radiation",
     "MIT Physics"
   ],
   "lines": [
-    "Mikrodalga yemeği içten dışa ısıtır bilgisi tamamen yanlıştır.",
-    "Cihaz, yemeğin içindeki su moleküllerini saniyede milyarlarca kez titreştirir.",
-    "Bu hızlı hareket sürtünme yaratır ve yemeği ısıtan şey tam budur.",
-    "Dalgalar yemeğin içine sadece birkaç santimetre derinliğe kadar girebilir.",
-    "Peki bazen yemeğin dışı yanarken ortası neden buz gibi kalır?",
-    "Çünkü fırının içinde dalgaların zayıf kaldığı soğuk noktalar oluşur.",
-    "Dönen cam tabla da yemeği sürekli bu sıcak bölgelerden geçirmek içindir.",
-    "Yemeği tabağın ortasına değil kenarına koyarsan çok daha eşit ısınır."
+    "Çorbanın kenarı kaynıyor, ortası buz gibi. Suçlu: mikrodalga.",
+    "Dalgalar yemeğin yalnızca birkaç santimetre içine girebilir.",
+    "Üstelik fırının içinde sıcak ve soğuk noktalar oluşur.",
+    "Tablayı çıkarıp peynir koy: bazı yerler erir, bazıları olduğu gibi kalır.",
+    "Döner tabla işte bu yüzden var.",
+    "Çözüm basit: yemeği halka gibi diz, yarısında karıştır.",
+    "Ortadaki buz dağı böyle erir."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Mavi Balinanın Sesi Neden 1.000 km Duyulur?",
+  "title": "Bu Ses Okyanusta 1.000 km Gidiyor!",
   "topic": "Mavi balinanın sesi neden 1.000 kilometre uzaktan duyulur?",
   "description": "Dünya'da yaşamış en büyük canlı olan mavi balinanın çağrısı bin kilometre öteden duyulabilir. Okyanus bu sesi nasıl taşıyor?",
   "hashtags": [
@@ -16,13 +16,12 @@
     "Smithsonian Ocean"
   ],
   "lines": [
-    "Mavi balina, gezegenin en gür sesli canlılarından biridir.",
-    "Çağrısı okyanusta bin kilometreden daha uzağa yayılabilir.",
-    "Bunun ilk sırrı sesin suda havadakinden dört kat daha hızlı ilerlemesidir.",
-    "İkinci sır ise balinanın çok düşük frekanslı bas sesler üretmesidir.",
-    "Hatta bu seslerin bir kısmı insan kulağının duyamayacağı kadar derindir.",
-    "Okyanusun belirli bir derinliğinde ses dalgalarını hapseden doğal bir kanal vardır.",
-    "Mavi balinalar bu kanal sayesinde kıtalar arası haberleşebilir.",
-    "Ancak modern yük gemilerinin gürültüsü bugün bu iletişimi ciddi şekilde bozuyor."
+    "Mavi balina seslenir, bin kilometre ötede başka bir balina duyabilir.",
+    "Sen yanında olsan belki duymazsın: ses o kadar derin.",
+    "Böyle alçak sesler suda çok yavaş söner.",
+    "Okyanusun derinlerinde sesi hapseden doğal bir koridor da var.",
+    "Ses bu koridorda kıvrıla kıvrıla yol alır.",
+    "Ama gemi motorları da aynı alçak tonlarda uğulduyor.",
+    "Deniz gürültülendikçe balinaların dünyası küçülüyor."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Karınca Gökdelenden Düşerse Neden Ölmez?",
+  "title": "Karınca Gökdelenden Düşse Neden Ölmez?",
   "topic": "Karınca gökdelenden düşerse neden ölmez?",
   "description": "Bir karıncayı 100 katlı bir binanın tepesinden bıraksan yere inip hiçbir şey olmamış gibi yürür. Fizik buna nasıl izin veriyor?",
   "hashtags": [
@@ -10,19 +10,18 @@
     "#bilim"
   ],
   "theme": "animals",
-  "visual_hint": "Macro a ant floating gently downward through air resistance streamlines beside a tall skyscraper",
+  "visual_hint": "A watermelon and a tiny ant falling side by side from a hundred-storey skyscraper",
   "sources": [
     "MIT Physics",
     "National Geographic"
   ],
   "lines": [
-    "Bir karıncayı yüz katlı gökdelenden atsan yere inip yürümeye devam eder.",
-    "Bunun sebebi karıncanın süper güçlü olması değil, tamamen hava direncidir.",
-    "İnsan düşerken saatte iki yüz kilometre hıza kadar çıkabilir.",
-    "Karınca ise o kadar hafiftir ki hava ona dev bir paraşüt gibi direnir.",
-    "Ne kadar yüksekten düşerse düşsün hızı saatte altı kilometreyi geçemez.",
-    "Yani yere çarptığı an, senin yavaşça yürürken bir şeye dokunman gibidir.",
-    "Üstelik hafif dış iskeleti bu minik darbeyi kolayca emer.",
-    "Fizik kuralları küçük canlılara yerçekimine karşı bedava bir kalkan verir."
+    "Yüz katlı binadan bir karpuz ve bir karınca düşüyor.",
+    "Karpuz hızlandıkça hızlanıyor ve yerde paramparça oluyor.",
+    "Karınca ise çok geçmeden hızlanmayı bırakıyor.",
+    "O kadar hafif ki hava onu minik bir paraşüt gibi tutuyor.",
+    "Hızı saatte yaklaşık altı kilometre, yürüyen bir insan kadar.",
+    "Yere konuyor, antenlerini düzeltiyor, yoluna gidiyor.",
+    "Yeterince küçüksen yükseklik seni korkutmaz."
   ]
 }

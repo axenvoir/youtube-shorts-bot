@@ -101,12 +101,13 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-      - name: Commit the queue, the log and new episodes
+      - name: Commit the queue, the log, new episodes and the preview
         if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add TOPIC_LOG.md TOPICS_QUEUE.json episodes/
+          mkdir -p previews
+          git add TOPIC_LOG.md TOPICS_QUEUE.json episodes/ previews/
           if ! git diff --cached --quiet; then
             git commit -m "chore: update queue and log [skip ci]"
             git pull --rebase --autostash

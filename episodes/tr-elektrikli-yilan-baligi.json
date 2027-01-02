@@ -10,19 +10,18 @@
     "#ilginçbilgiler"
   ],
   "theme": "animals",
-  "visual_hint": "Bioluminescent underwater an electric eel with blue lightning arcs radiating safely outward in dark river water",
+  "visual_hint": "An electric eel in dark river water, its tail glowing with lightning that spreads through the water around its prey",
   "sources": [
     "Vanderbilt University Catania Lab",
     "Smithsonian"
   ],
   "lines": [
-    "Elektrikli yılan balığı ev prizinin neredeyse dört katı voltaj üretebilir.",
-    "Gövdesinin yüzde sekseni binlerce küçük pil gibi çalışan özel hücrelerden oluşur.",
-    "Avını fark ettiğinde sekiz yüz voltluk akımı bir anda suya salar.",
-    "Peki bu dev elektrik akımı neden balığın kendisine zarar vermiyor?",
-    "İlk sır anatomi: hayati organlarının tamamı başının hemen arkasında toplanmıştır.",
-    "Elektrik üreten hücreler ise gövdenin arka kısmında kalır ve kalın yağla kaplıdır.",
-    "Ayrıca akımın büyük kısmı balığın içinden değil, etrafındaki sudan akar.",
-    "Yani doğa bu balığa hem güçlü bir silah hem de kusursuz bir zırh vermiştir."
+    "Sekiz yüz voltluk bir balık avına yaklaşıyor.",
+    "Tek boşaltmada avın kasları kilitleniyor.",
+    "Peki kendisi neden çarpılmıyor? Üç ipucu var.",
+    "Bir: hayati organları başının yakınında, elektrik üreten kuyruktan uzakta.",
+    "İki: akımın çoğu gövdesinden değil, çevredeki sudan geçiyor.",
+    "Üç: her atış saniyenin yaklaşık binde ikisi kadar sürüyor.",
+    "Bilim insanları tam cevabı hâlâ arıyor."
   ]
 }

@@ -18,10 +18,11 @@ from common import EPISODES_DIR, QUEUE_FILE, normalize, read_json, write_json
 
 
 class EpisodeFiles(unittest.TestCase):
-    def test_every_episode_is_valid(self):
-        for path in EPISODES_DIR.glob("*.json"):
-            with self.subTest(path.stem):
-                self.assertEqual(generate_episode.validate(read_json(path)), [])
+    def test_every_queued_episode_is_valid(self):
+        for item in read_json(QUEUE_FILE)["queue"]:
+            if item["status"] == "queued":
+                with self.subTest(item["slug"]):
+                    self.assertEqual(generate_episode.validate(read_json(EPISODES_DIR / f"{item['slug']}.json")), [])
 
     def test_queue_matches_episode_files(self):
         queue = read_json(QUEUE_FILE)["queue"]
@@ -98,7 +99,7 @@ class Approval(unittest.TestCase):
         words_ = [{"text": "a", "line": 0, "start": 0, "end": 1}]
         with tempfile.TemporaryDirectory() as tmp, mock.patch.multiple(
             render_video, gemini_text=mock.Mock(return_value="export const EpisodeScene"), _run_node=run_node,
-            SCENE_FILE=Path(tmp) / "s.tsx", find_empty_beats=mock.Mock(return_value=[]),
+            SCENE_FILE=Path(tmp) / "s.tsx", find_empty_beats=mock.Mock(return_value=[]), contact_sheet=mock.Mock(),
             review=mock.Mock(side_effect=reviews),
         ):
             video, remarks = render_video.render_scene(episode, words_, lines, 2, Path(tmp))
@@ -163,6 +164,16 @@ class Guards(unittest.TestCase):
         self.assertEqual(render_video.check_source(good), [])
         for bad in ('import fs from "fs";', "fetch('https://x')", "const x = Math.random();", "process.env.A"):
             self.assertTrue(render_video.check_source(good + bad), bad)
+
+    def test_text_stays_in_its_slots(self):
+        def problems(beat):
+            return render_video.check_source(f"export const EpisodeScene = () => <BeatLayer>{beat}</BeatLayer>")
+
+        pill = '<CalloutPill slot="{}" />'.format
+        self.assertEqual(problems("<svg></svg>" + pill("top") + pill("left") + pill("right") + "<StatusStamp />"), [])
+        for bad in ("<svg><text>A</text></svg>", "<svg>" + pill("top") + "</svg>", pill("top") + pill("top"),
+                    pill("top") + "<DialGauge />", pill("bottom") + pill("left")):
+            self.assertEqual(len(problems(bad)), 1, bad)
 
     def test_similar_topics_are_duplicates(self):
         known = ["Güneş aniden yok olursa ne olur?"]

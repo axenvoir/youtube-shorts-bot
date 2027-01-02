@@ -1,5 +1,5 @@
 {
-  "title": "Einstein Olmasa GPS Neden Hata Verirdi?",
+  "title": "Einstein Olmasa GPS Günde 11 km Şaşardı!",
   "topic": "Einstein olmasa telefonundaki GPS neden her gün hata verirdi?",
   "description": "Telefonundaki harita uygulaması her saniye Einstein'ın görelilik teorisini kullanıyor. Kullanmasa konumun günde 11 km şaşardı!",
   "hashtags": [
@@ -16,13 +16,12 @@
     "Physics Central"
   ],
   "lines": [
-    "Einstein'ın teorisi olmasa telefonundaki GPS iki dakikada işe yaramaz hâle gelirdi.",
-    "GPS uyduları yerden yirmi bin kilometre yukarıda dev bir hızla döner.",
-    "Einstein, yerçekimi azaldıkça zamanın daha hızlı aktığını kanıtlamıştı.",
-    "Bu yüzden uydulardaki atom saatleri yerdekilerden her gün biraz daha ileri gider.",
-    "Fark kulağa çok küçük gelir: günde sadece otuz sekiz mikrosaniye.",
-    "Ama ışık hızıyla konum hesaplandığı için bu minik fark dev bir hataya dönüşür.",
-    "Düzeltme yapılmasa haritadaki konumun her gün on bir kilometre kayardı.",
-    "Yani ne zaman yol tarifi açsan, cebinde doğrudan Einstein'ın fiziği çalışıyor."
+    "Einstein'ı hesaba katmasak GPS günde on bir kilometre şaşardı.",
+    "Çünkü uydudaki saat, yerdekinden farklı akıyor.",
+    "Hızı yüzünden günde yedi mikrosaniye geri kalıyor.",
+    "Yerçekimi orada zayıf olduğu için kırk beş mikrosaniye ileri gidiyor.",
+    "Net fark otuz sekiz mikrosaniye, göz kırpmaktan binlerce kat kısa.",
+    "Ama ışık o sürede on bir kilometre yol alır.",
+    "Mühendisler saatleri daha fırlatmadan buna göre ayarlıyor."
   ]
 }

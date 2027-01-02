@@ -37,6 +37,24 @@ const PALETTE = {
   dark: { bg: "#1E293B", fg: "#FFFFFF" },
 } as const;
 
+// Every on-screen text sits in one of these fixed places, clear of the artwork, subtitles and Shorts UI.
+const SLOTS = {
+  top: { x: 540, y: 225, maxWidth: 720 },
+  bottom: { x: 540, y: 1290, maxWidth: 900 },
+  left: { x: 290, y: 1290, maxWidth: 440 },
+  right: { x: 790, y: 1290, maxWidth: 440 },
+} as const;
+
+/** Largest font size, up to `max`, at which bold text stays within `width`. */
+const fitFont = (text: string, width: number, max: number) =>
+  Math.min(max, Math.floor(width / (Math.max(1, text.length) * 0.8)));
+
+const overlay: React.CSSProperties = {
+  position: "absolute",
+  zIndex: 10,
+  overflow: "visible",
+};
+
 export const StudioStage: React.FC<{
   theme?: "cream" | "navy" | "sky";
   headerTag?: string;
@@ -97,9 +115,9 @@ export const StudioStage: React.FC<{
             borderRadius: 18,
             padding: "10px 24px",
             fontFamily: FONT,
-            fontSize: 28,
+            fontSize: fitFont(headerTag, 400, 28),
             fontWeight: 900,
-            letterSpacing: "0.03em",
+            whiteSpace: "nowrap",
             boxShadow: `0 6px 0 ${INK}`,
           }}
         >
@@ -156,12 +174,11 @@ export const BeatLayer: React.FC<{
 
 export const CalloutPill: React.FC<{
   text: string;
-  x: number;
-  y: number;
+  slot: keyof typeof SLOTS;
   color?: keyof typeof PALETTE;
   delay?: number;
   localFrame: number;
-}> = ({ text, x, y, color = "yellow", delay = 4, localFrame }) => {
+}> = ({ text, slot, color = "yellow", delay = 4, localFrame }) => {
   const { fps } = useVideoConfig();
   const pop = spring({
     frame: Math.max(0, localFrame - delay),
@@ -169,11 +186,12 @@ export const CalloutPill: React.FC<{
     config: { damping: 11, stiffness: 200, mass: 0.75 },
   });
   const c = PALETTE[color] || PALETTE.yellow;
+  const { x, y, maxWidth } = SLOTS[slot];
 
   return (
     <div
       style={{
-        position: "absolute",
+        ...overlay,
         left: x,
         top: y,
         transform: `translate(-50%, -50%) scale(${pop})`,
@@ -183,7 +201,7 @@ export const CalloutPill: React.FC<{
         borderRadius: 22,
         padding: "12px 26px",
         fontFamily: FONT,
-        fontSize: 34,
+        fontSize: fitFont(text, maxWidth - 61, 42),
         fontWeight: 900,
         boxShadow: `0 7px 0 ${INK}`,
         whiteSpace: "nowrap",
@@ -208,7 +226,7 @@ export const TimeSkipBanner: React.FC<{
   return (
     <div
       style={{
-        position: "absolute",
+        ...overlay,
         top: 44,
         right: 44,
         transform: `translateX(${-tx}px)`,
@@ -218,8 +236,9 @@ export const TimeSkipBanner: React.FC<{
         borderRadius: 999,
         padding: "10px 26px",
         fontFamily: FONT,
-        fontSize: 30,
+        fontSize: fitFont(label, 350, 30),
         fontWeight: 900,
+        whiteSpace: "nowrap",
         display: "flex",
         gap: 10,
         alignItems: "center",
@@ -268,13 +287,11 @@ export const CurvedArrow: React.FC<{
 };
 
 export const DialGauge: React.FC<{
-  x: number;
-  y: number;
   label: string;
   valueText: string;
   percent: number;
   localFrame: number;
-}> = ({ x, y, label, valueText, percent, localFrame }) => {
+}> = ({ label, valueText, percent, localFrame }) => {
   const { fps } = useVideoConfig();
   const s = spring({
     frame: Math.max(0, localFrame - 4),
@@ -286,7 +303,12 @@ export const DialGauge: React.FC<{
   const accent = p >= 75 ? "#FF4D4F" : p >= 40 ? "#FFE14D" : "#2ECC71";
 
   return (
-    <g transform={`translate(${x}, ${y}) scale(${s})`}>
+    <svg
+      width="240"
+      height="176"
+      viewBox="-120 -92 240 176"
+      style={{ ...overlay, left: 420, top: 142, transform: `scale(${s})` }}
+    >
       <rect
         x="-120"
         y="-92"
@@ -331,7 +353,7 @@ export const DialGauge: React.FC<{
         textAnchor="middle"
         fill="#FFE14D"
         fontFamily={FONT}
-        fontSize="26"
+        fontSize={fitFont(valueText, 210, 26)}
         fontWeight="900"
       >
         {valueText}
@@ -342,22 +364,20 @@ export const DialGauge: React.FC<{
         textAnchor="middle"
         fill="#E2E8F0"
         fontFamily={FONT}
-        fontSize="19"
+        fontSize={fitFont(label, 210, 19)}
         fontWeight="800"
       >
         {label}
       </text>
-    </g>
+    </svg>
   );
 };
 
 export const StatusStamp: React.FC<{
-  x: number;
-  y: number;
   kind: "check" | "cross";
   localFrame: number;
   delay?: number;
-}> = ({ x, y, kind, localFrame, delay = 10 }) => {
+}> = ({ kind, localFrame, delay = 10 }) => {
   const { fps } = useVideoConfig();
   const s = spring({
     frame: Math.max(0, localFrame - delay),
@@ -366,7 +386,12 @@ export const StatusStamp: React.FC<{
   });
   const ok = kind === "check";
   return (
-    <g transform={`translate(${x}, ${y}) scale(${s})`}>
+    <svg
+      width="100"
+      height="100"
+      viewBox="-54 -54 108 108"
+      style={{ ...overlay, left: 920, top: 175, transform: `scale(${s})` }}
+    >
       <circle
         cx="0"
         cy="0"
@@ -393,7 +418,7 @@ export const StatusStamp: React.FC<{
           strokeLinecap="round"
         />
       )}
-    </g>
+    </svg>
   );
 };
 

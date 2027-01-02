@@ -1,5 +1,5 @@
 {
-  "title": "Uzayda Kıyafetsiz Kalırsan Ne Olur?",
+  "title": "Uzayda Kaskın Açılsa Kaç Saniyen Var?",
   "topic": "Uzayda koruyucu kıyafet olmadan kalırsan ne olur?",
   "description": "Filmlerdeki gibi uzay boşluğunda anında patlar mısın yoksa donar mısın? NASA verilerine göre saniye saniye gerçek fizik.",
   "hashtags": [
@@ -10,19 +10,18 @@
     "#ilginçbilgiler"
   ],
   "theme": "space",
-  "visual_hint": "Astronaut helmet floating in deep starry space with frost crystals and oxygen bubbles",
+  "visual_hint": "An astronaut with an open helmet visor in deep space while a fifteen-second countdown runs",
   "sources": [
     "NASA Human Research Program",
     "Scientific American"
   ],
   "lines": [
-    "Uzayda kıyafetsiz kalırsan filmlerdeki gibi patlamaz ve anında donmazsın.",
-    "İnsan derisi iç basıncı tutacak kadar güçlüdür, sadece biraz şişersin.",
-    "Uzay boşluğunda hava olmadığı için vücut ısın çok yavaş dağılır.",
-    "Asıl tehlike basınç sıfır olduğu için dilindeki nemin anında kaynamasıdır.",
-    "Yapabileceğin en büyük hata ise nefesini tutmaya çalışmak olur.",
-    "Hava genleştiği için nefesini verirsen yaklaşık on beş saniye bilincin açık kalır.",
-    "Doksan saniye içinde gemiye geri alınırsan hayatta kalma şansın vardır.",
-    "Yani uzay seni bir saniyede dondurmaz, ama havasızlık affetmez."
+    "Uzay boşluğunda kaskın açıldı. Yaklaşık on beş saniyen var.",
+    "Önce dilindeki tükürük kaynamaya başlar, çünkü basınç yok.",
+    "Hemen donmazsın: boşlukta ısını alıp götürecek hava da yok.",
+    "Vücudun şişer ama derin seni bir arada tutar.",
+    "Sakın nefesini tutma, genleşen hava akciğerine zarar verir.",
+    "On beşinci saniyede gözlerin kararır.",
+    "Yaklaşık doksan saniye içinde kurtarılırsan yaşayabilirsin."
   ]
 }

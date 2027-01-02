@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 QUEUE_FILE = ROOT / "TOPICS_QUEUE.json"
 LOG_FILE = ROOT / "TOPIC_LOG.md"
 EPISODES_DIR = ROOT / "episodes"
+PREVIEWS_DIR = ROOT / "previews"
 BUILD_DIR = ROOT / "build"
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"

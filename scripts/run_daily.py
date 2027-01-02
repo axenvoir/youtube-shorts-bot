@@ -13,7 +13,7 @@ import render_video
 import upload_youtube
 import voice
 import words
-from common import BUILD_DIR, EPISODES_DIR, LOG_FILE, QUEUE_FILE, env, normalize, read_json, write_json
+from common import BUILD_DIR, EPISODES_DIR, LOG_FILE, PREVIEWS_DIR, QUEUE_FILE, env, normalize, read_json, write_json
 from generate_episode import refill_queue
 
 MAX_CANDIDATES = 2  # episodes to try in one run when production fails
@@ -36,6 +36,8 @@ def produce(slug: str) -> tuple[Path, dict, list[str]]:
     mix.mix(narration, timed_lines, soundtrack, slug=slug, theme=episode["theme"])
     silent, remarks = render_video.render_scene(episode, timed_words, timed_lines, duration, work_dir)
     render_video.mux(silent, soundtrack, final)
+    PREVIEWS_DIR.mkdir(exist_ok=True)
+    shutil.copy(work_dir / "contact_sheet.jpg", PREVIEWS_DIR / f"{slug}.jpg")
     print(f"[run] Rendered {final} ({final.stat().st_size / 1e6:.1f} MB)", flush=True)
     return final, episode, remarks
 

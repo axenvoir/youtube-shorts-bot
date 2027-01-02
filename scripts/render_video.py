@@ -19,6 +19,10 @@ MAX_POLISH = 2  # extra takes spent on a video that is already usable
 ALLOWED_IMPORTS = {"react", "remotion", "@remotion/paths", "@remotion/noise", "./StudioKit"}
 FORBIDDEN_CODE = re.compile(r"\b(fetch|require|import|eval)\s*\(|\b(process|window|document|globalThis)\.|Math\.random")
 
+# All text goes through StudioKit, which keeps it in fixed places.
+RAW_TEXT = re.compile(r"<(?:text|tspan|textPath|foreignObject|div|span|p|h[1-6])\b")
+OVERLAYS = ("CalloutPill", "TimeSkipBanner", "DialGauge", "StatusStamp")
+
 # Mean luma deviation of the center stage; an empty StudioStage scores 2 (cream) to 4.5 (navy).
 MIN_RICHNESS = 6.0
 
@@ -28,7 +32,7 @@ EPISODE TITLE: {title}
 ART DIRECTION: {visual_hint}
 STAGE THEME: "{stage}"
 FORMAT: 1080x1920 vertical, {fps} fps, {total_frames} frames.
-SAFE STAGE: keep ALL illustrations, gauges, stamps and pills inside y = 140..1360 and x = 50..1030 (the rest is reserved for subtitles and the Shorts UI).
+ART ZONE: keep every important part of the illustration inside y = 320..1210 and x = 60..1020. Text has its own fixed places above and below it; subtitles and the Shorts UI use the rest. Plain backgrounds (sky, sea, ground) may fill the whole frame.
 
 NARRATION TIMELINE ({beat_count} beats; illustrate what each sentence says, in sync):
 {timeline}
@@ -37,12 +41,16 @@ DESIGN SYSTEM, exported from "./StudioKit":
 - `INK`, `FONT`, and `COLORS` (flat hex strings: yellow, red, green, blue, orange, purple, cream, navy, slate, white, ink) for SVG fill/stroke
 - `<StudioStage theme="{stage}" headerTag="SHORT TURKISH TAG">...</StudioStage>`
 - `<BeatLayer startFrame={{0}} endFrame={{90}}>{{(localFrame, duration) => ( ... )}}</BeatLayer>`
-- `<CalloutPill text="35°C" x={{540}} y={{240}} color="yellow|red|green|blue|orange|purple|white|dark" localFrame={{localFrame}} />` (HTML, outside <svg>)
-- `<TimeSkipBanner label="8 DAKİKA SONRA" localFrame={{localFrame}} />` (HTML, outside <svg>)
 - `<CurvedArrow d="M 320 340 Q 440 280 510 420" localFrame={{localFrame}} />` (inside <svg>)
-- `<DialGauge x={{820}} y={{320}} label="HIZ" valueText="0 km/s" percent={{15}} localFrame={{localFrame}} />` (inside <svg>)
-- `<StatusStamp x={{880}} y={{1200}} kind="check|cross" localFrame={{localFrame}} />` (inside <svg>)
 - `<CuteEyes x={{540}} y={{700}} mood="normal|worried|happy" localFrame={{localFrame}} scale={{1.2}} />` (inside <svg>)
+
+TEXT OVERLAYS, also from "./StudioKit". They place themselves; put them AFTER `</svg>`, never inside it:
+- `<CalloutPill slot="top|bottom|left|right" text="35°C" color="yellow|red|green|blue|orange|purple|white|dark" localFrame={{localFrame}} />`
+  top = above the art, bottom = below it, left + right = below it side by side, to name the two halves of a comparison. Max 22 characters (left/right: 12).
+- `<DialGauge label="HIZ" valueText="0 km/s" percent={{15}} localFrame={{localFrame}} />` takes the "top" slot
+- `<StatusStamp kind="check|cross" localFrame={{localFrame}} />` top right corner
+- `<TimeSkipBanner label="8 DAKİKA SONRA" localFrame={{localFrame}} />` top edge, max 16 characters
+Per beat: at most one overlay per slot, and "bottom" never together with "left"/"right". These overlays are the ONLY text: no `<text>`, `<div>` or `<span>` of your own.
 
 TYPESCRIPT RULES:
 - Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D`) and "./StudioKit".
@@ -52,10 +60,10 @@ TYPESCRIPT RULES:
 
 CRAFT RULES:
 1. Export `export const EpisodeScene: React.FC = () => {{ ... }}` wrapped in `<StudioStage>`.
-2. One `<BeatLayer>` per beat, containing `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional pills.
-3. Draw large, recognizable hero illustrations specific to THIS topic in the center (y = 220..1280), with gradients, contact shadows and highlights. Everything keeps moving: drive it with `localFrame`, `spring`, `interpolate` and `noise2D`.
+2. One `<BeatLayer>` per beat, containing `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional text overlays after it.
+3. Draw large, recognizable hero illustrations specific to THIS topic filling the art zone, with gradients, contact shadows and highlights. Everything keeps moving: drive it with `localFrame`, `spring`, `interpolate` and `noise2D`.
 4. Change composition between beats (wide shot, close-up, cutaway, side-by-side comparison, scale chart). Never repeat one layout with new text.
-5. Use a stamp, gauge, arrow or pill only where it explains the sentence. Text on screen: short, correct Turkish, never overlapping other text or the hero.
+5. Use an overlay or arrow only where it explains the sentence; most beats need one pill or none, because subtitles already show the words. Correct Turkish only.
 6. Show only numbers that the narration states.
 7. The first 2 seconds must be the most striking image of the video.
 8. Return ONLY the complete TSX in one ```tsx fence.
@@ -126,6 +134,14 @@ def check_source(code: str) -> list[str]:
             problems.append(f'Import from "{module}" is not allowed.')
     if match := FORBIDDEN_CODE.search(code):
         problems.append(f"Forbidden code: `{match.group(0)}`.")
+    if match := RAW_TEXT.search(code):
+        problems.append(f"`{match.group(0)}>` is not allowed: show text only with the StudioKit overlays.")
+    for svg in re.findall(r"<svg\b.*?</svg>", code, re.S):
+        problems += [f"<{name}> is inside an <svg>; move it after </svg>." for name in OVERLAYS if f"<{name}" in svg]
+    for i, beat in enumerate(re.findall(r"<BeatLayer\b.*?</BeatLayer>", code, re.S), 1):
+        slots = re.findall(r"""slot=\{?["'](\w+)["']""", beat) + ["top"] * beat.count("<DialGauge")
+        if len(slots) != len(set(slots)) or ("bottom" in slots and {"left", "right"} & set(slots)):
+            problems.append(f"BeatLayer {i}: overlays share a place ({', '.join(slots)}); keep one per slot.")
     return problems
 
 
@@ -138,7 +154,7 @@ def _run_node(args: list[str]) -> subprocess.CompletedProcess:
 def _gray_frame(video: Path, seconds: float) -> bytes:
     return subprocess.run(
         ["ffmpeg", "-v", "error", "-ss", f"{seconds:.3f}", "-i", str(video), "-frames:v", "1",
-         "-vf", "crop=900:1100:90:200,scale=90:110", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+         "-vf", "crop=900:850:90:330,scale=90:85", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
         check=True, capture_output=True,
     ).stdout
 
@@ -242,6 +258,7 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
 
     if best is None:
         raise RuntimeError(f"No usable scene after {MAX_ATTEMPTS} attempts")
+    contact_sheet(best, beats, work_dir / "contact_sheet.jpg")  # of the chosen take, not the last one
     print(f"[render] Using {best.name} ({len(best_remarks)} open remarks)", *best_remarks, sep="\n  ", flush=True)
     return best, best_remarks
 

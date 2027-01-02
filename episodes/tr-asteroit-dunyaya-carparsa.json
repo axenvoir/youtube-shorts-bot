@@ -1,5 +1,5 @@
 {
-  "title": "Dev Bir Asteroit Dünya'ya Çarparsa?",
+  "title": "NASA Bir Asteroite Bilerek Çarptı!",
   "topic": "Dev bir asteroit Dünya'ya doğru gelse onu durdurabilir miyiz?",
   "description": "NASA artık sadece izlemiyor; DART göreviyle uzayda bir asteroitin yörüngesini gerçekten değiştirdi. Peki Dünya'yı nasıl koruruz?",
   "hashtags": [
@@ -16,13 +16,12 @@
     "ESA Planetary Defense"
   ],
   "lines": [
-    "Dünya'ya dev bir asteroit gelse filmlerdeki gibi onu patlatmak en kötü fikirdir.",
-    "Çünkü dev bir kayayı parçalarsan üzerine tek yerine yüzlerce göktaşı yağar.",
-    "Bilim insanlarının gerçek planı çok daha zekice: sadece yönünü hafifçe itmek.",
-    "Yıllar önceden yapılan küçücük bir dokunuş asteroitin Dünya'yı ıskalamasına yeter.",
-    "Üstelik bu artık sadece bir teori değil, NASA bunu uzayda gerçekten başardı.",
-    "DART uzay aracı bir asteroite çarpıp onun yörüngesini yarım saat değiştirdi.",
-    "Tek şartımız tehlikeli göktaşlarını bize çarpmadan yıllar önce fark etmek.",
-    "Bu yüzden uzay teleskopları şu an bile her gece gökyüzünü tarıyor."
+    "İki bin yirmi iki: NASA bir asteroite bilerek çarptı.",
+    "Hedef, yüz altmış metrelik zararsız bir kaya: Dimorphos.",
+    "Araç saatte yaklaşık yirmi iki bin kilometreyle vurdu.",
+    "Kayanın yörünge süresi yarım saatten fazla kısaldı.",
+    "Patlatsaydık tek kaya yerine bir sürü parça kalabilirdi.",
+    "Erken fark edersek küçük bir dürtme bile Dünya'yı kurtarabilir.",
+    "Şimdi sıra, gökyüzünü taramakta."
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "title": "Raylara Hiç Değmeden 600 km Giden Tren!",
+  "title": "Saatte 603 km: Bu Tren Raya Değmiyor!",
   "topic": "Raylara hiç değmeden saatte 600 km giden maglev treni nasıl çalışır?",
   "description": "Tekerleği yok, raya değmiyor ve uçak hızına yaklaşıyor. Japonya'nın havada süzülen süper mıknatıslı maglev trenlerinin sırrı.",
   "hashtags": [
@@ -16,13 +16,12 @@
     "MIT Engineering"
   ],
   "lines": [
-    "Bu tren raylara hiç değmeden saatte altı yüz kilometre hıza çıkabiliyor.",
-    "Maglev adı verilen bu araçlarda bildiğimiz tekerlek ve ray sürtünmesi yoktur.",
-    "Tren, rayın yaklaşık on santimetre üzerinde dev mıknatıslarla havada asılı durur.",
-    "Tıpkı iki mıknatısın aynı kutuplarının birbirini itmesi gibi tren yukarı kalkar.",
-    "Yan duvarlardaki elektromıknatıslar ise saniyede yüzlerce kez kutup değiştirir.",
-    "Öndeki mıknatıs treni çekerken arkadaki iter ve araç ok gibi fırlar.",
-    "Sürtünme olmadığı için hem inanılmaz sessizdir hem de parçaları kolay aşınmaz.",
-    "Japonya'da altı yüz üç kilometreye ulaşan bu teknoloji geleceğin karayolu uçağıdır."
+    "Saatte altı yüz üç kilometre. Tren raya değmiyor.",
+    "Japonya'nın maglevi bu rekoru iki bin on beşte kırdı.",
+    "Kalkışta lastik tekerlek kullanıyor.",
+    "Yaklaşık yüz elli kilometrede mıknatıslar treni on santimetre havaya kaldırıyor.",
+    "Öndeki bobin çekiyor, arkadaki itiyor.",
+    "Mıknatısları eksi iki yüz altmış dokuz derecede, elektriğe direnç göstermiyor.",
+    "Geriye yenilecek tek rakip kalıyor: hava."
   ]
 }

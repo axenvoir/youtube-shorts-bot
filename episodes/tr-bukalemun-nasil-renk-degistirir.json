@@ -1,5 +1,5 @@
 {
-  "title": "Bukalemunlar Neden Renk Değiştirir?",
+  "title": "Bukalemun Aslında Neden Renk Değiştirir?",
   "topic": "Bukalemunlar gerçekten kamuflaj için mi renk değiştirir?",
   "description": "Bukalemunların sadece saklanmak için renk değiştirdiği büyük bir efsanedir. Derilerinin altındaki nano kristaller aslında ne için var?",
   "hashtags": [
@@ -10,19 +10,18 @@
     "#ilginçbilgiler"
   ],
   "theme": "animals",
-  "visual_hint": "Macro a colorful chameleon skin cross-section showing iridescent blue and gold photonic nanocrystals shifting light",
+  "visual_hint": "Two male chameleons facing off on a branch, one glowing bright yellow, the other turning pale",
   "sources": [
     "University of Geneva Nature Communications",
     "National Geographic"
   ],
   "lines": [
-    "Bukalemunların sadece saklanmak için renk değiştirdiği bilgisi yanlıştır.",
-    "Asıl amaçları diğer bukalemunlarla konuşmak ve ruh hâllerini göstermektir.",
-    "Sakin bir bukalemun genelde yeşil kalır, ama sinirlendiğinde parlak sarı ve kırmızıya döner.",
-    "Ayrıca üşüdüklerinde güneş ışığını daha çok çekmek için koyulaşırlar.",
-    "Peki derileri bu renk değişimini saniyeler içinde nasıl yapıyor?",
-    "Derilerinin altında boya değil, mikroskobik nano kristaller bulunur.",
-    "Bukalemun derisini gerip gevşettikçe bu kristallerin aralığı değişir ve farklı ışık yansıtır.",
-    "Yani bukalemun derisi, doğanın milyonlarca yıl önce icat ettiği canlı bir ekrandır."
+    "İki erkek bukalemun karşılaştı. Savaş renklerle başlıyor.",
+    "Biri parlıyor, öteki daha da parlıyor.",
+    "Soluk kalan genellikle geri çekiliyor.",
+    "Ortada boya yok: derilerinde minicik kristaller var.",
+    "Kristallerin arası açıldıkça yansıyan renk yeşilden sarıya kayıyor.",
+    "Üşüyen bukalemun ise koyulaşıp güneşi daha çok emiyor.",
+    "Renkleri kamuflajdan çok, bir konuşma."
   ]
 }

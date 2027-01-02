@@ -30,9 +30,9 @@ STORY_FORMATS = (
 SYSTEM_PROMPT = """Sen Türkçe bir 2D animasyon bilim Shorts kanalının baş senaristisin. İnsan vücudu, hastalık ve sağlık konuları yasak.
 
 YAZIM:
-- İlk cümle en çarpıcı iddia veya görüntüdür. Selamlama, "Biliyor muydunuz" ve giriş cümlesi yok.
+- İlk cümle en fazla 10 kelimelik bir olay veya görüntüdür ("Çorbanın kenarı kaynıyor, ortası buz gibi."). Efsaneyi "bu bilgi yanlıştır" diye açıklayarak başlama. Selamlama, "Biliyor muydunuz" ve giriş cümlesi yok.
 - Her cümle yeni bir bilgi verir ve bir sonrakini merak ettirir; hepsi çizilebilir, somut sahnelerdir.
-- Son cümle tatmin edici bir sonuçtur ve mümkünse ilk cümleye bağlanır. "Yani..." kalıbıyla başlama.
+- Son cümle tatmin edici bir sonuçtur ve mümkünse ilk cümleye bağlanır. "Yani" ile başlama.
 - Sıradan bilgi tekrarı değil, izleyicinin başka yerde duymadığı bir açı veya karşılaştırma bul.
 
 DOĞRULUK:
@@ -52,7 +52,7 @@ Yalnızca şu JSON'u döndür:
   "sources": ["Kaynak 1", "Kaynak 2"],
   "lines": ["Seslendirilecek cümle", "..."]
 }
-"lines" 6-10 cümle, toplam 65-105 kelime. Sayıları yazıyla yaz ("yüz elli derece")."""
+"lines" 6-8 cümle, toplam 45-60 kelime (yaklaşık 25 saniye). Cümleler kısa ve konuşma dilinde. Sayıları yazıyla yaz ("yüz elli derece")."""
 
 FACT_CHECK_PROMPT = """Sen titiz bir bilim editörüsün. Aşağıdaki Shorts metnindeki her iddiayı ve sayıyı tek tek denetle.
 Yalnızca yanlış, yanıltıcı, kanıtsız veya aşırı abartılı olanları bildir; üslup yorumu yapma.
@@ -112,11 +112,15 @@ def validate(episode: dict) -> list[str]:
         return errors
     if not 18 <= len(episode["title"]) <= 68:
         errors.append(f"title: {len(episode['title'])} characters, expected 25-60")
-    if not 6 <= len(episode["lines"]) <= 10:
-        errors.append(f"lines: {len(episode['lines'])} sentences, expected 6-10")
+    if not 6 <= len(episode["lines"]) <= 8:
+        errors.append(f"lines: {len(episode['lines'])} sentences, expected 6-8")
     word_count = sum(len(line.split()) for line in episode["lines"])
-    if not 55 <= word_count <= 120:
-        errors.append(f"lines: {word_count} words, expected 65-105")
+    if not 40 <= word_count <= 68:
+        errors.append(f"lines: {word_count} words, expected 45-60")
+    if (hook := len(episode["lines"][0].split())) > 12:
+        errors.append(f"lines: the first sentence has {hook} words, expected at most 10")
+    if episode["lines"][-1].startswith("Yani"):
+        errors.append('lines: the last sentence must not start with "Yani"')
     return errors
 
 

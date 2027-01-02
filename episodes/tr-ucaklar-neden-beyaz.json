@@ -1,7 +1,7 @@
 {
-  "title": "Uçaklar Neden Neredeyse Hep Beyazdır?",
+  "title": "Bir Uçağı Siyaha Boyarsan Ne Olur?",
   "topic": "Yolcu uçakları neden neredeyse hep beyaz boyanır?",
-  "description": "Hava yollarının uçakları beyaz boyamasının tek sebebi tasarım değil. Sıcaklık, yakıt tasarrufu ve güvenlik açısından 4 büyük neden.",
+  "description": "Uçakların neredeyse hepsi beyaz. Nedenini anlamak için birini siyaha boyadık ve sorunları tek tek saydık.",
   "hashtags": [
     "#shorts",
     "#havacılık",
@@ -10,19 +10,18 @@
     "#ilginçbilgiler"
   ],
   "theme": "engineering",
-  "visual_hint": "Engineering visualization of a sleek white commercial airliner reflecting golden solar heat rays with inspection scan lines",
+  "visual_hint": "The same airliner painted black beside a white one on a sunny runway, heat shimmering off the black fuselage",
   "sources": [
     "Boeing Aerodynamics",
     "MIT Aeronautics"
   ],
   "lines": [
-    "Yolcu uçaklarının neredeyse tamamının beyaz olması tesadüf değildir.",
-    "İlk neden fizik: beyaz renk güneş ışığını en iyi yansıtan renktir.",
-    "Böylece uçak pistte beklerken kabin fırın gibi ısınmaz ve klima az yakar.",
-    "İkinci neden güvenlik: beyaz gövdede küçük çatlaklar ve yağ sızıntıları hemen görünür.",
-    "Üstelik bilimsel araştırmalar kuşların beyaz uçakları daha kolay fark ettiğini gösteriyor.",
-    "Bir de ağırlık meselesi var: koyu renkli çok katmanlı boya yüzlerce kilo ekler.",
-    "Fazla ağırlık da her uçuşta daha fazla yakıt demektir.",
-    "Yani beyaz uçaklar sıkıcı değil, tam tersine en zekice mühendislik tercihidir."
+    "Bir yolcu uçağını siyaha boyuyoruz. Bakalım ne olacak.",
+    "Pistte, güneşin altında gövde fırına dönüyor.",
+    "Kabini soğutmak için klima çok daha fazla çalışıyor.",
+    "Koyu boya güneşte daha çabuk soluyor.",
+    "Küçük çatlaklar ve yağ izleri gözden kaçıyor.",
+    "Eklenen her boya katı da uçağa kilolarca yük bindiriyor.",
+    "Beyaza dönelim: serin, hafif, kusurları apaçık ortada."
   ]
 }

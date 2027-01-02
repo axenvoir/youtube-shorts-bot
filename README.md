@@ -39,6 +39,7 @@ Rapor, yüklemeden daha geniş (yalnızca okuma) izin ister. Bir kez, kendi bilg
 |---|---|
 | `TOPICS_QUEUE.json` | Yayın sırası ve durumlar |
 | `episodes/<slug>.json` | Bölümün metni, açıklaması, kaynakları, etiketleri |
+| `previews/<slug>.jpg` | Üretilen son videonun kare özeti (herkese açık) |
 | `TOPIC_LOG.md` | Yüklenenler; buradaki konu tekrar üretilmez |
 
 ## Kurulum
