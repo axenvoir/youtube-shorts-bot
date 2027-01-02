@@ -53,6 +53,7 @@ TEXT OVERLAYS, also from "./StudioKit". They place themselves; put them AFTER `<
 Per beat: at most one overlay per slot, and "bottom" never together with "left"/"right". These overlays are the ONLY text: no `<text>`, `<div>` or `<span>` of your own.
 
 TYPESCRIPT RULES:
+- Never write `<text>`, not even for small labels inside the art. Code containing it is rejected.
 - Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D`) and "./StudioKit".
 - Easing: only `Easing.in(Easing.quad)`, `Easing.out(Easing.cubic)`, `Easing.inOut(Easing.ease)` style calls.
 - Every `interpolate` passes `{{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }}`.
@@ -62,6 +63,10 @@ CRAFT RULES:
 1. Export `export const EpisodeScene: React.FC = () => {{ ... }}` wrapped in `<StudioStage>`.
 2. One `<BeatLayer>` per beat, containing `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional text overlays after it.
 3. Draw large, recognizable hero illustrations specific to THIS topic filling the art zone, with gradients, contact shadows and highlights. Everything keeps moving: drive it with `localFrame`, `spring`, `interpolate` and `noise2D`.
+   - Define each recurring subject ONCE as its own component above EpisodeScene (e.g. `const Bee: React.FC<...>`) and reuse it, so that it looks the same in every beat.
+   - Build it from at least 15 shapes with its true silhouette and every key part. A bee has a head with antennae, a furry thorax, a striped abdomen, two pairs of wings and six legs; a striped ball is not a bee. It must be recognizable without any label.
+   - The hero is at least 600 px wide or tall. Small things (a stinger, a cell) are shown in a large close-up.
+   - Every beat has a drawn setting behind the hero (meadow, room, street, sea floor, starfield with planets), never a blank backdrop. Keep one color mood through the whole video.
 4. Change composition between beats (wide shot, close-up, cutaway, side-by-side comparison, scale chart). Never repeat one layout with new text.
 5. Use an overlay or arrow only where it explains the sentence; most beats need one pill or none, because subtitles already show the words. Correct Turkish only.
 6. Show only numbers that the narration states.
@@ -88,7 +93,7 @@ Return ONLY the complete fixed TSX in one ```tsx fence.
 REVIEW_PROMPT = """This contact sheet shows one frame per narration beat of a Turkish 2D science Short, in reading order (left to right, top to bottom). Narration per beat:
 {timeline}
 
-You are a strict art director. Report only clear, visible defects: text overlapping text or the hero, text cut off at the edge, misspelled Turkish, an unrecognizable or missing subject, a picture contradicting its sentence, wrong numbers. Subtitles near the bottom and the progress bar are added later; ignore them. Do not report matters of taste.
+You are a strict art director. Report only clear, visible defects: text overlapping text or the hero, text cut off at the edge, misspelled Turkish, an unrecognizable or missing subject, a picture contradicting its sentence, wrong numbers, a subject without its key parts (an animal without head, legs or wings), a subject that is small in a mostly empty frame, a blank backdrop without any setting, a recurring subject that looks different between beats. Ask for each frame: would a viewer recognize this without the label? Subtitles near the bottom and the progress bar are added later; ignore them. Do not report matters of taste.
 Write each problem in Turkish. Return JSON: {{"problems": ["Sahne 3: ..."]}} (Sahne = beat number) with an empty list when the video is good."""
 
 
