@@ -6,7 +6,12 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
-import { evolvePath } from "@remotion/paths";
+import {
+  evolvePath,
+  getLength,
+  getPointAtLength,
+  getTangentAtLength,
+} from "@remotion/paths";
 
 export const INK = "#141414";
 export const FONT =
@@ -262,6 +267,10 @@ export const CurvedArrow: React.FC<{
     extrapolateRight: "clamp",
   });
   const evolved = evolvePath(progress, d);
+  const tip = getLength(d) * Math.max(0.01, progress);
+  const end = getPointAtLength(d, tip);
+  const dir = getTangentAtLength(d, tip);
+  const angle = (Math.atan2(dir.y, dir.x) * 180) / Math.PI;
   return (
     <g>
       <path
@@ -282,6 +291,16 @@ export const CurvedArrow: React.FC<{
         strokeDasharray={evolved.strokeDasharray}
         strokeDashoffset={evolved.strokeDashoffset}
       />
+      {progress > 0.05 ? (
+        <path
+          transform={`translate(${end.x}, ${end.y}) rotate(${angle})`}
+          d="M 34 0 L -14 -28 L -14 28 Z"
+          fill={color}
+          stroke={INK}
+          strokeWidth={6}
+          strokeLinejoin="round"
+        />
+      ) : null}
     </g>
   );
 };
@@ -419,45 +438,5 @@ export const StatusStamp: React.FC<{
         />
       )}
     </svg>
-  );
-};
-
-export const CuteEyes: React.FC<{
-  x: number;
-  y: number;
-  mood?: "normal" | "worried" | "happy";
-  localFrame: number;
-  scale?: number;
-}> = ({ x, y, mood = "normal", localFrame, scale = 1 }) => {
-  const blink = localFrame % 75 > 70 ? 0.15 : 1;
-  return (
-    <g transform={`translate(${x}, ${y}) scale(${scale})`}>
-      {[-18, 18].map((ox, i) => (
-        <g key={i} transform={`translate(${ox}, 0)`}>
-          <ellipse
-            cx="0"
-            cy="0"
-            rx="9"
-            ry={11 * blink}
-            fill="#FFFFFF"
-            stroke={INK}
-            strokeWidth="3.5"
-          />
-          <circle cx="2" cy="1" r={4.5 * blink} fill={INK} />
-          <circle cx="-1" cy="-3" r={2 * blink} fill="#FFFFFF" />
-          {mood === "worried" ? (
-            <line
-              x1="-10"
-              y1={i === 0 ? -13 : -18}
-              x2="10"
-              y2={i === 0 ? -18 : -13}
-              stroke={INK}
-              strokeWidth="4"
-              strokeLinecap="round"
-            />
-          ) : null}
-        </g>
-      ))}
-    </g>
   );
 };

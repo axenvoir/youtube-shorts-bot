@@ -855,6 +855,17 @@ export const Ocean: React.FC<{ f?: number; depth?: number }> = ({ f = 0, depth =
   </>
 );
 
+/** Open sea from above and below: waves at y = 560 (ships float at y = 470), water and sea floor underneath. */
+export const SeaSurface: React.FC<{ f?: number }> = ({ f = 0 }) => (
+  <>
+    <Ocean f={f} depth={0.3} />
+    <rect x={-60} y={-60} width={1200} height={630} fill="#BFE8FA" />
+    <Cloud x={250 + f * 0.3} y={330} s={0.8} /><Cloud x={830 + f * 0.2} y={260} s={0.7} />
+    <path d={`M -60 560 ${"q 50 -30 100 0 t 100 0 ".repeat(6)} V 640 H -60 Z`} fill="#2F8FC4" opacity={0.75} />
+    <path d={`M -60 560 ${"q 50 -30 100 0 t 100 0 ".repeat(6)}`} fill="none" stroke={INK} strokeWidth={9} />
+  </>
+);
+
 /** Deep space with stars and a soft nebula. */
 export const Space: React.FC<{ f?: number }> = ({ f = 0 }) => (
   <>

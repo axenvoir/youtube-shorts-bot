@@ -43,7 +43,6 @@ DESIGN SYSTEM, exported from "./StudioKit":
 - `<StudioStage theme="{stage}" headerTag="SHORT TURKISH TAG">...</StudioStage>`
 - `<BeatLayer startFrame={{0}} endFrame={{90}}>{{(localFrame, duration) => ( ... )}}</BeatLayer>`
 - `<CurvedArrow d="M 320 340 Q 440 280 510 420" localFrame={{localFrame}} />` (inside <svg>)
-- `<CuteEyes x={{540}} y={{700}} mood="normal|worried|happy" localFrame={{localFrame}} scale={{1.2}} />` (inside <svg>)
 
 TEXT OVERLAYS, also from "./StudioKit". They place themselves; put them AFTER `</svg>`, never inside it:
 - `<CalloutPill slot="top|bottom|left|right" text="35°C" color="yellow|red|green|blue|orange|purple|white|dark" localFrame={{localFrame}} />`
@@ -59,7 +58,7 @@ ART LIBRARY, exported from "./Art" (SVG, use inside <svg>). Subjects are drawn a
 
 TYPESCRIPT RULES:
 - Never write `<text>`, not even for small labels inside the art. Code containing it is rejected.
-- Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D`), "./StudioKit" and "./Art".
+- Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D("seed", x, y)`, always three arguments), "./StudioKit" and "./Art".
 - Easing: only `Easing.in(Easing.quad)`, `Easing.out(Easing.cubic)`, `Easing.inOut(Easing.ease)` style calls.
 - Every `interpolate` passes `{{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }}`.
 - No Math.random(), network access, external images, or CSS transitions/keyframes.
@@ -72,13 +71,13 @@ CRAFT RULES:
    - Show cause and effect with several library items together (e.g. a planet, a satellite and signal rings), plus arrows.
    - Draw your own shapes only for what is missing. Build them from `<Solid>` shapes with the real silhouette and all key parts, defined once as a component and reused.
    - Keep the same subject looking the same in every beat.
-   - Library animals and people already have faces: never put `<CuteEyes>` on them.
+   - Library animals and people already have faces. Never add eyes to anything.
    - Every beat has a setting, close-ups and comparisons too; never a plain or black background.
    - The whole hero stays inside the art zone, so a scale above 1.3 is rarely right.
    - `<CurvedArrow>` only points from one thing to another; it is never a hook, a wound or decoration.
 4. Change composition between beats (wide shot, close-up, cutaway, side-by-side comparison, scale chart). Never repeat one layout with new text.
 5. Use an overlay or arrow only where it explains the sentence; most beats need one pill or none, because subtitles already show the words. Correct Turkish only.
-6. Show only numbers that the narration states.
+6. Show only numbers that the narration states, exactly as stated: if it says "a thousand times", write "1000x", not a value of your own.
 7. The first 2 seconds must be the most striking image of the video.
 8. Return ONLY the complete TSX in one ```tsx fence.
 """
