@@ -81,7 +81,7 @@ REVIEW_PROMPT = """This contact sheet shows one frame per narration beat of a Tu
 {timeline}
 
 You are a strict art director. Report only clear, visible defects: text overlapping text or the hero, text cut off at the edge, misspelled Turkish, an unrecognizable or missing subject, a picture contradicting its sentence, wrong numbers. Subtitles near the bottom and the progress bar are added later; ignore them. Do not report matters of taste.
-Return JSON: {{"problems": ["Beat 3: ..."]}} with an empty list when the video is good."""
+Write each problem in Turkish. Return JSON: {{"problems": ["Sahne 3: ..."]}} (Sahne = beat number) with an empty list when the video is good."""
 
 
 def build_subtitles(words: list[dict]) -> list[dict]:
@@ -166,8 +166,8 @@ def contact_sheet(video: Path, beats: list[dict], out: Path) -> None:
     )
 
 
-def review(video: Path, beats: list[dict], timeline: str, sheet: Path) -> list[str]:
-    """Let Gemini look at the result. A failed review never blocks the episode."""
+def review(video: Path, beats: list[dict], timeline: str, sheet: Path) -> list[str] | None:
+    """Let Gemini look at the result. None means the review failed, which never blocks the episode."""
     try:
         contact_sheet(video, beats, sheet)
         image = {"inlineData": {"mimeType": "image/jpeg", "data": base64.b64encode(sheet.read_bytes()).decode()}}
@@ -175,11 +175,11 @@ def review(video: Path, beats: list[dict], timeline: str, sheet: Path) -> list[s
         return [str(p) for p in json.loads(strip_code_fence(answer)).get("problems", [])][:10]
     except Exception as exc:
         print(f"[render] Visual review skipped: {exc}", flush=True)
-        return []
+        return None
 
 
-def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: float, work_dir: Path) -> Path:
-    """Return the silent video. Keeps the best usable take if later attempts get worse."""
+def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: float, work_dir: Path) -> tuple[Path, list[str]]:
+    """Return the silent video and the defects left in it. Keeps the best usable take if later attempts get worse."""
     total_frames = math.ceil(duration * FPS)
     beats = build_beats(lines, total_frames)
     timeline = "\n".join(
@@ -197,7 +197,7 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
     props = work_dir / "props.json"
     write_json(props, {"fps": FPS, "totalFrames": total_frames, "subtitles": build_subtitles(words)})
 
-    code, problems, best, best_score, polish = "", [], None, 0, 0
+    code, problems, best, best_remarks, polish = "", [], None, [], 0
     for attempt in range(1, MAX_ATTEMPTS + 1):
         prompt = FIX_PROMPT.format(problems="\n".join(problems), brief=brief, code=code) if code else brief
         print(f"[render] Scene attempt {attempt}/{MAX_ATTEMPTS}", flush=True)
@@ -228,9 +228,11 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
             else:
                 problems = find_empty_beats(video, beats)
                 if not problems:
-                    problems = review(video, beats, timeline, work_dir / "contact_sheet.jpg")
-                    if best is None or len(problems) <= best_score:
-                        best, best_score = video, len(problems)
+                    found = review(video, beats, timeline, work_dir / "contact_sheet.jpg")
+                    problems = found or []
+                    remarks = ["Görsel inceleme yapılamadı: tüm sahneleri dikkatle izle."] if found is None else found
+                    if best is None or len(remarks) <= len(best_remarks):
+                        best, best_remarks = video, remarks
                     polish += 1
                     if polish > MAX_POLISH:
                         break
@@ -240,8 +242,8 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
 
     if best is None:
         raise RuntimeError(f"No usable scene after {MAX_ATTEMPTS} attempts")
-    print(f"[render] Using {best.name} ({best_score} open remarks)", flush=True)
-    return best
+    print(f"[render] Using {best.name} ({len(best_remarks)} open remarks)", *best_remarks, sep="\n  ", flush=True)
+    return best, best_remarks
 
 
 def mux(video: Path, audio: Path, out_mp4: Path) -> None:

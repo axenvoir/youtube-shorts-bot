@@ -74,13 +74,42 @@ class Approval(unittest.TestCase):
             log.write_text("", encoding="utf-8")
             episode = {"title": "Başlık", "lines": ["Bir cümle."], "sources": ["NASA"]}
             with mock.patch.multiple(run_daily, QUEUE_FILE=queue, LOG_FILE=log, refill_queue=mock.Mock(),
-                                     produce=mock.Mock(return_value=(Path("x.mp4"), episode))), \
+                                     produce=mock.Mock(return_value=(Path("x.mp4"), episode, ["Sahne 8: yazı kesik"]))), \
                     mock.patch.object(upload_youtube, "upload", return_value="abc"), \
                     mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(summary), "SKIP_UPLOAD": "false"}):
                 self.assertEqual(run_daily.main(), 0)
                 self.assertEqual(run_daily.uploaded_topics(), {"konu"})
             self.assertEqual(read_json(queue)["queue"][0]["status"], "uploaded")
-            self.assertIn("studio.youtube.com/video/abc/edit", summary.read_text(encoding="utf-8"))
+            note = summary.read_text(encoding="utf-8")
+            self.assertIn("studio.youtube.com/video/abc/edit", note)
+            self.assertIn("- [ ] ⚠️ Sahne 8: yazı kesik", note)
+
+    def render(self, reviews):
+        """Run render_scene with a fake model, renderer and reviewer."""
+        def run_node(args):
+            if args[0] == "remotion":
+                Path(args[4]).touch()
+            return mock.Mock(returncode=0)
+
+        episode = {"title": "T", "visual_hint": "V", "theme": "space"}
+        lines = [{"text": "a", "start": 0, "end": 1}]
+        words_ = [{"text": "a", "line": 0, "start": 0, "end": 1}]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.multiple(
+            render_video, gemini_text=mock.Mock(return_value="export const EpisodeScene"), _run_node=run_node,
+            SCENE_FILE=Path(tmp) / "s.tsx", find_empty_beats=mock.Mock(return_value=[]),
+            review=mock.Mock(side_effect=reviews),
+        ):
+            video, remarks = render_video.render_scene(episode, words_, lines, 2, Path(tmp))
+        return video.name, remarks
+
+    def test_remarks_belong_to_the_chosen_take(self):
+        self.assertEqual(self.render([["a"], ["b", "c"], ["d", "e"]]), ("take1.mp4", ["a"]))
+        self.assertEqual(self.render([["a"], []]), ("take2.mp4", []))
+
+    def test_failed_review_is_reported(self):
+        name, remarks = self.render([None])
+        self.assertEqual(name, "take1.mp4")
+        self.assertIn("yapılamadı", remarks[0])
 
 
 class Guards(unittest.TestCase):

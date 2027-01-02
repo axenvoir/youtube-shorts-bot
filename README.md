@@ -18,7 +18,7 @@ Bir bölüm üretilemezse aynı çalışmada sıradaki denenir.
 
 ## Onay
 
-Video her zaman gizli yüklenir. Günlük çalışmanın **Summary** sayfasında Studio bağlantısı, kontrol listesi ve metin bulunur. Videoyu izle; iyiyse Studio'da görünürlüğü **Herkese açık** yap, değilse sil. Reddedilen konu yeniden üretilmez.
+Video her zaman gizli yüklenir. Günlük çalışmanın **Summary** sayfasında Studio bağlantısı, otomatik incelemenin gideremediği kusurlar, kontrol listesi ve metin bulunur. Videoyu izle; iyiyse Studio'da görünürlüğü **Herkese açık** yap, değilse sil. Reddedilen konu yeniden üretilmez.
 
 ## Dosyalar
 

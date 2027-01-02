@@ -24,7 +24,7 @@ def uploaded_topics() -> set[str]:
     return {normalize(row[2]) for row in rows if len(row) > 2}
 
 
-def produce(slug: str) -> tuple[Path, dict]:
+def produce(slug: str) -> tuple[Path, dict, list[str]]:
     episode = read_json(EPISODES_DIR / f"{slug}.json")
     work_dir = BUILD_DIR / slug
     shutil.rmtree(work_dir, ignore_errors=True)
@@ -34,19 +34,24 @@ def produce(slug: str) -> tuple[Path, dict]:
     duration = voice.synthesize(episode["lines"], narration)
     timed_words, timed_lines = words.time_script(episode["lines"], narration, duration)
     mix.mix(narration, timed_lines, soundtrack, slug=slug, theme=episode["theme"])
-    silent = render_video.render_scene(episode, timed_words, timed_lines, duration, work_dir)
+    silent, remarks = render_video.render_scene(episode, timed_words, timed_lines, duration, work_dir)
     render_video.mux(silent, soundtrack, final)
     print(f"[run] Rendered {final} ({final.stat().st_size / 1e6:.1f} MB)", flush=True)
-    return final, episode
+    return final, episode, remarks
 
 
-def approval_note(video_id: str, episode: dict) -> str:
+def approval_note(video_id: str, episode: dict, remarks: list[str]) -> str:
     """Checklist for the person who publishes the video."""
+    warnings = "\n".join(f"- [ ] ⚠️ {' '.join(r.split())}" for r in remarks) or "Otomatik inceleme açık kusur bulmadı."
     lines = "\n".join(f"{i}. {line}" for i, line in enumerate(episode["lines"], 1))
     return f"""## Onay bekliyor: {episode["title"]}
 
 **[YouTube Studio'da aç](https://studio.youtube.com/video/{video_id}/edit)** → izle → Görünürlük: **Herkese açık** → Kaydet
 
+### Özellikle bak
+{warnings}
+
+### Her videoda
 - [ ] Bilgiler ve sayılar doğru
 - [ ] Altyazılar sesle uyumlu, yazım hatası yok
 - [ ] Her sahne anlatılan şeyi gösteriyor
@@ -78,7 +83,7 @@ def main() -> int:
 
     for item in candidates:
         try:
-            video, episode = produce(item["slug"])
+            video, episode, remarks = produce(item["slug"])
             break
         except Exception:  # one bad episode must not stop the channel
             print(f"[run] Production failed: {item['slug']}", file=sys.stderr)
@@ -98,7 +103,7 @@ def main() -> int:
     item.update(status="uploaded", youtube_url=url, uploaded_at=today)
     write_json(QUEUE_FILE, data)
 
-    note = approval_note(video_id, episode)
+    note = approval_note(video_id, episode, remarks)
     print(note, flush=True)
     if summary := env("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as file:
