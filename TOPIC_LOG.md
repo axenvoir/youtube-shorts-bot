@@ -21,3 +21,4 @@
 | 2027-01-01 | Güneş aniden yok olursa ne olur? | Güneş Aniden Yok Olursa Ne Olur? | Yayınlandı (private) — https://www.youtube.com/watch?v=6yS4ye2baBU |
 | 2027-01-01 | Köpekbalıkları yüzmeyi bırakırsa ne olur? | Köpekbalıkları Yüzmeyi Bırakırsa Ne Olur? | Yayınlandı (public) — https://www.youtube.com/watch?v=_g8VW0HQlZg |
 | 2027-01-02 | Asansörün halatı koparsa ne olur? | Asansörün Halatı Koparsa Ne Olur? | Yayınlandı (public) — https://www.youtube.com/watch?v=I0CMEMJjwsk |
+| 2027-01-02 | Bir kara deliğe düşsen ne olur? | Bir Kara Deliğe Düşsen Ne Olur? | Yüklendi (onay bekliyor) — https://www.youtube.com/watch?v=m2ZS3MWblUU |
