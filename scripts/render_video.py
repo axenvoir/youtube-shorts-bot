@@ -14,9 +14,10 @@ from common import ROOT, gemini_text, strip_code_fence, write_json
 FPS = 30
 REMOTION_DIR = ROOT / "remotion"
 SCENE_FILE = REMOTION_DIR / "src" / "EpisodeScene.tsx"
+ART_FILE = REMOTION_DIR / "src" / "Art.tsx"
 MAX_ATTEMPTS = 5
 MAX_POLISH = 2  # extra takes spent on a video that is already usable
-ALLOWED_IMPORTS = {"react", "remotion", "@remotion/paths", "@remotion/noise", "./StudioKit"}
+ALLOWED_IMPORTS = {"react", "remotion", "@remotion/paths", "@remotion/noise", "./StudioKit", "./Art"}
 FORBIDDEN_CODE = re.compile(r"\b(fetch|require|import|eval)\s*\(|\b(process|window|document|globalThis)\.|Math\.random")
 
 # All text goes through StudioKit, which keeps it in fixed places.
@@ -52,9 +53,13 @@ TEXT OVERLAYS, also from "./StudioKit". They place themselves; put them AFTER `<
 - `<TimeSkipBanner label="8 DAKİKA SONRA" localFrame={{localFrame}} />` top edge, max 16 characters
 Per beat: at most one overlay per slot, and "bottom" never together with "left"/"right". These overlays are the ONLY text: no `<text>`, `<div>` or `<span>` of your own.
 
+ART LIBRARY, exported from "./Art" (SVG, use inside <svg>). Subjects are drawn around their own center and take `x y scale rotate flip f` plus the props shown; most are about 600 px wide at scale 1. Settings fill the frame and take no x/y.
+{library}
+- Helpers for your own shapes: `<Solid d={{...}} fill="#RRGGBB">clipped stripes or spots</Solid>` (ink outline and shadow included; fill must be 6-digit hex), `ellipse(cx, cy, rx, ry)` and `roundRect(x, y, w, h, r)` return path data for `d`.
+
 TYPESCRIPT RULES:
 - Never write `<text>`, not even for small labels inside the art. Code containing it is rejected.
-- Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D`) and "./StudioKit".
+- Import only from "react", "remotion", "@remotion/paths" (`evolvePath`), "@remotion/noise" (`noise2D`), "./StudioKit" and "./Art".
 - Easing: only `Easing.in(Easing.quad)`, `Easing.out(Easing.cubic)`, `Easing.inOut(Easing.ease)` style calls.
 - Every `interpolate` passes `{{ extrapolateLeft: "clamp", extrapolateRight: "clamp" }}`.
 - No Math.random(), network access, external images, or CSS transitions/keyframes.
@@ -62,11 +67,11 @@ TYPESCRIPT RULES:
 CRAFT RULES:
 1. Export `export const EpisodeScene: React.FC = () => {{ ... }}` wrapped in `<StudioStage>`.
 2. One `<BeatLayer>` per beat, containing `<svg viewBox="0 0 1080 1920" width="1080" height="1920">` plus optional text overlays after it.
-3. Draw large, recognizable hero illustrations specific to THIS topic filling the art zone, with gradients, contact shadows and highlights. Everything keeps moving: drive it with `localFrame`, `spring`, `interpolate` and `noise2D`.
-   - Define each recurring subject ONCE as its own component above EpisodeScene (e.g. `const Bee: React.FC<...>`) and reuse it, so that it looks the same in every beat.
-   - Build it from at least 15 shapes with its true silhouette and every key part. A bee has a head with antennae, a furry thorax, a striped abdomen, two pairs of wings and six legs; a striped ball is not a bee. It must be recognizable without any label.
-   - The hero is at least 600 px wide or tall. Small things (a stinger, a cell) are shown in a large close-up.
-   - Every beat has a drawn setting behind the hero (meadow, room, street, sea floor, starfield with planets), never a blank backdrop. Keep one color mood through the whole video.
+3. ART LIBRARY FIRST. Whenever the library has the subject or the setting, use it; never redraw it yourself. Start each `<svg>` with a full-frame setting that fits the sentence, then place the hero large (600 px or more) inside the art zone.
+   - Animate it: move x/y/rotate/scale with `interpolate` or `spring`, and always pass `f={{localFrame}}`. Something must visibly happen in every beat: an approach, a fall, a race, a break-up, a zoom.
+   - Show cause and effect with several library items together (e.g. a planet, a satellite and signal rings), plus arrows.
+   - Draw your own shapes only for what is missing. Build them from `<Solid>` shapes with the real silhouette and all key parts, defined once as a component and reused.
+   - Keep the same subject looking the same in every beat.
 4. Change composition between beats (wide shot, close-up, cutaway, side-by-side comparison, scale chart). Never repeat one layout with new text.
 5. Use an overlay or arrow only where it explains the sentence; most beats need one pill or none, because subtitles already show the words. Correct Turkish only.
 6. Show only numbers that the narration states.
@@ -128,6 +133,14 @@ def build_beats(lines: list[dict], total_frames: int) -> list[dict]:
         starts.append(max(starts[-1] + 15, round(line["start"] * FPS)))
     ends = starts[1:] + [max(starts[-1] + 15, total_frames)]
     return [{"start": s, "end": e, "text": line["text"]} for s, e, line in zip(starts, ends, lines)]
+
+
+def art_library() -> str:
+    """Describe every drawing in Art.tsx from its comment and its own props."""
+    items = re.findall(
+        r"/\*\* ([^\n]+) \*/\nexport const (\w+): React\.FC<(?:ArtProps)?(?: & )?(?:\{ ?(.*?) ?\})?>", ART_FILE.read_text(encoding="utf-8")
+    )
+    return "\n".join(f"- `<{name}>` {doc}" + (f" Props: `{props}`" if props else "") for doc, name, props in items)
 
 
 def check_source(code: str) -> list[str]:
@@ -214,6 +227,7 @@ def render_scene(episode: dict, words: list[dict], lines: list[dict], duration: 
         total_frames=total_frames,
         beat_count=len(beats),
         timeline=timeline,
+        library=art_library(),
     )
     props = work_dir / "props.json"
     write_json(props, {"fps": FPS, "totalFrames": total_frames, "subtitles": build_subtitles(words)})

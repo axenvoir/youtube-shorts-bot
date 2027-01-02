@@ -1,5 +1,6 @@
 import datetime as dt
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -164,6 +165,13 @@ class Guards(unittest.TestCase):
         self.assertEqual(render_video.check_source(good), [])
         for bad in ('import fs from "fs";', "fetch('https://x')", "const x = Math.random();", "process.env.A"):
             self.assertTrue(render_video.check_source(good + bad), bad)
+
+    def test_every_drawing_is_in_the_prompt(self):
+        source = render_video.ART_FILE.read_text(encoding="utf-8")
+        names = set(re.findall(r"export const ([A-Z]\w+): React", source)) - {"Solid"}
+        listed = set(re.findall(r"^- `<(\w+)>`", render_video.art_library(), re.M))
+        self.assertEqual(listed, names)
+        self.assertGreater(len(names), 40)
 
     def test_text_stays_in_its_slots(self):
         def problems(beat):
