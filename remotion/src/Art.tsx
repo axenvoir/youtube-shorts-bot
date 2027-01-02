@@ -643,7 +643,7 @@ export const CoolingTower: React.FC<ArtProps> = ({ f = 0, ...p }) => (
   </Place>
 );
 
-/** Microwave oven with a cutaway front, glowing waves inside. Put food on its turntable at the same x, y + 60. on: running. */
+/** Microwave oven with a cutaway front, glowing waves inside. Food on its turntable: x - 75, y + 50, scale 0.7. on: running. */
 export const Microwave: React.FC<ArtProps & { on?: boolean }> = ({ on = true, f = 0, ...p }) => (
   <Place {...p}>
     <Solid d={roundRect(-380, -250, 760, 480, 36)} fill="#D5DCE5" shade={20} sw={11} />
@@ -799,7 +799,7 @@ export const Meadow: React.FC<{ f?: number }> = ({ f = 0 }) => (
 );
 
 /** Skin in cross-section: surface at y = 760, layers below. For stings and needles. */
-export const SkinCutaway: React.FC = () => (
+export const SkinCutaway: React.FC<{ f?: number }> = () => (
   <>
     <Sky top="#BEE7F5" bottom="#F2FBFF" />
     <Cloud x={220} y={440} s={0.8} />
@@ -883,7 +883,7 @@ export const City: React.FC<{ f?: number; night?: boolean }> = ({ f = 0, night =
 );
 
 /** Kitchen with tiles, shelf and window; counter top at y = 1060. */
-export const Kitchen: React.FC = () => (
+export const Kitchen: React.FC<{ f?: number }> = () => (
   <>
     <rect x={-60} y={-60} width={1200} height={2040} fill="#CFE9E3" />
     {range(9).map((i) => <Ink key={i} d={`M ${i * 135} -60 V 1060`} w={4} c="#A9D2C9" />)}{range(8).map((i) => <Ink key={i} d={`M -60 ${i * 135} H 1140`} w={4} c="#A9D2C9" />)}
@@ -913,7 +913,7 @@ export const Bedroom: React.FC<{ f?: number; morning?: boolean }> = ({ f = 0, mo
 );
 
 /** Mars surface with rocks and dunes; ground from y = 1000. sunset: dark sky with a blue glow around the low Sun. */
-export const MarsGround: React.FC<{ sunset?: boolean }> = ({ sunset = false }) => (
+export const MarsGround: React.FC<{ f?: number; sunset?: boolean }> = ({ sunset = false }) => (
   <>
     <Sky top={sunset ? "#4A3A44" : "#D9966B"} bottom={sunset ? "#8C7F86" : "#F6D3A8"} />
     {sunset ? <>{[330, 230, 140].map((r, i) => <circle key={r} cx={720} cy={860} r={r} fill="#6FB7E8" opacity={0.2 + i * 0.14} />)}<circle cx={720} cy={860} r={46} fill="#F2FBFF" /></> : <circle cx={820} cy={430} r={46} fill="#FFF8E1" />}
